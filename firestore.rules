@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isTeacher() {
+      return signedIn() && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/teachers/$(request.auth.token.email));
+    }
+    function teachesClass(code) {
+      return signedIn()
+        && get(/databases/$(database)/documents/classes/$(code)).data.teacherUid == request.auth.uid;
+    }
+    function myProfile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    // 교사 명단: 콘솔에서만 추가 (문서 ID = 교사 구글 이메일)
+    match /teachers/{email} {
+      allow get: if signedIn() && request.auth.token.email == email;
+      allow list, write: if false;
+    }
+
+    // 학급: 교사만 만들고 고침, 로그인한 사람은 학급 코드로 조회 가능
+    match /classes/{code} {
+      allow read: if signedIn();
+      allow create: if isTeacher()
+        && request.resource.data.teacherUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['name', 'practiceN', 'teacherUid', 'createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 20
+        && request.resource.data.practiceN is int
+        && request.resource.data.practiceN >= 0 && request.resource.data.practiceN <= 5;
+      allow update: if signedIn() && resource.data.teacherUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'practiceN'])
+        && request.resource.data.practiceN is int
+        && request.resource.data.practiceN >= 0 && request.resource.data.practiceN <= 5;
+      allow delete: if false;
+    }
+
+    // 학생 프로필: 번호와 별명만 저장. 본인과 담당 교사만 읽기
+    match /users/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow read: if teachesClass(resource.data.classCode);
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['classCode', 'number', 'nickname', 'createdAt'])
+        && exists(/databases/$(database)/documents/classes/$(request.resource.data.classCode))
+        && request.resource.data.number is int
+        && request.resource.data.number >= 1 && request.resource.data.number <= 40
+        && request.resource.data.nickname is string
+        && request.resource.data.nickname.size() >= 1 && request.resource.data.nickname.size() <= 12;
+      allow update, delete: if false;
+    }
+
+    // 학습 기록: 학생은 자기 것만 쓰고 읽음, 담당 교사는 학급 전체를 읽음. 고치거나 지울 수 없음
+    match /sentences/{id} {
+      allow read: if signedIn() && resource.data.uid == request.auth.uid;
+      allow read: if teachesClass(resource.data.classCode);
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.classCode == myProfile().classCode
+        && request.resource.data.number == myProfile().number
+        && request.resource.data.text is string && request.resource.data.text.size() <= 200
+        && request.resource.data.level in [1, 2, 3];
+      allow update, delete: if false;
+    }
+  }
+}
