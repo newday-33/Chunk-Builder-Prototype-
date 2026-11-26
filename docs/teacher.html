@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chunk Builder · 교사용</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  --ground:#EEF3F1; --surface:#FFFFFF; --ink:#18222E; --muted:#556270; --line:#CFDAD6;
+  --primary:#0E6B66; --primary-ink:#FFFFFF; --primary-tint:#DDF0EE;
+  --l1:#7FB8A4; --l2:#2F8F86; --l3:#0E4F4B;
+  --display:'Jua','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --body:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#121A1E; --surface:#1B252B; --ink:#E8EEF0; --muted:#A3B1B8; --line:#2E3C43;
+    --primary:#4FB3AB; --primary-ink:#0D1B1A; --primary-tint:#173B3A;
+    --l1:#3E6F63; --l2:#4FB3AB; --l3:#A6E3DC; color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 20px 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+.brand{font-family:var(--display);font-size:24px;color:var(--primary)}
+h1{font-family:var(--display);font-weight:400;font-size:32px;margin:0 0 6px}
+h2{font-family:var(--display);font-weight:400;font-size:22px;margin:28px 0 12px}
+.lead{color:var(--muted);margin:0 0 20px}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-weight:500}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-ink);font-weight:700}
+.btn.link{border:none;background:none;color:var(--primary);padding:0 4px;min-height:36px;text-decoration:underline}
+input,select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);padding:0 12px}
+.note{color:var(--muted);font-size:14px}
+.classes{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.classbtn{text-align:left;width:100%;display:flex;flex-direction:column;gap:4px}
+.classbtn .code{font-family:var(--display);font-size:26px;letter-spacing:.06em;color:var(--primary)}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.stat .num{font-family:var(--display);font-size:34px;line-height:1.2}
+.stat .lab{color:var(--muted);font-size:14px}
+.bar{display:flex;height:18px;border-radius:9px;overflow:hidden;background:var(--line);margin:8px 0}
+.bar span{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tablewrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:16px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--surface);position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+.sent{font-family:var(--display);font-size:19px;white-space:normal}
+.msg{min-height:24px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="brand">Chunk Builder 교사용</span>
+    <div class="row" id="userBar" hidden><span class="note" id="whoami"></span><button class="btn" id="logoutBtn" type="button">로그아웃</button></div>
+  </header>
+  <main id="app" aria-live="polite"></main>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
+
+const fbApp = initializeApp(firebaseConfig);
+const auth = getAuth(fbApp);
+const db = getFirestore(fbApp);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const LEVEL_ICON = { 1:"🌱", 2:"🌿", 3:"🌳" };
+
+let me = null;
+let V = { view:"loading", msg:"", classes:[], cls:null, students:[], sentences:[], student:null };
+
+/* ---------- views ---------- */
+function vLogin(){
+  return `<h1>교사용 화면</h1><p class="lead">교사로 등록된 구글 계정으로 로그인해 주세요.</p>
+  <button class="btn primary" type="button" data-act="login">Google 계정으로 로그인</button><p class="msg">${esc(V.msg)}</p>`;
+}
+function vNotTeacher(){
+  return `<h1>교사로 등록되지 않은 계정이에요</h1>
+  <p class="lead">${esc(me.email)} 계정은 아직 교사 명단에 없어요. Firebase 콘솔의 Firestore에서 <b>teachers</b> 컬렉션에 이 이메일을 문서 ID로 추가한 뒤 새로고침해 주세요.</p>`;
+}
+function vClasses(){
+  return `<h1>내 학급</h1><p class="lead">학급을 누르면 학생들의 학습 기록을 볼 수 있어요.</p>
+  <div class="classes">${V.classes.map(c => `
+    <button type="button" class="card classbtn" data-act="open" data-code="${esc(c.code)}">
+      <span>${esc(c.name)}</span><span class="code">${esc(c.code)}</span><span class="note">학급 코드 · 녹음 도장 ${c.practiceN}회</span>
+    </button>`).join("") || `<p class="note">아직 만든 학급이 없어요. 아래에서 첫 학급을 만들어 보세요.</p>`}</div>
+  <h2>새 학급 만들기</h2>
+  <div class="card row">
+    <label for="cName" class="note">학급 이름</label><input id="cName" maxlength="20" placeholder="예: 5학년 3반">
+    <label for="cN" class="note">녹음 도장</label>
+    <select id="cN">${[0,1,2,3,4,5].map(n => `<option value="${n}" ${n===3?"selected":""}>${n===0?"끄기":n+"회"}</option>`).join("")}</select>
+    <button type="button" class="btn primary" data-act="create">학급 만들기</button>
+  </div><p class="msg">${esc(V.msg)}</p>`;
+}
+function aggregate(){
+  const byUid = {};
+  V.students.forEach(s => byUid[s.uid] = { ...s, n:0, chunkSum:0, mine:0, practiced:0, maxLevel:0, writeOk:0, last:0 });
+  V.sentences.forEach(x => {
+    const a = byUid[x.uid]; if(!a) return;
+    a.n++; a.chunkSum += x.chunkCount || 0; a.mine += x.mine || 0; a.practiced += x.practiced || 0;
+    a.maxLevel = Math.max(a.maxLevel, x.level || 0); if(x.writeAllOk) a.writeOk++;
+    a.last = Math.max(a.last, x.at || 0);
+  });
+  return Object.values(byUid).sort((p,q) => p.number - q.number);
+}
+function fmtDate(ms){ if(!ms) return "–"; const d = new Date(ms); return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; }
+function vClass(){
+  const c = V.cls; const rows = aggregate(); const S = V.sentences;
+  const total = S.length;
+  const avgChunk = total ? (S.reduce((t,x) => t + (x.chunkCount||0), 0) / total).toFixed(1) : "–";
+  const withMine = total ? Math.round(S.filter(x => (x.mine||0) > 0).length / total * 100) + "%" : "–";
+  const lv = [1,2,3].map(l => S.filter(x => x.level === l).length);
+  const pct = n => total ? (n/total*100) : 0;
+  return `<div class="row" style="justify-content:space-between">
+    <div><button type="button" class="btn link" data-act="back">← 내 학급</button><h1>${esc(c.name)}</h1>
+    <p class="note" style="margin:0">학급 코드 <b style="font-size:20px;letter-spacing:.06em">${esc(c.code)}</b> · 학생에게 이 코드를 알려 주세요.</p></div>
+    <div class="row">
+      <label for="setN" class="note">녹음 도장</label>
+      <select id="setN">${[0,1,2,3,4,5].map(n => `<option value="${n}" ${n===c.practiceN?"selected":""}>${n===0?"끄기":n+"회"}</option>`).join("")}</select>
+      <button type="button" class="btn" data-act="saveN">적용</button>
+      <button type="button" class="btn" data-act="reload">새로고침</button>
+      <button type="button" class="btn primary" data-act="csv" ${total?"":"disabled"}>CSV 내려받기</button>
+    </div>
+  </div>
+  <p class="msg">${esc(V.msg)}</p>
+  <div class="stats">
+    <div class="card stat"><div class="num">${V.students.length}</div><div class="lab">참여 학생</div></div>
+    <div class="card stat"><div class="num">${total}</div><div class="lab">저장된 문장</div></div>
+    <div class="card stat"><div class="num">${avgChunk}</div><div class="lab">문장당 평균 chunk</div></div>
+    <div class="card stat"><div class="num">${withMine}</div><div class="lab">직접 쓴 표현이 들어간 문장</div></div>
+  </div>
+  <h2>단계별 문장</h2>
+  <div class="card">
+    <div class="bar" role="img" aria-label="1단계 ${lv[0]}개, 2단계 ${lv[1]}개, 3단계 ${lv[2]}개">
+      <span style="width:${pct(lv[0])}%;background:var(--l1)"></span><span style="width:${pct(lv[1])}%;background:var(--l2)"></span><span style="width:${pct(lv[2])}%;background:var(--l3)"></span>
+    </div>
+    <div class="legend"><span><i style="background:var(--l1)"></i>🌱 단어 바꾸기 ${lv[0]}</span><span><i style="background:var(--l2)"></i>🌿 chunk 1개 ${lv[1]}</span><span><i style="background:var(--l3)"></i>🌳 chunk 2개 ${lv[2]}</span></div>
+  </div>
+  <h2>학생별 기록</h2>
+  ${rows.length ? `<div class="tablewrap"><table>
+    <thead><tr><th class="num">번호</th><th>별명</th><th class="num">문장</th><th class="num">평균 chunk</th><th>최고 단계</th><th class="num">직접 쓴 표현</th><th class="num">녹음 연습</th><th class="num">쓰기 성공</th><th>최근 활동</th><th></th></tr></thead>
+    <tbody>${rows.map(r => `<tr>
+      <td class="num">${r.number}</td><td>${esc(r.nickname)}</td><td class="num">${r.n}</td>
+      <td class="num">${r.n ? (r.chunkSum/r.n).toFixed(1) : "–"}</td><td>${r.maxLevel ? LEVEL_ICON[r.maxLevel] + " " + r.maxLevel + "단계" : "–"}</td>
+      <td class="num">${r.mine}</td><td class="num">${r.practiced}</td><td class="num">${r.writeOk}</td><td>${fmtDate(r.last)}</td>
+      <td><button type="button" class="btn link" data-act="student" data-uid="${esc(r.uid)}" ${r.n?"":"disabled"}>문장 보기</button></td>
+    </tr>`).join("")}</tbody></table></div>` : `<div class="card note">아직 이 학급에 들어온 학생이 없어요. 학생들이 로그인한 뒤 학급 코드를 입력하면 여기에 나타나요.</div>`}`;
+}
+function vStudent(){
+  const s = V.students.find(x => x.uid === V.student);
+  const list = V.sentences.filter(x => x.uid === V.student).sort((a,b) => b.at - a.at);
+  return `<button type="button" class="btn link" data-act="backClass">← ${esc(V.cls.name)}</button>
+  <h1>${s.number}번 · ${esc(s.nickname)}</h1><p class="lead">만든 문장 ${list.length}개 · 최근 순</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>날짜</th><th>단계</th><th>문장</th><th class="num">chunk</th><th class="num">직접 쓴 표현</th><th class="num">녹음 연습</th><th>쓰기</th></tr></thead>
+    <tbody>${list.map(x => `<tr><td>${fmtDate(x.at)}</td><td>${LEVEL_ICON[x.level] || ""}</td><td class="sent">${esc(x.text)}</td>
+      <td class="num">${x.chunkCount||0}</td><td class="num">${x.mine||0}</td><td class="num">${x.practiced||0}</td><td>${x.writeAllOk ? "✓" : ""}</td></tr>`).join("")}</tbody>
+  </table></div>`;
+}
+function render(){
+  const v = V.view;
+  $("#app").innerHTML = v === "loading" ? `<div class="card note">불러오는 중이에요…</div>` : v === "login" ? vLogin() : v === "notTeacher" ? vNotTeacher()
+    : v === "classes" ? vClasses() : v === "class" ? vClass() : vStudent();
+}
+function go(view){ V.view = view; render(); window.scrollTo(0,0); }
+
+/* ---------- data ---------- */
+async function loadClasses(){
+  const snap = await getDocs(query(collection(db, "classes"), where("teacherUid", "==", me.uid)));
+  V.classes = snap.docs.map(d => ({ code:d.id, ...d.data() })).sort((a,b) => a.name.localeCompare(b.name, "ko"));
+}
+async function openClass(code){
+  V.view = "loading"; render();
+  const c = V.classes.find(x => x.code === code);
+  const [us, ss] = await Promise.all([
+    getDocs(query(collection(db, "users"), where("classCode", "==", code))),
+    getDocs(query(collection(db, "sentences"), where("classCode", "==", code)))
+  ]);
+  V.cls = c;
+  V.students = us.docs.map(d => ({ uid:d.id, ...d.data() }));
+  V.sentences = ss.docs.map(d => { const x = d.data(); return { ...x, at: x.createdAt ? x.createdAt.toMillis() : 0 }; });
+  V.msg = ""; go("class");
+}
+function newCode(){ const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; return Array.from({ length:6 }, () => A[Math.floor(Math.random()*A.length)]).join(""); }
+async function createClass(){
+  const name = ($("#cName").value || "").trim(); const practiceN = +$("#cN").value;
+  if(!name){ V.msg = "학급 이름을 써 주세요."; render(); return; }
+  let code = newCode();
+  for(let i = 0; i < 5 && (await getDoc(doc(db, "classes", code))).exists(); i++) code = newCode();
+  await setDoc(doc(db, "classes", code), { name, practiceN, teacherUid: me.uid, createdAt: serverTimestamp() });
+  await loadClasses(); V.msg = `‘${name}’ 학급을 만들었어요. 학급 코드는 ${code}예요.`; render();
+}
+function csv(){
+  const nick = {}; V.students.forEach(s => nick[s.uid] = s.nickname);
+  const head = ["번호","별명","날짜","단계","문장","표현","단어","직접쓴단어","누구와","어디서","언제","chunk수","직접쓴표현수","녹음연습","숨기기최대","쓰기성공"];
+  const q = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
+  const rows = V.sentences.slice().sort((a,b) => a.number - b.number || a.at - b.at).map(x => [
+    x.number, nick[x.uid], x.at ? new Date(x.at).toISOString() : "", x.level, x.text, x.exprId, x.word, x.customWord ? 1 : 0,
+    x.chunks?.who, x.chunks?.where, x.chunks?.when, x.chunkCount, x.mine, x.practiced, x.hideMax, x.writeAllOk ? 1 : 0
+  ].map(q).join(","));
+  const blob = new Blob(["\ufeff" + [head.map(q).join(","), ...rows].join("\n")], { type:"text/csv;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${V.cls.name}-${V.cls.code}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", async ev => {
+  const b = ev.target.closest("[data-act]"); if(!b) return;
+  const a = b.dataset.act;
+  try{
+    if(a === "login"){ await signInWithPopup(auth, new GoogleAuthProvider()); }
+    if(a === "create") await createClass();
+    if(a === "open") await openClass(b.dataset.code);
+    if(a === "reload") await openClass(V.cls.code);
+    if(a === "back"){ V.msg = ""; go("classes"); }
+    if(a === "backClass") go("class");
+    if(a === "student"){ V.student = b.dataset.uid; go("student"); }
+    if(a === "csv") csv();
+    if(a === "saveN"){
+      const n = +$("#setN").value;
+      await updateDoc(doc(db, "classes", V.cls.code), { practiceN:n });
+      V.cls.practiceN = n; V.classes.find(x => x.code === V.cls.code).practiceN = n;
+      V.msg = `녹음 도장을 ${n === 0 ? "껐어요" : n + "회로 바꿨어요"}. 학생은 다시 로그인하면 적용돼요.`; render();
+    }
+  }catch(err){ console.error(err); V.msg = "처리하지 못했어요. 권한과 인터넷 연결을 확인해 주세요."; if(V.view === "loading") V.view = "classes"; render(); }
+});
+$("#logoutBtn").addEventListener("click", () => signOut(auth));
+onAuthStateChanged(auth, async user => {
+  me = user; $("#userBar").hidden = !user;
+  if(!user){ V.msg = ""; go("login"); return; }
+  $("#whoami").textContent = user.email;
+  try{
+    const t = await getDoc(doc(db, "teachers", user.email));
+    if(!t.exists()){ go("notTeacher"); return; }
+    await loadClasses(); go("classes");
+  }catch(err){ console.error(err); go("notTeacher"); }
+});
+render();
+</script>
+</body>
+</html>

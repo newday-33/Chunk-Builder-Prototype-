@@ -2,9 +2,9 @@
 
 학생이 구글 계정으로 로그인해 문장을 만들면, 학습 기록이 Firebase에 쌓이고 교사가 학급별로 확인할 수 있는 버전입니다.
 
-- `public/index.html` : 학생용 앱
-- `public/teacher.html` : 교사용 화면 (학급 만들기, 학생별 기록, CSV 내려받기)
-- `public/firebase-config.js` : 내 Firebase 프로젝트 정보를 넣는 파일
+- `docs/index.html` : 학생용 앱
+- `docs/teacher.html` : 교사용 화면 (학급 만들기, 학생별 기록, CSV 내려받기)
+- `docs/firebase-config.js` : 내 Firebase 프로젝트 정보를 넣는 파일
 - `firestore.rules` : 누가 무엇을 읽고 쓸 수 있는지 정한 보안 규칙
 - `firebase.json` : 배포 설정
 
@@ -12,7 +12,7 @@
 
 1. https://console.firebase.google.com 에서 **프로젝트 추가**를 누릅니다. Google 애널리틱스는 꺼도 됩니다.
 2. 프로젝트 화면에서 **웹 앱 추가(</> 아이콘)** 를 누르고 앱 이름을 적습니다.
-3. 화면에 나오는 `firebaseConfig` 값을 복사해 `public/firebase-config.js`에 붙여 넣습니다.
+3. 화면에 나오는 `firebaseConfig` 값을 복사해 `docs/firebase-config.js`에 붙여 넣습니다.
 
 ## 2. 구글 로그인 켜기
 
@@ -70,4 +70,4 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 
 ## 단원 바꾸기
 
-`public/index.html` 안의 `const EXPR = [...]` 목록에 주요표현, 단어, chunk를 넣으면 다른 단원으로 바꿀 수 있습니다. 교사가 화면에서 단원을 입력하는 기능은 다음 버전에서 추가할 예정입니다.
+`docs/index.html` 안의 `const EXPR = [...]` 목록에 주요표현, 단어, chunk를 넣으면 다른 단원으로 바꿀 수 있습니다. 교사가 화면에서 단원을 입력하는 기능은 다음 버전에서 추가할 예정입니다.
