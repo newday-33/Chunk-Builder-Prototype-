@@ -130,6 +130,16 @@ textarea{width:100%;min-height:96px;border-radius:16px;border:2px solid var(--li
 .checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .check{padding:6px 12px;border-radius:999px;font-size:15px;border:1.5px solid var(--line)}
 .check.ok{background:var(--good-tint);border-color:var(--good);color:var(--good);font-weight:700}
+.check.punct{border-style:dashed}
+.check.punct.ok{border-style:solid}
+.pfix{margin:6px 0 0;padding-left:18px;color:var(--ink);font-size:15px}
+.pfix li{margin:2px 0}
+.pq{margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--line)}
+.psentence{font-family:var(--display);font-size:clamp(22px,4vw,30px);margin:6px 0 10px}
+.pslot{display:inline-block;min-width:1.2em;text-align:center;border-bottom:4px dotted var(--primary);color:var(--primary);margin-left:2px}
+.pbtn{width:60px;height:60px;border-radius:16px;border:2px solid var(--line);background:var(--surface);font-family:var(--display);font-size:34px;line-height:1}
+.pbtn[aria-pressed="true"]{border-color:var(--good);background:var(--good-tint);color:var(--good)}
+.pbtn .pn{display:block;font-family:var(--body);font-size:11px;color:var(--muted);margin-top:2px}
 .banklist{display:flex;flex-direction:column;gap:12px}
 .bankitem{display:flex;align-items:center;gap:12px}
 .bankitem .s{flex:1;font-family:var(--display);font-size:22px;line-height:1.4}
@@ -439,23 +449,68 @@ function tilesHTML(){
   const done = S.tilesPicked.length === letters.length;
   return `<p class="note" style="margin:0">글자 카드를 순서대로 눌러 <b>${esc(target)}</b>를 만들어요. 다 만들면 공책에도 따라 써요.</p>
   <div class="slots" aria-label="만든 글자">${slots}</div>
-  ${done ? `<p class="status">잘했어요! 이제 공책에 문장 전체를 따라 써 봐요.</p>` : `<div class="tiles">${S.tileOrder.map((t,j) => `<button type="button" class="tile" data-act="tile" data-j="${j}" ${used.has(j) ? "disabled" : ""}>${esc(t.c)}</button>`).join("")}</div>`}
+  ${done ? `<p class="status">잘했어요! 이제 문장 끝에 들어갈 문장부호를 골라요.</p>${punctPickHTML()}` : `<div class="tiles">${S.tileOrder.map((t,j) => `<button type="button" class="tile" data-act="tile" data-j="${j}" ${used.has(j) ? "disabled" : ""}>${esc(t.c)}</button>`).join("")}</div>`}
   <div class="row"><button type="button" class="btn" data-say="${esc(target)}">🔊 단어 듣기</button><button type="button" class="btn" data-act="tileReset">처음부터</button></div>`;
+}
+const PUNCT = [
+  { c:".", name:"마침표", why:"" },
+  { c:"?", name:"물음표", why:"물음표(?)는 무엇을 물어볼 때 써요. 이 문장은 내가 한 일을 말하는 문장이에요." },
+  { c:"!", name:"느낌표", why:"느낌표(!)는 아주 놀라거나 신날 때 써요. 이 문장은 차분하게 말하는 문장이에요." },
+  { c:",", name:"쉼표", why:"쉼표(,)는 문장 중간에서 잠깐 쉴 때 써요. 문장이 끝날 때는 쓰지 않아요." }
+];
+function punctPickHTML(){
+  const body = sentenceText().replace(/\.$/, "");
+  const ok = S.punctPick === ".";
+  const p = PUNCT.find(x => x.c === S.punctPick);
+  return `<div class="pq">
+    <p class="note" style="margin:0">문장 끝에 어떤 문장부호가 들어갈까요?</p>
+    <div class="psentence">${esc(body)}<span class="pslot">${S.punctPick ? esc(S.punctPick) : "&nbsp;"}</span></div>
+    <div class="row">${PUNCT.map(x => `<button type="button" class="pbtn" data-act="punct" data-c="${esc(x.c)}" aria-pressed="${S.punctPick === x.c}" aria-label="${x.name}">${esc(x.c)}<span class="pn">${x.name}</span></button>`).join("")}</div>
+    ${S.punctPick ? (ok ? `<p class="status" style="margin-top:10px">맞아요! 내가 한 일을 말하는 문장은 마침표(.)로 끝나요. 공책에도 문장 전체를 따라 써 봐요. 대문자로 시작하고 마침표로 끝내요.</p>`
+                        : `<p class="hint" style="color:var(--ink)">${esc(p.why)} 다시 골라 볼까요?</p>`) : ""}
+  </div>`;
 }
 function tileWord(){ return S.word.replace(/^the /,""); }
 function norm(s){ return s.toLowerCase().replace(/[^a-z\s]/g," ").replace(/\s+/g," ").trim(); }
+// 대문자로 시작하고 마침표 하나로 끝나는지 (문장부호 바르게 쓰기)
+function punctCheck(raw){
+  const t = raw.trim(); const fix = [];
+  const capOk = /^[A-Z]/.test(t);
+  if(!capOk) fix.push(/^[a-z]/.test(t) ? `첫 글자는 대문자로 써요. ${esc(t[0])} → ${esc(t[0].toUpperCase())}` : "문장은 영어 대문자로 시작해요.");
+  let dotOk = false;
+  if(/\s+\.$/.test(t)) fix.push("마침표는 띄우지 말고 마지막 단어에 붙여 써요. 예: park.");
+  else if(/\.{2,}$/.test(t)) fix.push("마침표는 하나만 찍어요.");
+  else if(/[?!]$/.test(t)) fix.push(t.endsWith("?") ? "물음표(?)는 물어볼 때 써요. 내가 한 일을 말하는 문장은 마침표(.)로 끝나요." : "느낌표(!)는 놀라거나 신날 때 써요. 이 문장은 마침표(.)로 끝내요.");
+  else if(/,$/.test(t)) fix.push("문장 끝에는 쉼표(,)가 아니라 마침표(.)를 찍어요.");
+  else if(!t.endsWith(".")) fix.push("문장 끝에 마침표(.)를 찍어요.");
+  else dotOk = true;
+  const inner = t.replace(/\.$/, "");
+  if(dotOk && /[.?!]/.test(inner)) { dotOk = false; fix.push("문장 중간에는 마침표·물음표·느낌표를 쓰지 않아요."); }
+  if(/\bi\b/.test(t) && !/^i\b/.test(t)) fix.push("나를 뜻하는 i는 언제나 대문자 I로 써요.");
+  const iOk = !/\bi\b/.test(t.slice(1));
+  return { capOk, dotOk, iOk, fix };
+}
 function checksHTML(){
   const ps = pieces();
   const groups = [{ text: ps[0].text + " " + ps[1].text }].concat(ps.slice(2).map(p => ({ text:p.text })));
   const typed = norm(S.writeText);
   if(!S.writeText.trim()) return "";
-  const allOk = groups.every(g => typed.includes(norm(g.text)));
-  if(allOk) S.writeAllOk = true;
-  return `<div class="checks">${groups.map(g => { const ok = typed.includes(norm(g.text)); return `<span class="check ${ok ? "ok" : ""}">${ok ? "✓ " : ""}${esc(g.text)}</span>`; }).join("")}</div>
-  <p class="status" style="margin-top:8px">${allOk ? "모든 덩어리를 다 썼어요! 공책에도 옮겨 써 봐요." : "초록색은 맞았어요. 나머지 덩어리를 다시 들어 볼까요?"}</p>`;
+  const wordsOk = groups.every(g => typed.includes(norm(g.text)));
+  const pc = punctCheck(S.writeText);
+  const punctOk = pc.capOk && pc.dotOk && pc.iOk;
+  const allOk = wordsOk && punctOk;
+  if(allOk){ S.writeAllOk = true; S.punctOk = true; }
+  const chip = (ok, label) => `<span class="check punct ${ok ? "ok" : ""}">${ok ? "✓ " : ""}${label}</span>`;
+  const status = allOk ? "모든 덩어리를 문장부호까지 바르게 썼어요! 공책에도 옮겨 써 봐요."
+    : wordsOk ? "덩어리는 다 맞았어요! 문장부호만 고쳐 볼까요?"
+    : "초록색은 맞았어요. 나머지 덩어리를 다시 들어 볼까요?";
+  return `<div class="checks">${groups.map(g => { const ok = typed.includes(norm(g.text)); return `<span class="check ${ok ? "ok" : ""}">${ok ? "✓ " : ""}${esc(g.text)}</span>`; }).join("")}
+    ${chip(pc.capOk && pc.iOk, "Aa 대문자")}${chip(pc.dotOk, ". 마침표")}</div>
+  ${pc.fix.length ? `<ul class="pfix">${pc.fix.map(f => `<li>${f}</li>`).join("")}</ul>` : ""}
+  <p class="status" style="margin-top:8px">${status}</p>`;
 }
 function typeHTML(){
-  return `<p class="note" style="margin:0 0 8px">문장을 가리고 기억나는 대로 써 봐요. 맞은 덩어리는 초록색이 돼요.</p>
+  return `<p class="note" style="margin:0 0 8px">문장을 가리고 기억나는 대로 써 봐요. 대문자로 시작하고 마침표(.)로 끝내요. 맞은 부분은 초록색이 돼요.</p>
   <textarea id="writeBox" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="여기에 영어로 써요">${esc(S.writeText)}</textarea>
   <div id="checkArea">${checksHTML()}</div>`;
 }
@@ -586,18 +641,23 @@ document.addEventListener("click", ev => {
     if(S.chunks[k] === v){ S.openCat = null; render(); return; }
     applyChunk(k, v); if(S.chunks[k] === v){ S.openCat = null; S.draft[k] = ""; } render();
   }
-  if(a === "toPractice"){ S.stamps = 0; S.practiced = 0; S.hideMax = 0; S.writeAllOk = false; S.justStamped = false; S.hide = 0; S.tilesPicked = []; S.usedIdx = []; S.tileOrder = []; S.writeText = ""; go("practice"); }
+  if(a === "toPractice"){ S.stamps = 0; S.practiced = 0; S.hideMax = 0; S.writeAllOk = false; S.punctOk = false; S.punctPick = null; S.punctTries = 0; S.justStamped = false; S.hide = 0; S.tilesPicked = []; S.usedIdx = []; S.tileOrder = []; S.writeText = ""; go("practice"); }
   if(a === "hideMore"){ S.hide++; S.hideMax = Math.max(S.hideMax || 0, S.hide); render(); }
   if(a === "hideReset"){ S.hide = 0; render(); }
   if(a === "tile"){
     const j = +b.dataset.j; const t = S.tileOrder[j];
     const letters = tileWord().replace(/ /g,"").split("");
     const nextChar = letters[S.tilesPicked.length];
-    if(t.c === nextChar){ S.tilesPicked.push(t.c); if(S.tilesPicked.length === letters.length) S.writeAllOk = true; S.usedIdx = (S.usedIdx || []).concat(j); S.hint = ""; }
+    if(t.c === nextChar){ S.tilesPicked.push(t.c); S.usedIdx = (S.usedIdx || []).concat(j); S.hint = ""; }
     else { S.hint = "다른 글자를 찾아볼까요? 🔊로 단어를 다시 들어 봐요."; }
     render();
   }
-  if(a === "tileReset"){ S.tilesPicked = []; S.usedIdx = []; S.tileOrder = []; S.hint = ""; render(); }
+  if(a === "tileReset"){ S.tilesPicked = []; S.usedIdx = []; S.tileOrder = []; S.punctPick = null; S.hint = ""; render(); }
+  if(a === "punct"){
+    S.punctPick = b.dataset.c; S.punctTries = (S.punctTries || 0) + 1;
+    if(S.punctPick === "."){ S.punctOk = true; S.writeAllOk = true; }
+    render();
+  }
   if(a === "spoke"){ addStamp(); render(); S.justStamped = false; }
   if(a === "login") doLogin();
   if(a === "join") doJoin();
@@ -613,7 +673,7 @@ document.addEventListener("click", ev => {
       ...(S.grow ? { parentId: S.grow.parentId, rootId: S.grow.rootId, growStep: S.grow.growStep } : {}),
       chunkCount: chunkCount(), mine, customWord: isCustomWord(),
       practiced: S.practiced || 0, hideMax: S.hideMax || 0,
-      writeAllOk: !!S.writeAllOk, createdAt: serverTimestamp()
+      writeAllOk: !!S.writeAllOk, punctOk: !!S.punctOk, ...(S.level === 1 ? { punctTries: S.punctTries || 0 } : {}), createdAt: serverTimestamp()
     }).then(ref => {
       const g = S.grow;
       bank.push({ id:ref.id, text, practiced:S.practiced || 0, chunks:chunkCount(), chunkMap:chunks, word:S.word, exprId:g ? g.fromExprId : S.expr, unitId:g ? g.fromUnitId : UNIT_ID,

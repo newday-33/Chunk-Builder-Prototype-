@@ -496,9 +496,9 @@ function vStudent(){
   ${chainsHTML(V.student)}
   <h2>문장 기록 <span class="note">최근 순</span></h2>
   <div class="tablewrap"><table>
-    <thead><tr><th>날짜</th><th>단계</th><th>문장</th><th class="num">chunk</th><th class="num">직접 쓴 표현</th><th class="num">녹음 연습</th><th>쓰기</th><th>다시 키움</th></tr></thead>
+    <thead><tr><th>날짜</th><th>단계</th><th>문장</th><th class="num">chunk</th><th class="num">직접 쓴 표현</th><th class="num">녹음 연습</th><th>쓰기</th><th>문장부호</th><th>다시 키움</th></tr></thead>
     <tbody>${list.map(x => `<tr><td>${fmtDate(x.at)}</td><td>${LEVEL_ICON[x.level] || ""}</td><td class="sent">${esc(x.text)}</td>
-      <td class="num">${x.chunkCount||0}</td><td class="num">${x.mine||0}</td><td class="num">${x.practiced||0}</td><td>${x.writeAllOk ? "✓" : ""}</td><td>${x.parentId ? `🌱 ${x.growStep || 1}번째` : ""}</td></tr>`).join("")}</tbody>
+      <td class="num">${x.chunkCount||0}</td><td class="num">${x.mine||0}</td><td class="num">${x.practiced||0}</td><td>${x.writeAllOk ? "✓" : ""}</td><td>${x.punctOk === undefined ? "–" : x.punctOk ? "✓" : ""}</td><td>${x.parentId ? `🌱 ${x.growStep || 1}번째` : ""}</td></tr>`).join("")}</tbody>
   </table></div>`;
 }
 function render(){
@@ -536,12 +536,12 @@ async function createClass(){
 }
 function csv(){
   const nick = {}; V.students.forEach(s => nick[s.uid] = s.nickname);
-  const head = ["번호","별명","날짜","단원","단계","문장","표현","단어","직접쓴단어","누구와","어디서","언제","chunk수","직접쓴표현수","녹음연습","숨기기최대","쓰기성공","문장ID","키운문장ID(원래)","처음문장ID","다시키운횟수"];
+  const head = ["번호","별명","날짜","단원","단계","문장","표현","단어","직접쓴단어","누구와","어디서","언제","chunk수","직접쓴표현수","녹음연습","숨기기최대","쓰기성공","문장ID","키운문장ID(원래)","처음문장ID","다시키운횟수","문장부호바르게","문장부호고른횟수(1단계)"];
   const q = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
   const rows = V.sentences.slice().sort((a,b) => a.number - b.number || a.at - b.at).map(x => [
     x.number, nick[x.uid], x.at ? new Date(x.at).toISOString() : "", x.unitId || "default", x.level, x.text, x.exprId, x.word, x.customWord ? 1 : 0,
     x.chunks?.who, x.chunks?.where, x.chunks?.when, x.chunkCount, x.mine, x.practiced, x.hideMax, x.writeAllOk ? 1 : 0,
-    x.id, x.parentId || "", x.rootId || "", x.growStep || 0
+    x.id, x.parentId || "", x.rootId || "", x.growStep || 0, x.punctOk === undefined ? "" : (x.punctOk ? 1 : 0), x.punctTries ?? ""
   ].map(q).join(","));
   const blob = new Blob(["\ufeff" + [head.map(q).join(","), ...rows].join("\n")], { type:"text/csv;charset=utf-8" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${V.cls.name}-${V.cls.code}.csv`; a.click();
