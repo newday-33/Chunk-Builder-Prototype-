@@ -23,6 +23,7 @@
   }
 }
 *,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -58,6 +59,21 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 tr:last-child td{border-bottom:none}
 .sent{font-family:var(--display);font-size:19px;white-space:normal}
 .msg{min-height:24px;color:var(--muted);margin-top:10px}
+.tabs{margin-bottom:16px}
+.lessons{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.lessonbtn{text-align:left;width:100%;display:flex;flex-direction:column;gap:4px;min-height:110px;border-style:dashed}
+.lessonbtn.filled{border-style:solid;border-color:var(--primary)}
+.lessonbtn .ln{font-family:var(--display);font-size:22px;color:var(--primary)}
+.lessonbtn .lt{font-weight:500;white-space:normal}
+.ed{margin-bottom:14px;display:flex;flex-direction:column;gap:8px}
+.lab{font-size:14px;color:var(--muted);font-weight:500;margin-top:4px}
+.grid3{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.grid3 > div{display:flex;flex-direction:column;gap:6px}
+input.wide{width:100%}
+input.short{width:72px;text-align:center}
+.words{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.wrow{display:flex;gap:6px}.wrow input:not(.short){flex:1;min-width:0}
+textarea{width:100%;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:8px 12px;resize:vertical}
 </style>
 </head>
 <body>
@@ -82,7 +98,115 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const LEVEL_ICON = { 1:"🌱", 2:"🌿", 3:"🌳" };
 
 let me = null;
-let V = { view:"loading", msg:"", classes:[], cls:null, students:[], sentences:[], student:null };
+let V = { view:"loading", msg:"", classes:[], cls:null, students:[], sentences:[], student:null, units:[], unit:null, grade:5 };
+
+/* ---------- 단원 관리 ---------- */
+const CATS = ["who", "where", "when"];
+const CAT_DEFAULT = { who:"누구와?", where:"어디서?", when:"언제?" };
+const MAX_LESSON = g => g <= 4 ? 11 : 12;
+const EXAMPLE = [
+  { pre:"I went to the", ko:"~에 갔어요", pic:"🏖️", words:[["beach","해변","🏖️"],["park","공원","🌳"],["zoo","동물원","🦁"],["museum","박물관","🏛️"]], cats:{ who:["누구와?","with my family\nwith my friends"], where:["어떻게?","by bus\nby car"], when:["언제?","last weekend\non Saturday"] } },
+  { pre:"I played", ko:"~을 했어요", pic:"⚽", words:[["soccer","축구","⚽"],["badminton","배드민턴","🏸"],["the piano","피아노","🎹"],["computer games","컴퓨터 게임","🎮"]], cats:{ who:["누구와?","with my friends\nwith my brother"], where:["어디서?","at the park\nat school"], when:["언제?","after school\nyesterday"] } },
+  { pre:"I ate", ko:"~을 먹었어요", pic:"🦐", words:[["seafood","해산물","🦐"],["pizza","피자","🍕"],["tteokbokki","떡볶이","🍢"],["ice cream","아이스크림","🍦"]], cats:{ who:["누구와?","with my family\nwith my grandma"], where:["어디서?","at a restaurant\nat home"], when:["언제?","last night\nfor lunch"] } },
+  { pre:"I saw a", ko:"~을 봤어요", pic:"🎬", words:[["movie","영화","🎬"],["rainbow","무지개","🌈"],["magic show","마술쇼","🎩"],["parade","퍼레이드","🎉"]], cats:{ who:["누구와?","with my mom\nwith my friends"], where:["어디서?","at the mall\nin the park"], when:["언제?","on Sunday\nyesterday"] } },
+  { pre:"I made a", ko:"~을 만들었어요", pic:"🎥", words:[["video","영상","🎥"],["cake","케이크","🎂"],["card","카드","💌"],["robot","로봇","🤖"]], cats:{ who:["누구와?","with my sister\nwith my dad"], where:["어디서?","at home\nat school"], when:["언제?","last weekend\nyesterday"] } },
+  { pre:"I visited my", ko:"~을 방문했어요", pic:"👵", words:[["grandparents","조부모님","👵"],["uncle","삼촌","👨"],["aunt","이모·고모","👩"],["cousin","사촌","🧒"]], cats:{ who:["누구와?","with my parents\nwith my brother"], where:["어디서?","in Busan\nin the countryside"], when:["언제?","on Chuseok\nlast weekend"] } }
+];
+function blankExpr(){ return { pre:"", ko:"", pic:"", words:[0,1,2,3].map(() => ({ w:"", ko:"", e:"" })), cats:{ who:{ name:CAT_DEFAULT.who, opts:"" }, where:{ name:CAT_DEFAULT.where, opts:"" }, when:{ name:CAT_DEFAULT.when, opts:"" } } }; }
+function exampleExprs(){
+  return EXAMPLE.map(x => ({ pre:x.pre, ko:x.ko, pic:x.pic, words:x.words.map(([w,ko,e]) => ({ w, ko, e })),
+    cats:Object.fromEntries(CATS.map(k => [k, { name:x.cats[k][0], opts:x.cats[k][1] }])) }));
+}
+function toEditor(grade, lesson, u){
+  if(!u) return { grade, lesson, title:"", exprs:[blankExpr()] };
+  return { grade, lesson, title:u.title || "", exprs:(u.exprs || []).map(x => {
+    const ws = (x.words || []).map(w => ({ w:w.w || "", ko:w.ko || "", e:w.e || "" }));
+    while(ws.length < 4) ws.push({ w:"", ko:"", e:"" });
+    return { pre:x.pre || "", ko:x.ko || "", pic:x.pic || "", words:ws,
+      cats:Object.fromEntries(CATS.map(k => [k, { name:(x.catNames && x.catNames[k]) || CAT_DEFAULT[k], opts:((x.cats && x.cats[k]) || []).join("\n") }])) };
+  }) };
+}
+const enClean = v => String(v || "").replace(/\s+/g, " ").trim();
+function fromEditor(){
+  const u = V.unit; const problems = [];
+  const exprs = u.exprs.map((x, i) => {
+    const pre = enClean(x.pre); const words = x.words.filter(w => enClean(w.w)).map(w => ({ w:enClean(w.w).slice(0,30), ko:enClean(w.ko).slice(0,20), e:enClean(w.e).slice(0,4) }));
+    if(!pre && !words.length) return null;
+    if(!pre) problems.push(`표현 ${i+1}: 문장 앞부분을 써 주세요.`);
+    if(!words.length) problems.push(`표현 ${i+1}: 단어를 하나 이상 써 주세요.`);
+    const cats = {}, catNames = {};
+    CATS.forEach(k => { cats[k] = String(x.cats[k].opts || "").split("\n").map(enClean).filter(Boolean).slice(0,4).map(s => s.slice(0,40)); catNames[k] = enClean(x.cats[k].name).slice(0,10) || CAT_DEFAULT[k]; });
+    return { id:"e" + i, pre:pre.slice(0,40), ko:enClean(x.ko).slice(0,20), pic:enClean(x.pic).slice(0,4), words, cats, catNames };
+  }).filter(Boolean);
+  if(!exprs.length) problems.push("표현을 하나 이상 넣어 주세요.");
+  return { exprs, problems };
+}
+async function loadUnits(){
+  const snap = await getDocs(query(collection(db, "units"), where("ownerUid", "==", me.uid)));
+  V.units = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((a,b) => a.grade - b.grade || a.lesson - b.lesson);
+}
+function unitLabel(u){ return `${u.grade}학년 Lesson ${u.lesson}${u.title ? " · " + u.title : ""}`; }
+function vUnits(){
+  const g = V.grade;
+  const cards = Array.from({ length:MAX_LESSON(g) }, (_, i) => i + 1).map(n => {
+    const u = V.units.find(x => x.grade === g && x.lesson === n);
+    return `<button type="button" class="card lessonbtn ${u ? "filled" : ""}" data-act="editUnit" data-lesson="${n}">
+      <span class="ln">Lesson ${n}</span>
+      <span class="lt">${u ? esc(u.title || "제목 없음") : "비어 있음"}</span>
+      <span class="note">${u ? `표현 ${(u.exprs || []).length}개` : "눌러서 만들기"}</span>
+    </button>`;
+  }).join("");
+  return `<button type="button" class="btn link" data-act="back">← 내 학급</button>
+  <h1>단원 관리</h1><p class="lead">단원마다 주요표현, 단어, chunk를 넣어 두면 학급에서 골라 쓸 수 있어요.</p>
+  <div class="row tabs" role="tablist">${[3,4,5,6].map(n => `<button type="button" role="tab" class="btn ${n === g ? "primary" : ""}" aria-selected="${n === g}" data-act="grade" data-g="${n}">${n}학년</button>`).join("")}</div>
+  <div class="lessons">${cards}</div>`;
+}
+function vEditor(){
+  const u = V.unit;
+  const field = (f, val, ph, cls, max) => `<input class="${cls || ""}" data-f="${f}" value="${esc(val)}" placeholder="${esc(ph)}" maxlength="${max || 40}" autocomplete="off" spellcheck="false">`;
+  return `<button type="button" class="btn link" data-act="units">← 단원 목록</button>
+  <h1>${u.grade}학년 Lesson ${u.lesson}</h1>
+  <div class="card ed">
+    <label class="lab">단원 제목 (학생 첫 화면에 크게 보여요)</label>
+    ${field("title", u.title, "예: What did you do last weekend?", "wide", 60)}
+    <div class="row"><button type="button" class="btn" data-act="example">예시 불러오기 (과거 경험 6문장)</button><span class="note">지금 입력한 내용은 예시로 바뀌어요.</span></div>
+  </div>
+  ${u.exprs.map((x, i) => `
+  <div class="card ed">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">주요표현 ${i+1}</h2><button type="button" class="btn link" data-act="delExpr" data-i="${i}">삭제</button></div>
+    <div class="grid3">
+      <div><label class="lab">문장 앞부분 (빈칸 앞까지)</label>${field(`x.${i}.pre`, x.pre, "예: I went to the", "wide")}</div>
+      <div><label class="lab">한국어 뜻</label>${field(`x.${i}.ko`, x.ko, "예: ~에 갔어요", "wide", 20)}</div>
+      <div><label class="lab">그림(이모지)</label>${field(`x.${i}.pic`, x.pic, "🏖️", "short", 4)}</div>
+    </div>
+    <label class="lab">빈칸에 들어갈 단어 (영어 · 한국어 뜻 · 그림)</label>
+    <div class="words">${x.words.map((w, j) => `<div class="wrow">${field(`x.${i}.w.${j}.w`, w.w, "beach")}${field(`x.${i}.w.${j}.ko`, w.ko, "해변", "", 20)}${field(`x.${i}.w.${j}.e`, w.e, "🏖️", "short", 4)}</div>`).join("")}</div>
+    <label class="lab">chunk (한 줄에 하나씩, 최대 4개)</label>
+    <div class="grid3">${CATS.map(k => `<div>${field(`x.${i}.c.${k}.name`, x.cats[k].name, CAT_DEFAULT[k], "wide", 10)}
+      <textarea data-f="x.${i}.c.${k}.opts" rows="4" placeholder="${k === "who" ? "with my family\nwith my friends" : k === "where" ? "at the park\nat school" : "last weekend\non Saturday"}">${esc(x.cats[k].opts)}</textarea></div>`).join("")}</div>
+  </div>`).join("")}
+  <div class="row" style="justify-content:space-between;margin-top:14px">
+    <button type="button" class="btn" data-act="addExpr" ${u.exprs.length >= 8 ? "disabled" : ""}>+ 주요표현 추가 (최대 8개)</button>
+    <button type="button" class="btn primary" data-act="saveUnit">저장</button>
+  </div>
+  <p class="msg">${esc(V.msg)}</p>`;
+}
+function setPath(path, value){
+  const p = path.split(".");
+  if(p[0] === "title"){ V.unit.title = value; return; }
+  const x = V.unit.exprs[+p[1]]; if(!x) return;
+  if(p[2] === "w") x.words[+p[3]][p[4]] = value;
+  else if(p[2] === "c") x.cats[p[3]][p[4]] = value;
+  else x[p[2]] = value;
+}
+async function saveUnit(){
+  const { exprs, problems } = fromEditor();
+  if(problems.length){ V.msg = problems.join(" "); render(); return; }
+  const u = V.unit; const id = `${me.uid}_${u.grade}_${u.lesson}`;
+  await setDoc(doc(db, "units", id), { ownerUid:me.uid, grade:u.grade, lesson:u.lesson, title:enClean(u.title).slice(0,60), exprs, updatedAt:serverTimestamp() });
+  await loadUnits();
+  V.msg = "저장했어요. 학급 화면에서 이 단원을 '현재 단원'으로 고르면 학생 앱에 나와요."; render();
+}
 
 /* ---------- views ---------- */
 function vLogin(){
@@ -94,7 +218,8 @@ function vNotTeacher(){
   <p class="lead">${esc(me.email)} 계정은 아직 교사 명단에 없어요. Firebase 콘솔의 Firestore에서 <b>teachers</b> 컬렉션에 이 이메일을 문서 ID로 추가한 뒤 새로고침해 주세요.</p>`;
 }
 function vClasses(){
-  return `<h1>내 학급</h1><p class="lead">학급을 누르면 학생들의 학습 기록을 볼 수 있어요.</p>
+  return `<div class="row" style="justify-content:space-between"><h1>내 학급</h1><button type="button" class="btn" data-act="units">📚 단원 관리</button></div>
+  <p class="lead">학급을 누르면 학생들의 학습 기록을 볼 수 있어요.</p>
   <div class="classes">${V.classes.map(c => `
     <button type="button" class="card classbtn" data-act="open" data-code="${esc(c.code)}">
       <span>${esc(c.name)}</span><span class="code">${esc(c.code)}</span><span class="note">학급 코드 · 녹음 도장 ${c.practiceN}회</span>
@@ -130,6 +255,9 @@ function vClass(){
     <div><button type="button" class="btn link" data-act="back">← 내 학급</button><h1>${esc(c.name)}</h1>
     <p class="note" style="margin:0">학급 코드 <b style="font-size:20px;letter-spacing:.06em">${esc(c.code)}</b> · 학생에게 이 코드를 알려 주세요.</p></div>
     <div class="row">
+      <label for="setUnit" class="note">현재 단원</label>
+      <select id="setUnit"><option value="">기본 예시 (과거 경험)</option>${V.units.map(u => `<option value="${esc(u.id)}" ${u.id === (c.activeUnit || "") ? "selected" : ""}>${esc(unitLabel(u))}</option>`).join("")}</select>
+      <button type="button" class="btn" data-act="saveUnitSel">적용</button>
       <label for="setN" class="note">녹음 도장</label>
       <select id="setN">${[0,1,2,3,4,5].map(n => `<option value="${n}" ${n===c.practiceN?"selected":""}>${n===0?"끄기":n+"회"}</option>`).join("")}</select>
       <button type="button" class="btn" data-act="saveN">적용</button>
@@ -175,7 +303,7 @@ function vStudent(){
 function render(){
   const v = V.view;
   $("#app").innerHTML = v === "loading" ? `<div class="card note">불러오는 중이에요…</div>` : v === "login" ? vLogin() : v === "notTeacher" ? vNotTeacher()
-    : v === "classes" ? vClasses() : v === "class" ? vClass() : vStudent();
+    : v === "classes" ? vClasses() : v === "class" ? vClass() : v === "units" ? vUnits() : v === "editor" ? vEditor() : vStudent();
 }
 function go(view){ V.view = view; render(); window.scrollTo(0,0); }
 
@@ -207,10 +335,10 @@ async function createClass(){
 }
 function csv(){
   const nick = {}; V.students.forEach(s => nick[s.uid] = s.nickname);
-  const head = ["번호","별명","날짜","단계","문장","표현","단어","직접쓴단어","누구와","어디서","언제","chunk수","직접쓴표현수","녹음연습","숨기기최대","쓰기성공"];
+  const head = ["번호","별명","날짜","단원","단계","문장","표현","단어","직접쓴단어","누구와","어디서","언제","chunk수","직접쓴표현수","녹음연습","숨기기최대","쓰기성공"];
   const q = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
   const rows = V.sentences.slice().sort((a,b) => a.number - b.number || a.at - b.at).map(x => [
-    x.number, nick[x.uid], x.at ? new Date(x.at).toISOString() : "", x.level, x.text, x.exprId, x.word, x.customWord ? 1 : 0,
+    x.number, nick[x.uid], x.at ? new Date(x.at).toISOString() : "", x.unitId || "default", x.level, x.text, x.exprId, x.word, x.customWord ? 1 : 0,
     x.chunks?.who, x.chunks?.where, x.chunks?.when, x.chunkCount, x.mine, x.practiced, x.hideMax, x.writeAllOk ? 1 : 0
   ].map(q).join(","));
   const blob = new Blob(["\ufeff" + [head.map(q).join(","), ...rows].join("\n")], { type:"text/csv;charset=utf-8" });
@@ -218,12 +346,25 @@ function csv(){
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
+function loginError(err){
+  const c = (err && err.code) || "";
+  if(c.includes("unauthorized-domain")) return "이 주소가 Firebase 승인된 도메인에 없어요. Authentication → 설정 → 승인된 도메인을 확인해 주세요. (" + c + ")";
+  if(c.includes("popup-blocked")) return "팝업이 막혔어요. 주소창 오른쪽의 팝업 차단 아이콘에서 허용해 주세요. (" + c + ")";
+  if(c.includes("popup-closed") || c.includes("cancelled-popup")) return "로그인 창이 닫혔어요. 다시 눌러 주세요. (" + c + ")";
+  if(c.includes("api-key") || c.includes("referer") || c.includes("requests-from-referer")) return "API 키 웹사이트 제한에 이 주소가 없거나 아직 적용 중이에요. (" + c + ")";
+  if(c.includes("operation-not-allowed")) return "Firebase에서 Google 로그인이 꺼져 있어요. (" + c + ")";
+  return "로그인하지 못했어요. 오류 코드: " + (c || (err && err.message) || "알 수 없음");
+}
 /* ---------- events ---------- */
 document.addEventListener("click", async ev => {
   const b = ev.target.closest("[data-act]"); if(!b) return;
   const a = b.dataset.act;
   try{
-    if(a === "login"){ await signInWithPopup(auth, new GoogleAuthProvider()); }
+    if(a === "login"){
+      try{ await signInWithPopup(auth, new GoogleAuthProvider()); }
+      catch(err){ console.error(err); V.msg = loginError(err); render(); }
+      return;
+    }
     if(a === "create") await createClass();
     if(a === "open") await openClass(b.dataset.code);
     if(a === "reload") await openClass(V.cls.code);
@@ -231,6 +372,19 @@ document.addEventListener("click", async ev => {
     if(a === "backClass") go("class");
     if(a === "student"){ V.student = b.dataset.uid; go("student"); }
     if(a === "csv") csv();
+    if(a === "units"){ V.msg = ""; go("units"); }
+    if(a === "grade"){ V.grade = +b.dataset.g; render(); }
+    if(a === "editUnit"){ const n = +b.dataset.lesson; V.unit = toEditor(V.grade, n, V.units.find(x => x.grade === V.grade && x.lesson === n)); V.msg = ""; go("editor"); }
+    if(a === "addExpr"){ if(V.unit.exprs.length < 8) V.unit.exprs.push(blankExpr()); render(); }
+    if(a === "delExpr"){ V.unit.exprs.splice(+b.dataset.i, 1); if(!V.unit.exprs.length) V.unit.exprs.push(blankExpr()); render(); }
+    if(a === "example"){ V.unit.exprs = exampleExprs(); if(!V.unit.title) V.unit.title = "What did you do last weekend?"; render(); }
+    if(a === "saveUnit") await saveUnit();
+    if(a === "saveUnitSel"){
+      const id = $("#setUnit").value;
+      await updateDoc(doc(db, "classes", V.cls.code), { activeUnit:id });
+      V.cls.activeUnit = id; V.classes.find(x => x.code === V.cls.code).activeUnit = id;
+      V.msg = id ? `현재 단원을 ‘${unitLabel(V.units.find(u => u.id === id))}’로 바꿨어요. 학생은 다시 로그인하면 적용돼요.` : "기본 예시 단원으로 바꿨어요."; render();
+    }
     if(a === "saveN"){
       const n = +$("#setN").value;
       await updateDoc(doc(db, "classes", V.cls.code), { practiceN:n });
@@ -240,6 +394,7 @@ document.addEventListener("click", async ev => {
   }catch(err){ console.error(err); V.msg = "처리하지 못했어요. 권한과 인터넷 연결을 확인해 주세요."; if(V.view === "loading") V.view = "classes"; render(); }
 });
 $("#logoutBtn").addEventListener("click", () => signOut(auth));
+document.addEventListener("input", ev => { const f = ev.target.dataset && ev.target.dataset.f; if(f && V.unit) setPath(f, ev.target.value); });
 onAuthStateChanged(auth, async user => {
   me = user; $("#userBar").hidden = !user;
   if(!user){ V.msg = ""; go("login"); return; }
@@ -247,7 +402,7 @@ onAuthStateChanged(auth, async user => {
   try{
     const t = await getDoc(doc(db, "teachers", user.email));
     if(!t.exists()){ go("notTeacher"); return; }
-    await loadClasses(); go("classes");
+    await Promise.all([loadClasses(), loadUnits()]); go("classes");
   }catch(err){ console.error(err); go("notTeacher"); }
 });
 render();

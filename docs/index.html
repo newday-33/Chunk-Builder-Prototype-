@@ -44,6 +44,7 @@
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
@@ -159,7 +160,9 @@ const db = getFirestore(fbApp);
 let me = null;      // Firebase 로그인 사용자
 let profile = null; // users/{uid}: classCode, number, nickname
 let klass = null;   // classes/{code}
-const EXPR = [
+const UNIT_DEFAULT_TITLE = "지난 주말에 뭐 했어?";
+let UNIT_TITLE = UNIT_DEFAULT_TITLE, UNIT_ID = "default";
+let EXPR = [
   { id:"went", pre:"I went to the", pic:"🏖️", ko:"~에 갔어요",
     words:[{w:"beach",e:"🏖️",ko:"해변"},{w:"park",e:"🌳",ko:"공원"},{w:"zoo",e:"🦁",ko:"동물원"},{w:"museum",e:"🏛️",ko:"박물관"}],
     cats:{ who:["with my family","with my friends"], where:["by bus","by car"], when:["last weekend","on Saturday"] },
@@ -257,7 +260,7 @@ function stripHTML(opts){
 
 /* views */
 function viewHome(){
-  return `<h1>지난 주말에 뭐 했어?</h1>
+  return `<h1>${esc(UNIT_TITLE)}</h1>
   <p class="lead">말하고 싶은 문장을 골라요. 🔊를 누르면 들을 수 있어요.</p>
   <div class="grid g3">${EXPR.map(e => `
     <div class="card expr">
@@ -269,20 +272,23 @@ function viewHome(){
       <button type="button" class="say" data-say="${esc(e.pre+" "+e.words[0].w+".")}" aria-label="듣기">🔊</button>
     </div>`).join("")}</div>`;
 }
+function catKeys(e){ return CAT_ORDER.filter(k => ((e.cats[k] || []).length > 0) || (e.catNames && e.catNames[k])); }
 function viewLevel(){
-  const e = E();
+  const e = E(); const ks = catKeys(e);
+  const c1 = ks[0] ? ((e.cats[ks[0]] || [])[0] || "…") : ""; const c2 = ks[1] ? ((e.cats[ks[1]] || [])[0] || "…") : "";
+  const ex = [e.pre + " ____.", e.pre + " " + e.words[0].w + " " + c1 + ".", e.pre + " " + e.words[0].w + " " + c1 + " " + c2 + "."];
   return `<h1>오늘은 어떤 단계로 해 볼까?</h1>
   <p class="lead">어느 단계든 괜찮아요. 쉬우면 다음 단계에 도전해요.</p>
-  <div class="grid g3">${LEVELS.map(l => `
-    <button type="button" class="card level" data-act="pickLevel" data-n="${l.n}">
+  <div class="grid g3">${LEVELS.map((l,i) => { const ok = ks.length >= l.need; return `
+    <button type="button" class="card level" data-act="pickLevel" data-n="${l.n}" ${ok ? "" : "disabled"} style="${ok ? "" : "opacity:.45;cursor:not-allowed"}">
       <span class="icon" aria-hidden="true">${l.icon}</span>
       <span class="name">${l.name}</span>
-      <span class="ex">${esc(l.ex.replace("I went to the", e.pre).replace("beach", e.words[0].w).replace("with my family", e.cats.who[0]).replace("last weekend", e.cats.when[0]))}</span>
-      <span class="note">${l.ko}</span>
-    </button>`).join("")}</div>`;
+      <span class="ex">${esc(ex[i])}</span>
+      <span class="note">${ok ? l.ko : "이 표현은 이 단계를 쓸 수 없어요"}</span>
+    </button>`; }).join("")}</div>`;
 }
 function isCustomWord(){ return !!S.word && !E().words.some(w => w.w === S.word); }
-function isCustomChunk(k){ return !!S.chunks[k] && !E().cats[k].includes(S.chunks[k]); }
+function isCustomChunk(k){ return !!S.chunks[k] && !(E().cats[k] || []).includes(S.chunks[k]); }
 function starters(e, k){
   if(k === "who") return ["with"];
   if(k === "where") return e.catNames.where === "어떻게?" ? ["by", "on foot"] : ["at", "in"];
@@ -295,7 +301,7 @@ function customChunkHTML(e, k){
   }
   return `<div class="custom-chunk">
     <div class="row" style="gap:6px;margin-bottom:6px">${starters(e,k).map(s => `<button type="button" class="starter" data-act="starter" data-cat="${k}" data-val="${esc(s)}">${esc(s)} ~</button>`).join("")}</div>
-    <div class="row"><input id="cin-${k}" class="cin" data-enter="addChunk" data-cat="${k}" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${e.catNames[k]} 직접 쓰기" placeholder="예: ${esc(e.cats[k][0])}" value="${mine ? esc(S.chunks[k]) : esc(S.draft[k] || "")}">
+    <div class="row"><input id="cin-${k}" class="cin" data-enter="addChunk" data-cat="${k}" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(e.catNames[k])} 직접 쓰기" placeholder="${(e.cats[k] || [])[0] ? "예: " + esc(e.cats[k][0]) : "영어로 써요"}" value="${mine ? esc(S.chunks[k]) : esc(S.draft[k] || "")}">
     <button type="button" class="btn primary" data-act="addChunk" data-cat="${k}">붙이기</button></div>
   </div>`;
 }
@@ -317,10 +323,10 @@ function viewBuild(){
   let status = !S.word ? "그림을 눌러 단어를 골라요" : lv.need === 0 ? "완성! 아래 버튼을 눌러요" : n < lv.need ? `chunk ${lv.need - n}개를 더 붙여요` : `chunk ${n}개를 붙였어요!`;
   const cats = lv.need === 0 ? "" : `
     <h2 class="section-title">덩어리(chunk) 붙이기 <span class="note">${lv.need}개</span></h2>
-    <div class="cats">${CAT_ORDER.map(k => `
+    <div class="cats">${catKeys(e).map(k => `
       <div class="card cat ${k}">
-        <h3>${e.catNames[k]}</h3>
-        ${e.cats[k].map(c => `<div class="chipline">
+        <h3>${esc(e.catNames[k])}</h3>
+        ${(e.cats[k] || []).map(c => `<div class="chipline">
           <button type="button" class="chip" data-act="pickChunk" data-cat="${k}" data-val="${esc(c)}" aria-pressed="${S.chunks[k]===c}">${esc(c)}</button>
           <button type="button" class="say" data-say="${esc(c)}" aria-label="${esc(c)} 듣기">🔊</button>
         </div>`).join("")}
@@ -515,7 +521,7 @@ document.addEventListener("click", ev => {
     b.disabled = true;
     addDoc(collection(db, "sentences"), {
       uid: me.uid, classCode: profile.classCode, number: profile.number,
-      text, exprId: S.expr, level: S.level, word: S.word, chunks,
+      text, unitId: UNIT_ID, exprId: S.expr, level: S.level, word: S.word, chunks,
       chunkCount: chunkCount(), mine, customWord: isCustomWord(),
       practiced: S.practiced || 0, hideMax: S.hideMax || 0,
       writeAllOk: !!S.writeAllOk, createdAt: serverTimestamp()
@@ -567,7 +573,7 @@ async function doLogin(){
   const provider = new GoogleAuthProvider();
   if(ALLOWED_DOMAIN) provider.setCustomParameters({ hd: ALLOWED_DOMAIN });
   try{ await signInWithPopup(auth, provider); }
-  catch(err){ console.error(err); showLogin("로그인하지 못했어요. 다시 눌러 주세요."); }
+  catch(err){ console.error(err); showLogin("로그인하지 못했어요. 오류 코드: " + ((err && err.code) || (err && err.message) || "알 수 없음")); }
 }
 async function doJoin(){
   const code = ($("#jCode").value || "").trim().toUpperCase();
@@ -589,6 +595,20 @@ async function afterProfile(){
   profile = ps.data();
   const cs = await getDoc(doc(db, "classes", profile.classCode));
   klass = cs.exists() ? cs.data() : null;
+  if(klass && klass.activeUnit){
+    try{
+      const us = await getDoc(doc(db, "units", klass.activeUnit));
+      const u = us.exists() ? us.data() : null;
+      const ex = u && Array.isArray(u.exprs) ? u.exprs.filter(x => x && x.pre && Array.isArray(x.words) && x.words.length) : [];
+      if(ex.length){
+        EXPR = ex.map((x, i) => ({ id: x.id || ("e" + i), pre: x.pre, pic: x.pic || "💬", ko: x.ko || "",
+          words: x.words.map(w => ({ w: w.w, e: w.e || "🔤", ko: w.ko || "" })),
+          cats: { who: (x.cats && x.cats.who) || [], where: (x.cats && x.cats.where) || [], when: (x.cats && x.cats.when) || [] },
+          catNames: { who: (x.catNames && x.catNames.who) || "누구와?", where: (x.catNames && x.catNames.where) || "어디서?", when: (x.catNames && x.catNames.when) || "언제?" } }));
+        UNIT_TITLE = u.title || `${u.grade}학년 Lesson ${u.lesson}`; UNIT_ID = klass.activeUnit;
+      }
+    }catch(err){ console.error(err); }
+  }
   practiceN = klass && Number.isInteger(klass.practiceN) ? klass.practiceN : 3;
   $("#whoami").textContent = `${profile.number}번 · ${profile.nickname}`;
   $("#userBar").hidden = false;

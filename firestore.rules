@@ -31,10 +31,31 @@ service cloud.firestore {
         && request.resource.data.practiceN is int
         && request.resource.data.practiceN >= 0 && request.resource.data.practiceN <= 5;
       allow update: if signedIn() && resource.data.teacherUid == request.auth.uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'practiceN'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'practiceN', 'activeUnit'])
+        && (!('activeUnit' in request.resource.data) || (request.resource.data.activeUnit is string && request.resource.data.activeUnit.size() <= 200))
         && request.resource.data.practiceN is int
         && request.resource.data.practiceN >= 0 && request.resource.data.practiceN <= 5;
       allow delete: if false;
+    }
+
+    // 단원: 교사가 자기 단원을 만들고 고침, 로그인한 사람은 읽기 가능 (문서 ID = 교사uid_학년_차시)
+    match /units/{unitId} {
+      allow read: if signedIn();
+      allow create: if validUnit(unitId);
+      allow update: if validUnit(unitId) && resource.data.ownerUid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.ownerUid == request.auth.uid;
+    }
+    function validUnit(unitId) {
+      let d = request.resource.data;
+      return isTeacher()
+        && d.ownerUid == request.auth.uid
+        && d.keys().hasOnly(['ownerUid', 'grade', 'lesson', 'title', 'exprs', 'updatedAt'])
+        && d.grade in [3, 4, 5, 6]
+        && d.lesson is int && d.lesson >= 1
+        && ((d.grade <= 4 && d.lesson <= 11) || (d.grade >= 5 && d.lesson <= 12))
+        && unitId == request.auth.uid + '_' + string(d.grade) + '_' + string(d.lesson)
+        && d.title is string && d.title.size() <= 60
+        && d.exprs is list && d.exprs.size() >= 1 && d.exprs.size() <= 8;
     }
 
     // 학생 프로필: 번호와 별명만 저장. 본인과 담당 교사만 읽기
