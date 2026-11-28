@@ -1,11 +1,12 @@
 // Firebase 프로젝트 설정 (웹 앱 구성값)
 export const firebaseConfig = {
-  apiKey: "AIzaSyBSG5cLfRp1ZJRbEcKlDZ180i-Px4cDl-k",
-  authDomain: "gen-lang-client-0778173626.firebaseapp.com",
-  projectId: "gen-lang-client-0778173626",
-  storageBucket: "gen-lang-client-0778173626.firebasestorage.app",
-  messagingSenderId: "931104427847",
-  appId: "1:931104427847:web:5a60f90e34c438a4224662"
+  apiKey: "AIzaSyANzzTgak_zlHZiQr_3UxcUP9GtJg_XpZ4",
+  authDomain: "chunk-builder.firebaseapp.com",
+  projectId: "chunk-builder",
+  storageBucket: "chunk-builder.firebasestorage.app",
+  messagingSenderId: "911166722962",
+  appId: "1:911166722962:web:87990f240ca3bf8f61e74b",
+  measurementId: "G-YTKKT0TDVS"
 };
 
 // 학교 Google Workspace 계정만 받으려면 도메인을 적으세요. 예: "myschool.es.kr"
