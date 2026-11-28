@@ -118,6 +118,16 @@ textarea{width:100%;min-height:96px;border-radius:16px;border:2px solid var(--li
 .bankitem .s{flex:1;font-family:var(--display);font-size:22px;line-height:1.4}
 .bankitem .meta{font-size:13px;color:var(--muted)}
 .wordcard.mine{border-style:dashed}
+.chain{display:flex;flex-direction:column;gap:0}
+.chain .bankitem + .growarrow{margin-top:6px}
+.growarrow{color:var(--primary);font-size:14px;font-weight:700;padding:4px 0 6px 52px}
+.bankitem .date{flex:none;width:44px;font-size:13px;color:var(--muted);text-align:center;line-height:1.3}
+.bankitem.old .s{color:var(--muted);font-size:19px}
+.bankitem mark{background:var(--primary-tint);color:inherit;border-bottom:3px solid var(--primary);border-radius:4px;padding:0 3px}
+.growbtn{flex:none;min-height:44px;padding:0 12px;border-radius:14px;border:1.5px solid var(--primary);background:var(--surface);color:var(--primary);font-weight:700;font-size:15px}
+.growbanner{background:var(--primary-tint);border-radius:16px;padding:10px 14px;margin-bottom:12px;font-size:15px}
+.growbanner b{font-family:var(--display);font-weight:400;font-size:19px}
+.chip.locked,.wordcard.locked{opacity:.55;cursor:not-allowed}
 .chip.mine{width:100%;border-style:dashed;margin-top:2px;flex:none}
 .custom{margin-top:12px;display:flex;flex-direction:column;gap:10px}
 .custom label{font-size:15px;color:var(--muted)}
@@ -134,7 +144,7 @@ textarea{width:100%;min-height:96px;border-radius:16px;border:2px solid var(--li
 .empty{text-align:center;padding:40px 16px;color:var(--muted)}
 .note{font-size:14px;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){.pop{animation:none}.tape{transform:none!important}}
-@media (max-width:560px){.wrap{padding:14px 14px 40px}.strip{padding:18px 14px}}
+@media (max-width:560px){.wrap{padding:14px 14px 40px}.strip{padding:18px 14px}.chain .bankitem{flex-wrap:wrap}.chain .bankitem > div{flex:1 1 calc(100% - 56px)!important}.chain .bankitem > .say{margin-left:56px}.growarrow{padding-left:56px}}
 </style>
 </head>
 <body>
@@ -188,6 +198,7 @@ let EXPR = [
     cats:{ who:["with my parents","with my brother"], where:["in Busan","in the countryside"], when:["on Chuseok","last weekend"] },
     catNames:{ who:"누구와?", where:"어디서?", when:"언제?" } }
 ];
+const DEFAULT_EXPR = EXPR; // 기본 단원 (지난 문장을 다시 키울 때 씀)
 const LEVELS = [
   { n:1, icon:"🌱", name:"단어 바꾸기", need:0, ex:"I went to the ____." , ko:"빈칸에 내 단어를 넣어요" },
   { n:2, icon:"🌿", name:"chunk 1개 붙이기", need:1, ex:"I went to the beach with my family.", ko:"덩어리 하나를 붙여요" },
@@ -212,7 +223,9 @@ let rec = { state:"idle", url:null, msg:"" };
 
 async function loadBank(){
   const snap = await getDocs(query(collection(db, "sentences"), where("uid", "==", me.uid)));
-  bank = snap.docs.map(d => d.data()).map(x => ({ text:x.text, chunks:x.chunkCount, mine:x.mine, practiced:x.practiced, icon:(LEVELS[x.level-1] || LEVELS[0]).icon, at:x.createdAt ? x.createdAt.toMillis() : Date.now() }))
+  bank = snap.docs.map(d => ({ id:d.id, ...d.data() })).map(x => ({ id:x.id, text:x.text, chunks:x.chunkCount || 0, chunkMap:x.chunks || {}, word:x.word, exprId:x.exprId, unitId:x.unitId || "default",
+    level:x.level || 1, mine:x.mine, practiced:x.practiced, parentId:x.parentId || null, rootId:x.rootId || null, growStep:x.growStep || 0,
+    icon:(LEVELS[(x.level || 1)-1] || LEVELS[0]).icon, at:x.createdAt ? x.createdAt.toMillis() : Date.now() }))
     .sort((a,b) => a.at - b.at);
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
@@ -232,7 +245,7 @@ if("speechSynthesis" in window){ speechSynthesis.getVoices(); }
 function flash(msg){ S.hint = msg; render(); }
 
 /* sentence model */
-function E(){ return EXPR.find(x => x.id === S.expr); }
+function E(){ return S.growExpr || EXPR.find(x => x.id === S.expr); }
 function pieces(){
   const e = E(); const out = [{ cls:"pre", text:e.pre }];
   out.push(S.word ? { cls:"word", text:S.word } : { cls:"blank", text:"____" });
@@ -295,6 +308,7 @@ function starters(e, k){
   return ["on", "last", "after"];
 }
 function customChunkHTML(e, k){
+  if(isLocked(k)) return `<p class="note" style="margin:6px 0 0">🔒 지난 문장의 chunk예요</p>`;
   const mine = isCustomChunk(k);
   if(S.openCat !== k){
     return `<button type="button" class="chip mine" data-act="openCat" data-cat="${k}" aria-pressed="${mine}">✏️ ${mine ? esc(S.chunks[k]) : "직접 쓰기"}</button>`;
@@ -306,7 +320,10 @@ function customChunkHTML(e, k){
   </div>`;
 }
 function clean(v){ return v.replace(/[^A-Za-z' -]/g, " ").replace(/\s+/g, " ").trim(); }
+function isLocked(k){ return !!(S.grow && S.grow.locked[k]); }
+const LOCK_MSG = "지난 문장에 있던 부분은 그대로 두고, 새 chunk를 하나 더 붙여요.";
 function applyChunk(k, v){
+  if(isLocked(k)){ S.hint = LOCK_MSG; return; }
   const need = LEVELS[S.level-1].need;
   S.hint = "";
   if(S.chunks[k] === v){ delete S.chunks[k]; return; }
@@ -327,13 +344,14 @@ function viewBuild(){
       <div class="card cat ${k}">
         <h3>${esc(e.catNames[k])}</h3>
         ${(e.cats[k] || []).map(c => `<div class="chipline">
-          <button type="button" class="chip" data-act="pickChunk" data-cat="${k}" data-val="${esc(c)}" aria-pressed="${S.chunks[k]===c}">${esc(c)}</button>
+          <button type="button" class="chip ${isLocked(k) ? "locked" : ""}" data-act="pickChunk" data-cat="${k}" data-val="${esc(c)}" aria-pressed="${S.chunks[k]===c}">${esc(c)}</button>
           <button type="button" class="say" data-say="${esc(c)}" aria-label="${esc(c)} 듣기">🔊</button>
         </div>`).join("")}
         ${customChunkHTML(e, k)}
       </div>`).join("")}</div>`;
   return `<div class="strip">
-    <div class="label"><span>${lv.icon} ${lv.name}</span><button type="button" class="navbtn" data-act="toLevel">단계 바꾸기</button></div>
+    <div class="label"><span>${lv.icon} ${lv.name}</span>${S.grow ? `<button type="button" class="navbtn" data-act="cancelGrow">그만 키우기</button>` : `<button type="button" class="navbtn" data-act="toLevel">단계 바꾸기</button>`}</div>
+    ${S.grow ? `<div class="growbanner">🌱 지난 문장 다시 키우기 · ${fmtDay(S.grow.fromAt)}에 만든 <b>${esc(S.grow.fromText)}</b><br>단어와 붙어 있던 chunk는 그대로 두고, <b>chunk 하나</b>를 더 붙여요.</div>` : ""}
     ${stripHTML()}
     <div class="row" style="justify-content:space-between;margin-top:14px">
       <span class="status">${status}</span>
@@ -345,10 +363,10 @@ function viewBuild(){
   </div>
   <h2 class="section-title">단어 고르기</h2>
   <div class="grid g4">${e.words.map(w => `
-    <button type="button" class="wordcard" data-act="pickWord" data-val="${esc(w.w)}" aria-pressed="${S.word===w.w}">
+    <button type="button" class="wordcard ${S.grow ? "locked" : ""}" data-act="pickWord" data-val="${esc(w.w)}" aria-pressed="${S.word===w.w}">
       <span class="pic" aria-hidden="true">${w.e}</span><span class="en">${esc(w.w)}</span><span class="ko">${esc(w.ko)}</span>
     </button>`).join("")}
-    <button type="button" class="wordcard mine" data-act="openWord" aria-pressed="${isCustomWord()}" aria-expanded="${S.openWord}">
+    <button type="button" class="wordcard mine ${S.grow ? "locked" : ""}" data-act="openWord" aria-pressed="${isCustomWord()}" aria-expanded="${S.openWord}">
       <span class="pic" aria-hidden="true">✏️</span><span class="en">${isCustomWord() ? esc(S.word) : "my word"}</span><span class="ko">내가 쓰고 싶은 단어</span>
     </button></div>
   ${S.openWord ? `<div class="card custom">
@@ -430,16 +448,66 @@ function teacherHTML(){
     <div class="row">${[0,1,2,3,4,5].map(n => `<button type="button" class="starter" data-act="setN" data-n="${n}" aria-pressed="${practiceN === n}">${n === 0 ? "끄기" : n + "회"}</button>`).join("")}</div>
   </details>`;
 }
+function fmtDay(ms){ const d = new Date(ms); return `${d.getMonth()+1}/${d.getDate()}`; }
+function canGrow(b){ return !!b.word && b.chunks < 2 && !bank.some(x => x.parentId === b.id); }
+// 새로 붙은 chunk에 표시
+function markAdded(b, parent){
+  let html = esc(b.text);
+  if(!parent) return html;
+  CAT_ORDER.forEach(k => { const v = b.chunkMap[k]; if(v && parent.chunkMap[k] !== v){ const e = esc(v); html = html.replace(e, `<mark>${e}</mark>`); } });
+  return html;
+}
 function viewBank(){
   if(!bank.length) return `<h1>내 표현 사전</h1><div class="card empty">아직 저장한 문장이 없어요.<br>문장을 만들고 <b>내 사전에 저장</b>을 눌러 봐요.<div style="margin-top:16px"><button type="button" class="btn primary" data-act="home">문장 만들러 가기</button></div></div>`;
-  return `<h1>내 표현 사전</h1><p class="lead">내가 만든 문장이 ${bank.length}개 쌓였어요.</p>
-  <div class="banklist">${bank.slice().reverse().map((b,ri) => { const i = bank.length - 1 - ri; return `
-    <div class="card bankitem">
-      <div style="flex:1"><div class="s">${esc(b.text)}</div><div class="meta">${b.icon} chunk ${b.chunks}개${b.mine ? ` · ✏️ 내가 쓴 표현 ${b.mine}개` : ""}${b.practiced ? ` · 🎙️ ${b.practiced}번 연습` : ""}</div></div>
+  const byId = Object.fromEntries(bank.map(b => [b.id, b]));
+  const chains = {};
+  bank.forEach(b => { const r = (b.rootId && byId[b.rootId]) ? b.rootId : b.id; (chains[r] = chains[r] || []).push(b); });
+  const list = Object.values(chains).map(c => c.sort((a,b) => a.at - b.at)).sort((a,b) => b[b.length-1].at - a[a.length-1].at);
+  const grown = bank.filter(b => b.parentId).length;
+  return `<h1>내 표현 사전</h1><p class="lead">내가 만든 문장이 ${bank.length}개 쌓였어요.${grown ? ` 그중 ${grown}개는 지난 문장을 다시 키운 문장이에요. 🌱` : ""}<br><span class="note">🌱 다시 키우기를 누르면 지난 문장에 chunk를 하나 더 붙여 더 긴 문장으로 만들 수 있어요.</span></p>
+  <div class="banklist">${list.map(chain => `<div class="card chain">${chain.map((b, i) => {
+    const last = i === chain.length - 1; const parent = b.parentId ? byId[b.parentId] : null;
+    return `${i ? `<div class="growarrow">↓ chunk 하나 더 붙였어요</div>` : ""}
+    <div class="bankitem ${last ? "" : "old"}">
+      <span class="date">${fmtDay(b.at)}</span>
+      <div style="flex:1;min-width:0"><div class="s">${markAdded(b, parent)}</div><div class="meta">${b.icon} chunk ${b.chunks}개${b.mine ? ` · ✏️ 내가 쓴 표현 ${b.mine}개` : ""}${b.practiced ? ` · 🎙️ ${b.practiced}번 연습` : ""}</div></div>
       <button type="button" class="say" data-say="${esc(b.text)}" aria-label="듣기">🔊</button>
-    </div>`; }).join("")}</div>`;
+      ${canGrow(b) ? `<button type="button" class="growbtn" data-act="grow" data-id="${esc(b.id)}">🌱 다시 키우기</button>` : (last && b.chunks >= 2 ? `<span class="note" style="flex:none">🌳 다 컸어요</span>` : "")}
+    </div>`; }).join("")}</div>`).join("")}</div>`;
 }
-
+// 지난 문장의 표현(단어·chunk 목록) 찾기: 지금 단원 → 기본 단원 → 그 문장의 단원 → 문장에서 되살리기
+function normExpr(x, i){
+  return { id: x.id || ("e" + i), pre: x.pre, pic: x.pic || "💬", ko: x.ko || "",
+    words: (x.words || []).map(w => ({ w: w.w, e: w.e || "🔤", ko: w.ko || "" })),
+    cats: { who: (x.cats && x.cats.who) || [], where: (x.cats && x.cats.where) || [], when: (x.cats && x.cats.when) || [] },
+    catNames: { who: (x.catNames && x.catNames.who) || "누구와?", where: (x.catNames && x.catNames.where) || "어디서?", when: (x.catNames && x.catNames.when) || "언제?" } };
+}
+async function findExpr(b){
+  if(b.unitId === UNIT_ID){ const e = EXPR.find(x => x.id === b.exprId); if(e) return e; }
+  if(b.unitId === "default"){ const e = DEFAULT_EXPR.find(x => x.id === b.exprId); if(e) return e; }
+  else {
+    try{
+      const us = await getDoc(doc(db, "units", b.unitId));
+      const raw = us.exists() ? (us.data().exprs || []).find(x => x && x.id === b.exprId) : null;
+      if(raw && raw.pre) return normExpr(raw, 0);
+    }catch(err){ console.error(err); }
+  }
+  const at = b.text.indexOf(" " + b.word);
+  const pre = at > 0 ? b.text.slice(0, at) : b.text.replace(/\.$/, "");
+  return normExpr({ id: b.exprId || "old", pre, words: [{ w: b.word }] }, 0);
+}
+async function startGrow(id){
+  const b = bank.find(x => x.id === id); if(!b || !canGrow(b)) return;
+  const e = await findExpr(b);
+  const chunks = {}; CAT_ORDER.forEach(k => { if(b.chunkMap[k]) chunks[k] = b.chunkMap[k]; });
+  const locked = {}; Object.keys(chunks).forEach(k => locked[k] = true);
+  S.growExpr = { ...e, id: "grow:" + (e.id || "old") };
+  S.expr = S.growExpr.id; S.word = b.word; S.chunks = chunks;
+  S.level = Math.min(3, Object.keys(chunks).length + 2);
+  S.grow = { parentId: b.id, rootId: b.rootId || b.id, growStep: (b.growStep || 0) + 1, fromText: b.text, fromAt: b.at, fromExprId: b.exprId || null, fromUnitId: b.unitId, locked };
+  S.openWord = false; S.openCat = null; S.draft = {}; S.hide = 0;
+  go("build");
+}
 function viewLoading(){ return `<div class="card empty">불러오는 중이에요…</div>`; }
 function viewLogin(){
   return `<h1>안녕! 영어 문장을 키우러 가 볼까?</h1>
@@ -478,10 +546,13 @@ document.addEventListener("click", ev => {
   const b = ev.target.closest("[data-act]"); if(!b) return;
   const a = b.dataset.act;
   if(a === "home") go("home");
-  if(a === "pickExpr"){ S.expr = b.dataset.id; S.word = null; S.chunks = {}; S.openWord = false; S.openCat = null; S.draft = {}; go("level"); }
+  if(a === "grow"){ startGrow(b.dataset.id); return; }
+  if(a === "cancelGrow"){ S.grow = null; S.growExpr = null; S.chunks = {}; S.word = null; go("bank"); return; }
+  if(a === "pickExpr"){ S.grow = null; S.growExpr = null; S.expr = b.dataset.id; S.word = null; S.chunks = {}; S.openWord = false; S.openCat = null; S.draft = {}; go("level"); }
   if(a === "pickLevel"){ S.level = +b.dataset.n; S.chunks = {}; S.hide = 0; go("build"); }
   if(a === "toLevel") go("level");
   if(a === "toBuild"){ S.hide = 0; go("build"); }
+  if((a === "pickWord" || a === "openWord" || a === "addWord") && S.grow){ S.hint = "다시 키우기에서는 단어를 그대로 둬요. " + LOCK_MSG; render(); return; }
   if(a === "pickWord"){ S.word = b.dataset.val; S.hint = ""; speak(S.word); render(); }
   if(a === "pickChunk"){ applyChunk(b.dataset.cat, b.dataset.val); render(); }
   if(a === "openWord"){ S.openWord = !S.openWord; S.openCat = null; render(); if(S.openWord){ const i = $("#customWord"); if(i) i.focus(); } }
@@ -521,12 +592,16 @@ document.addEventListener("click", ev => {
     b.disabled = true;
     addDoc(collection(db, "sentences"), {
       uid: me.uid, classCode: profile.classCode, number: profile.number,
-      text, unitId: UNIT_ID, exprId: S.expr, level: S.level, word: S.word, chunks,
+      text, unitId: S.grow ? S.grow.fromUnitId : UNIT_ID, exprId: S.grow ? S.grow.fromExprId : S.expr, level: S.level, word: S.word, chunks,
+      ...(S.grow ? { parentId: S.grow.parentId, rootId: S.grow.rootId, growStep: S.grow.growStep } : {}),
       chunkCount: chunkCount(), mine, customWord: isCustomWord(),
       practiced: S.practiced || 0, hideMax: S.hideMax || 0,
       writeAllOk: !!S.writeAllOk, createdAt: serverTimestamp()
-    }).then(() => {
-      bank.push({ text, practiced:S.practiced || 0, chunks:chunkCount(), mine, icon:LEVELS[S.level-1].icon, at:Date.now() });
+    }).then(ref => {
+      const g = S.grow;
+      bank.push({ id:ref.id, text, practiced:S.practiced || 0, chunks:chunkCount(), chunkMap:chunks, word:S.word, exprId:g ? g.fromExprId : S.expr, unitId:g ? g.fromUnitId : UNIT_ID,
+        level:S.level, mine, parentId:g ? g.parentId : null, rootId:g ? g.rootId : null, growStep:g ? g.growStep : 0, icon:LEVELS[S.level-1].icon, at:Date.now() });
+      S.grow = null; S.growExpr = null;
       go("bank");
     }).catch(err => { b.disabled = false; S.hint = "저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요."; render(); console.error(err); });
   }
@@ -601,10 +676,7 @@ async function afterProfile(){
       const u = us.exists() ? us.data() : null;
       const ex = u && Array.isArray(u.exprs) ? u.exprs.filter(x => x && x.pre && Array.isArray(x.words) && x.words.length) : [];
       if(ex.length){
-        EXPR = ex.map((x, i) => ({ id: x.id || ("e" + i), pre: x.pre, pic: x.pic || "💬", ko: x.ko || "",
-          words: x.words.map(w => ({ w: w.w, e: w.e || "🔤", ko: w.ko || "" })),
-          cats: { who: (x.cats && x.cats.who) || [], where: (x.cats && x.cats.where) || [], when: (x.cats && x.cats.when) || [] },
-          catNames: { who: (x.catNames && x.catNames.who) || "누구와?", where: (x.catNames && x.catNames.where) || "어디서?", when: (x.catNames && x.catNames.when) || "언제?" } }));
+        EXPR = ex.map(normExpr);
         UNIT_TITLE = u.title || `${u.grade}학년 Lesson ${u.lesson}`; UNIT_ID = klass.activeUnit;
       }
     }catch(err){ console.error(err); }

@@ -90,6 +90,13 @@ textarea{width:100%;border-radius:12px;border:1.5px solid var(--line);background
 .figure .fnote{font-size:12px;color:#666;margin:8px 0 0}
 .gtable{margin-top:10px}
 .gtable summary{cursor:pointer;font-size:14px;color:var(--muted);min-height:32px}
+.chains{display:flex;flex-direction:column;gap:12px}
+.chainstep{display:flex;gap:12px;align-items:baseline}
+.chainstep .d{flex:none;width:92px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chainstep .t{font-family:var(--display);font-size:19px;line-height:1.4}
+.chainstep.old .t{color:var(--muted)}
+.chainstep mark{background:var(--primary-tint);color:inherit;border-bottom:3px solid var(--primary);border-radius:4px;padding:0 3px}
+.chainarrow{color:var(--primary);font-size:13px;font-weight:700;margin:2px 0 2px 104px}
 </style>
 </head>
 <body>
@@ -383,12 +390,12 @@ function vClasses(){
 }
 function aggregate(){
   const byUid = {};
-  V.students.forEach(s => byUid[s.uid] = { ...s, n:0, chunkSum:0, mine:0, practiced:0, maxLevel:0, writeOk:0, last:0 });
+  V.students.forEach(s => byUid[s.uid] = { ...s, n:0, chunkSum:0, mine:0, practiced:0, maxLevel:0, writeOk:0, last:0, grown:0 });
   V.sentences.forEach(x => {
     const a = byUid[x.uid]; if(!a) return;
     a.n++; a.chunkSum += x.chunkCount || 0; a.mine += x.mine || 0; a.practiced += x.practiced || 0;
     a.maxLevel = Math.max(a.maxLevel, x.level || 0); if(x.writeAllOk) a.writeOk++;
-    a.last = Math.max(a.last, x.at || 0);
+    a.last = Math.max(a.last, x.at || 0); if(x.parentId) a.grown++;
   });
   return Object.values(byUid).sort((p,q) => p.number - q.number);
 }
@@ -420,6 +427,7 @@ function vClass(){
     <div class="card stat"><div class="num">${total}</div><div class="lab">저장된 문장</div></div>
     <div class="card stat"><div class="num">${avgChunk}</div><div class="lab">문장당 평균 chunk</div></div>
     <div class="card stat"><div class="num">${withMine}</div><div class="lab">직접 쓴 표현이 들어간 문장</div></div>
+    <div class="card stat"><div class="num">${S.filter(x => x.parentId).length}</div><div class="lab">🌱 지난 문장을 다시 키운 문장</div></div>
   </div>
   <h2>단계별 문장</h2>
   <div class="card">
@@ -432,13 +440,32 @@ function vClass(){
   ${growthHTML("class")}
   <h2>학생별 기록</h2>
   ${rows.length ? `<div class="tablewrap"><table>
-    <thead><tr><th class="num">번호</th><th>별명</th><th class="num">문장</th><th class="num">평균 chunk</th><th>최고 단계</th><th class="num">직접 쓴 표현</th><th class="num">녹음 연습</th><th class="num">쓰기 성공</th><th>최근 활동</th><th></th></tr></thead>
+    <thead><tr><th class="num">번호</th><th>별명</th><th class="num">문장</th><th class="num">평균 chunk</th><th>최고 단계</th><th class="num">직접 쓴 표현</th><th class="num">녹음 연습</th><th class="num">쓰기 성공</th><th class="num">🌱 다시 키움</th><th>최근 활동</th><th></th></tr></thead>
     <tbody>${rows.map(r => `<tr>
       <td class="num">${r.number}</td><td>${esc(r.nickname)}</td><td class="num">${r.n}</td>
       <td class="num">${r.n ? (r.chunkSum/r.n).toFixed(1) : "–"}</td><td>${r.maxLevel ? LEVEL_ICON[r.maxLevel] + " " + r.maxLevel + "단계" : "–"}</td>
-      <td class="num">${r.mine}</td><td class="num">${r.practiced}</td><td class="num">${r.writeOk}</td><td>${fmtDate(r.last)}</td>
+      <td class="num">${r.mine}</td><td class="num">${r.practiced}</td><td class="num">${r.writeOk}</td><td class="num">${r.grown}</td><td>${fmtDate(r.last)}</td>
       <td><button type="button" class="btn link" data-act="student" data-uid="${esc(r.uid)}" ${r.n?"":"disabled"}>문장 보기</button></td>
     </tr>`).join("")}</tbody></table></div>` : `<div class="card note">아직 이 학급에 들어온 학생이 없어요. 학생들이 로그인한 뒤 학급 코드를 입력하면 여기에 나타나요.</div>`}`;
+}
+/* 지난 문장 다시 키우기: 처음 문장 → 키운 문장들 */
+function fmtDay(ms){ if(!ms) return "–"; const d = new Date(ms); return `${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`; }
+function markAdded(x, parent){
+  let html = esc(x.text); if(!parent) return html;
+  ["who","where","when"].forEach(k => { const v = x.chunks && x.chunks[k]; if(v && !(parent.chunks && parent.chunks[k] === v)){ const e = esc(v); html = html.replace(e, `<mark>${e}</mark>`); } });
+  return html;
+}
+function chainsHTML(uid){
+  const mine = V.sentences.filter(x => x.uid === uid);
+  const byId = Object.fromEntries(mine.map(x => [x.id, x]));
+  const groups = {};
+  mine.forEach(x => { if(x.rootId && byId[x.rootId]) (groups[x.rootId] = groups[x.rootId] || [byId[x.rootId]]).push(x); });
+  const list = Object.values(groups).map(g => g.sort((a,b) => a.at - b.at)).sort((a,b) => a[0].at - b[0].at);
+  if(!list.length) return `<h2>🌱 문장 성장 기록</h2><div class="card note">아직 다시 키운 문장이 없어요. 학생이 ‘내 표현 사전’에서 🌱 다시 키우기를 누르면 처음 문장과 키운 문장이 여기에 이어서 보여요.</div>`;
+  return `<h2>🌱 문장 성장 기록 <span class="note">${list.length}개 · 새로 붙인 chunk는 밑줄로 표시</span></h2>
+  <div class="chains">${list.map(g => `<div class="card">${g.map((x, i) => `${i ? `<div class="chainarrow">↓ ${Math.max(1, Math.round((x.at - g[i-1].at) / 86400000))}일 뒤 chunk 하나 더</div>` : ""}
+    <div class="chainstep ${i < g.length - 1 ? "old" : ""}"><span class="d">${fmtDay(x.at)}</span><span>${LEVEL_ICON[x.level] || ""}</span><span class="t">${markAdded(x, x.parentId ? byId[x.parentId] : null)}</span></div>`).join("")}
+    <p class="note" style="margin:8px 0 0">chunk ${g[0].chunkCount || 0}개 → ${g[g.length-1].chunkCount || 0}개 · ${Math.round((g[g.length-1].at - g[0].at) / 86400000)}일 동안</p></div>`).join("")}</div>`;
 }
 function vStudent(){
   const s = V.students.find(x => x.uid === V.student);
@@ -447,11 +474,12 @@ function vStudent(){
   <h1>${s.number}번 · ${esc(s.nickname)}</h1><p class="lead">만든 문장 ${list.length}개 · 그래프의 이름은 보고서용으로 번호만 표시돼요</p>
   <h2 style="margin-top:8px">변화 그래프</h2>
   ${growthHTML("student")}
+  ${chainsHTML(V.student)}
   <h2>문장 기록 <span class="note">최근 순</span></h2>
   <div class="tablewrap"><table>
-    <thead><tr><th>날짜</th><th>단계</th><th>문장</th><th class="num">chunk</th><th class="num">직접 쓴 표현</th><th class="num">녹음 연습</th><th>쓰기</th></tr></thead>
+    <thead><tr><th>날짜</th><th>단계</th><th>문장</th><th class="num">chunk</th><th class="num">직접 쓴 표현</th><th class="num">녹음 연습</th><th>쓰기</th><th>다시 키움</th></tr></thead>
     <tbody>${list.map(x => `<tr><td>${fmtDate(x.at)}</td><td>${LEVEL_ICON[x.level] || ""}</td><td class="sent">${esc(x.text)}</td>
-      <td class="num">${x.chunkCount||0}</td><td class="num">${x.mine||0}</td><td class="num">${x.practiced||0}</td><td>${x.writeAllOk ? "✓" : ""}</td></tr>`).join("")}</tbody>
+      <td class="num">${x.chunkCount||0}</td><td class="num">${x.mine||0}</td><td class="num">${x.practiced||0}</td><td>${x.writeAllOk ? "✓" : ""}</td><td>${x.parentId ? `🌱 ${x.growStep || 1}번째` : ""}</td></tr>`).join("")}</tbody>
   </table></div>`;
 }
 function render(){
@@ -475,7 +503,7 @@ async function openClass(code){
   ]);
   V.cls = c;
   V.students = us.docs.map(d => ({ uid:d.id, ...d.data() }));
-  V.sentences = ss.docs.map(d => { const x = d.data(); return { ...x, at: x.createdAt ? x.createdAt.toMillis() : 0 }; });
+  V.sentences = ss.docs.map(d => { const x = d.data(); return { ...x, id:d.id, at: x.createdAt ? x.createdAt.toMillis() : 0 }; });
   V.msg = ""; go("class");
 }
 function newCode(){ const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; return Array.from({ length:6 }, () => A[Math.floor(Math.random()*A.length)]).join(""); }
@@ -489,11 +517,12 @@ async function createClass(){
 }
 function csv(){
   const nick = {}; V.students.forEach(s => nick[s.uid] = s.nickname);
-  const head = ["번호","별명","날짜","단원","단계","문장","표현","단어","직접쓴단어","누구와","어디서","언제","chunk수","직접쓴표현수","녹음연습","숨기기최대","쓰기성공"];
+  const head = ["번호","별명","날짜","단원","단계","문장","표현","단어","직접쓴단어","누구와","어디서","언제","chunk수","직접쓴표현수","녹음연습","숨기기최대","쓰기성공","문장ID","키운문장ID(원래)","처음문장ID","다시키운횟수"];
   const q = v => `"${String(v ?? "").replace(/"/g,'""')}"`;
   const rows = V.sentences.slice().sort((a,b) => a.number - b.number || a.at - b.at).map(x => [
     x.number, nick[x.uid], x.at ? new Date(x.at).toISOString() : "", x.unitId || "default", x.level, x.text, x.exprId, x.word, x.customWord ? 1 : 0,
-    x.chunks?.who, x.chunks?.where, x.chunks?.when, x.chunkCount, x.mine, x.practiced, x.hideMax, x.writeAllOk ? 1 : 0
+    x.chunks?.who, x.chunks?.where, x.chunks?.when, x.chunkCount, x.mine, x.practiced, x.hideMax, x.writeAllOk ? 1 : 0,
+    x.id, x.parentId || "", x.rootId || "", x.growStep || 0
   ].map(q).join(","));
   const blob = new Blob(["\ufeff" + [head.map(q).join(","), ...rows].join("\n")], { type:"text/csv;charset=utf-8" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `${V.cls.name}-${V.cls.code}.csv`; a.click();
