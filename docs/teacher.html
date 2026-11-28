@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>초청클 · 교사용</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{
   --ground:#EEF3F1; --surface:#FFFFFF; --ink:#18222E; --muted:#556270; --line:#CFDAD6;
   --primary:#0E6B66; --primary-ink:#FFFFFF; --primary-tint:#DDF0EE;
   --l1:#7FB8A4; --l2:#2F8F86; --l3:#0E4F4B;
+  --who:#C23B4E; --who-tint:#FBE3E6; --where:#2F6FB2; --where-tint:#E1ECF8; --when:#9A6412; --when-tint:#FBEFD9;
   --display:'Jua','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   --body:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   color-scheme:light; box-sizing:border-box;
@@ -20,6 +22,7 @@
     --ground:#121A1E; --surface:#1B252B; --ink:#E8EEF0; --muted:#A3B1B8; --line:#2E3C43;
     --primary:#4FB3AB; --primary-ink:#0D1B1A; --primary-tint:#173B3A;
     --l1:#3E6F63; --l2:#4FB3AB; --l3:#A6E3DC; color-scheme:dark;
+    --who:#F08A98; --who-tint:#3A2026; --where:#7FB0E6; --where-tint:#1D2C3E; --when:#E3B062; --when-tint:#3A2E1A;
   }
 }
 *,*::before,*::after{box-sizing:inherit}
@@ -31,6 +34,22 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .wrap{max-width:1120px;margin:0 auto;padding:20px 20px 56px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
 .brand{font-family:var(--display);font-size:24px;color:var(--primary)}
+
+/* 초청클 로고: 글자 블록 */
+.logo{display:inline-flex;align-items:center;gap:5px;padding:4px 2px;background:none;border:none;text-decoration:none}
+.logo .lt{font-family:var(--display);font-size:26px;line-height:1;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:13px;border:2px solid currentColor;border-bottom-width:5px;transition:transform .18s ease}
+.logo .l1{background:var(--who-tint);color:var(--who);transform:rotate(-6deg)}
+.logo .l2{background:var(--when-tint);color:var(--when);transform:rotate(4deg) translateY(-3px)}
+.logo .l3{background:var(--where-tint);color:var(--where);transform:rotate(-3deg) translateY(1px)}
+.logo .sprout{font-size:24px;line-height:1;margin-left:1px;transform-origin:50% 100%;display:inline-block}
+.logo:hover .l1,.logo:focus-visible .l1{transform:rotate(-10deg) translateY(-4px)}
+.logo:hover .l2,.logo:focus-visible .l2{transform:rotate(8deg) translateY(-7px)}
+.logo:hover .l3,.logo:focus-visible .l3{transform:rotate(-7deg) translateY(-3px)}
+.logo:hover .sprout{animation:sprout .6s ease-in-out}
+@keyframes sprout{30%{transform:rotate(-14deg) scale(1.15)}65%{transform:rotate(10deg)}}
+.logo .tag{font-family:var(--display);font-size:15px;color:var(--primary);background:var(--primary-tint);border-radius:999px;padding:3px 10px;margin-left:6px}
+@media (max-width:560px){.logo .lt{width:36px;height:36px;font-size:21px;border-radius:11px}.logo .sprout{font-size:20px}}
+@media (prefers-reduced-motion: reduce){.logo .lt{transition:none}.logo:hover .sprout{animation:none}}
 h1{font-family:var(--display);font-weight:400;font-size:32px;margin:0 0 6px}
 h2{font-family:var(--display);font-weight:400;font-size:22px;margin:28px 0 12px}
 .lead{color:var(--muted);margin:0 0 20px}
@@ -102,7 +121,7 @@ textarea{width:100%;border-radius:12px;border:1.5px solid var(--line);background
 <body>
 <div class="wrap">
   <header>
-    <span class="brand">초청클 교사용</span>
+    <span class="brand logo" role="img" aria-label="초청클 교사용"><span class="lt l1" aria-hidden="true">초</span><span class="lt l2" aria-hidden="true">청</span><span class="lt l3" aria-hidden="true">클</span><span class="sprout" aria-hidden="true">🌱</span><span class="tag" aria-hidden="true">교사용</span></span>
     <div class="row" id="userBar" hidden><span class="note" id="whoami"></span><button class="btn" id="logoutBtn" type="button">로그아웃</button></div>
   </header>
   <main id="app" aria-live="polite"></main>

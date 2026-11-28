@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>초청클</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -51,6 +52,22 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--primary);outlin
 .wrap{max-width:980px;margin:0 auto;padding:20px 20px 48px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
 .brand{font-family:var(--display);font-size:24px;color:var(--primary);background:none;border:none;padding:8px 0}
+
+/* 초청클 로고: 글자 블록 */
+.logo{display:inline-flex;align-items:center;gap:5px;padding:4px 2px;background:none;border:none;text-decoration:none}
+.logo .lt{font-family:var(--display);font-size:26px;line-height:1;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:13px;border:2px solid currentColor;border-bottom-width:5px;transition:transform .18s ease}
+.logo .l1{background:var(--who-tint);color:var(--who);transform:rotate(-6deg)}
+.logo .l2{background:var(--when-tint);color:var(--when);transform:rotate(4deg) translateY(-3px)}
+.logo .l3{background:var(--where-tint);color:var(--where);transform:rotate(-3deg) translateY(1px)}
+.logo .sprout{font-size:24px;line-height:1;margin-left:1px;transform-origin:50% 100%;display:inline-block}
+.logo:hover .l1,.logo:focus-visible .l1{transform:rotate(-10deg) translateY(-4px)}
+.logo:hover .l2,.logo:focus-visible .l2{transform:rotate(8deg) translateY(-7px)}
+.logo:hover .l3,.logo:focus-visible .l3{transform:rotate(-7deg) translateY(-3px)}
+.logo:hover .sprout{animation:sprout .6s ease-in-out}
+@keyframes sprout{30%{transform:rotate(-14deg) scale(1.15)}65%{transform:rotate(10deg)}}
+.logo .tag{font-family:var(--display);font-size:15px;color:var(--primary);background:var(--primary-tint);border-radius:999px;padding:3px 10px;margin-left:6px}
+@media (max-width:560px){.logo .lt{width:36px;height:36px;font-size:21px;border-radius:11px}.logo .sprout{font-size:20px}}
+@media (prefers-reduced-motion: reduce){.logo .lt{transition:none}.logo:hover .sprout{animation:none}}
 .navbtn{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:15px;font-weight:500}
 h1{font-family:var(--display);font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.25;margin:0 0 6px}
 .lead{margin:0 0 24px;color:var(--muted)}
@@ -150,7 +167,7 @@ textarea{width:100%;min-height:96px;border-radius:16px;border:2px solid var(--li
 <body>
 <div class="wrap">
   <header>
-    <button class="brand" id="homeBtn" type="button">초청클</button>
+    <button class="brand logo" id="homeBtn" type="button" aria-label="초청클 (처음 화면으로)"><span class="lt l1" aria-hidden="true">초</span><span class="lt l2" aria-hidden="true">청</span><span class="lt l3" aria-hidden="true">클</span><span class="sprout" aria-hidden="true">🌱</span></button>
     <div class="row" id="userBar" hidden>
       <span class="note" id="whoami"></span>
       <button class="navbtn" id="bankBtn" type="button">내 표현 사전</button>
