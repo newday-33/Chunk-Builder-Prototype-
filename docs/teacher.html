@@ -74,6 +74,22 @@ input.short{width:72px;text-align:center}
 .words{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .wrow{display:flex;gap:6px}.wrow input:not(.short){flex:1;min-width:0}
 textarea{width:100%;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:8px 12px;resize:vertical}
+
+/* 변화 그래프 (보고서용 그림: 화면 모드와 상관없이 흰 바탕) */
+.gtools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px}
+.gtools .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.gtools .seg button{min-height:40px;padding:0 14px;border:none;background:var(--surface)}
+.gtools .seg button[aria-pressed="true"]{background:var(--primary);color:var(--primary-ink);font-weight:700}
+.gtools label{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+.figure{background:#fff;color:#191919;border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.figure .ftitle{font-weight:700;font-size:16px;margin:0 0 4px}
+.figure .flegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#666;margin-bottom:8px}
+.figure .flegend i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.panels{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.panels svg{width:100%;height:auto;display:block}
+.figure .fnote{font-size:12px;color:#666;margin:8px 0 0}
+.gtable{margin-top:10px}
+.gtable summary{cursor:pointer;font-size:14px;color:var(--muted);min-height:32px}
 </style>
 </head>
 <body>
@@ -208,6 +224,139 @@ async function saveUnit(){
   V.msg = "저장했어요. 학급 화면에서 이 단원을 '현재 단원'으로 고르면 학생 앱에 나와요."; render();
 }
 
+
+/* ---------- 변화 그래프 ---------- */
+const G = { unit:"day", spaghetti:true };
+const GC = { focus:"#257de0", mean:"#6b7075", faint:"#c3c8cc", ink:"#191919", sub:"#666666", grid:"#e8eaec", surface:"#ffffff" };
+const GFONT = "'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif";
+const METRICS = [
+  { key:"chunk", title:"문장당 평균 chunk 수", min:0, max:2, ticks:[0,0.5,1,1.5,2], fmt:v => v.toFixed(2), tick:v => String(v) },
+  { key:"mine",  title:"직접 쓴 표현이 들어간 문장 비율", min:0, max:100, ticks:[0,25,50,75,100], fmt:v => Math.round(v) + "%", tick:v => v + "%" },
+  { key:"level", title:"최고 단계", min:1, max:3, ticks:[1,2,3], fmt:v => (Number.isInteger(v) ? v : v.toFixed(1)) + "단계", tick:v => v + "단계" }
+];
+const pad2 = n => String(n).padStart(2, "0");
+function bucketKey(ms){
+  const d = new Date(ms);
+  if(G.unit === "week"){ d.setDate(d.getDate() - (d.getDay() + 6) % 7); } // 그 주의 월요일
+  return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+}
+function bucketLabel(k){ const [, m, d] = k.split("-"); return `${+m}/${+d}${G.unit === "week" ? "~" : ""}`; }
+function growthBuckets(){ return [...new Set(V.sentences.filter(x => x.at).map(x => bucketKey(x.at)))].sort(); }
+// 문장 묶음 → 세 지표 (학생 1명 기준: 최고 단계 = 그 기간의 최고)
+function measure(list){
+  if(!list.length) return null;
+  return { n:list.length,
+    chunk: list.reduce((t,x) => t + (x.chunkCount || 0), 0) / list.length,
+    mine: list.filter(x => (x.mine || 0) > 0).length / list.length * 100,
+    level: Math.max(...list.map(x => x.level || 1)) };
+}
+function studentSeries(uid, keys){
+  return keys.map(k => measure(V.sentences.filter(x => x.uid === uid && x.at && bucketKey(x.at) === k)));
+}
+// 학급: chunk·비율은 그 기간 전체 문장 기준, 최고 단계는 "학생별 최고 단계의 평균"
+function classSeries(keys){
+  return keys.map(k => {
+    const list = V.sentences.filter(x => x.at && bucketKey(x.at) === k);
+    const m = measure(list); if(!m) return null;
+    const uids = [...new Set(list.map(x => x.uid))];
+    m.level = uids.reduce((t,u) => t + Math.max(...list.filter(x => x.uid === u).map(x => x.level || 1)), 0) / uids.length;
+    m.students = uids.length;
+    return m;
+  });
+}
+const PW = 360, PH = 250, PL = 52, PR = 16, PT = 34, PB = 40;
+// 그래프 한 칸 (SVG 문자열). series: [{name, color, width, dash, dots, vals:[{y,n}|null]}]
+function panelSVG(metric, labels, series, x0 = 0){
+  const w = PW - PL - PR, h = PH - PT - PB, L = labels.length;
+  const X = i => x0 + PL + (L === 1 ? w / 2 : i * w / (L - 1));
+  const Y = v => PT + h - (v - metric.min) / (metric.max - metric.min) * h;
+  let g = `<text x="${x0 + PL}" y="20" font-size="14" font-weight="700" fill="${GC.ink}">${esc(metric.title)}</text>`;
+  metric.ticks.forEach(t => {
+    g += `<line x1="${x0 + PL}" x2="${x0 + PL + w}" y1="${Y(t)}" y2="${Y(t)}" stroke="${GC.grid}" stroke-width="1"/>`;
+    g += `<text x="${x0 + PL - 8}" y="${Y(t) + 4}" font-size="11" text-anchor="end" fill="${GC.sub}">${metric.tick(t)}</text>`;
+  });
+  const step = Math.ceil(L / 7);
+  labels.forEach((lab, i) => { if(i % step === 0 || i === L - 1) g += `<text x="${X(i)}" y="${PT + h + 20}" font-size="11" text-anchor="middle" fill="${GC.sub}">${esc(lab)}</text>`; });
+  series.forEach(se => {
+    let d = "", pen = false;
+    se.vals.forEach((v, i) => { if(v){ d += `${pen ? "L" : "M"}${X(i).toFixed(1)},${Y(v[metric.key]).toFixed(1)}`; pen = true; } }); // 기록 없는 날은 건너뛰고 이어 그림
+    if(d) g += `<path d="${d}" fill="none" stroke="${se.color}" stroke-width="${se.width}" ${se.dash ? `stroke-dasharray="${se.dash}"` : ""} stroke-linejoin="round" stroke-linecap="round"/>`;
+    if(se.dots) se.vals.forEach((v, i) => { if(v){
+      const tip = `${se.name} · ${labels[i]} · ${metric.fmt(v[metric.key])} (문장 ${v.n}개${v.students ? `, 학생 ${v.students}명` : ""})`;
+      g += `<circle cx="${X(i)}" cy="${Y(v[metric.key])}" r="4.5" fill="${se.color}" stroke="${GC.surface}" stroke-width="2"/>`;
+      g += `<circle cx="${X(i)}" cy="${Y(v[metric.key])}" r="11" fill="transparent"><title>${esc(tip)}</title></circle>`;
+    }});
+  });
+  return g;
+}
+// 화면/보고서 공용 그림 정보
+function growthModel(scope){
+  const keys = growthBuckets(), labels = keys.map(bucketLabel);
+  const cls = classSeries(keys);
+  const unitName = G.unit === "week" ? "주별" : "수업일별";
+  if(scope === "student"){
+    const s = V.students.find(x => x.uid === V.student);
+    return { keys, labels, unitName, title:`${V.cls.name} · ${s.number}번 학생의 변화 (${unitName})`, file:`${V.cls.name}-${s.number}번-변화`,
+      series:[
+        { name:"학급 평균", color:GC.mean, width:2, dash:"5 4", dots:true, vals:cls },
+        { name:`${s.number}번 학생`, color:GC.focus, width:2.5, dots:true, vals:studentSeries(s.uid, keys) }
+      ],
+      legend:[{ name:`${s.number}번 학생`, color:GC.focus }, { name:"학급 평균", color:GC.mean, dash:true }],
+      note:"최고 단계: 학생은 그 기간에 저장한 문장 중 가장 높은 단계, 학급 평균은 학생별 최고 단계의 평균. 이 학생의 기록이 없는 날은 건너뛰고 이었어요." };
+  }
+  const back = G.spaghetti ? V.students.slice().sort((a,b) => a.number - b.number).map(st => ({ name:`${st.number}번`, color:GC.faint, width:1, dots:false, vals:studentSeries(st.uid, keys) })) : [];
+  return { keys, labels, unitName, title:`${V.cls.name} · 학급 변화 (${unitName})`, file:`${V.cls.name}-학급-변화`,
+    series:[...back, { name:"학급 평균", color:GC.focus, width:2.5, dots:true, vals:cls }],
+    legend:[{ name:"학급 평균", color:GC.focus }].concat(G.spaghetti ? [{ name:"학생 한 명씩", color:GC.faint }] : []),
+    note:"chunk 수와 비율은 그 기간에 저장된 모든 문장 기준, 최고 단계는 학생별 최고 단계의 평균이에요." };
+}
+function growthHTML(scope){
+  const m = growthModel(scope);
+  const any = m.series[m.series.length - 1].vals.some(Boolean);
+  const tools = `<div class="gtools">
+    <span class="seg" role="group" aria-label="시간 단위">${[["day","수업일별"],["week","주별"]].map(([u,n]) => `<button type="button" data-act="gUnit" data-u="${u}" aria-pressed="${G.unit === u}">${n}</button>`).join("")}</span>
+    ${scope === "class" ? `<label><input type="checkbox" data-act="gSpag" ${G.spaghetti ? "checked" : ""}> 학생 한 명씩 흐리게 보기</label>` : ""}
+    <button type="button" class="btn" data-act="gPng" data-scope="${scope}" ${any ? "" : "disabled"}>🖼️ 그림 저장 (PNG)</button>
+    <button type="button" class="btn" data-act="gSvg" data-scope="${scope}" ${any ? "" : "disabled"}>SVG 저장</button>
+  </div>`;
+  if(!any) return tools + `<div class="card note">아직 저장된 문장이 없어서 그래프를 그릴 수 없어요.</div>`;
+  const legend = m.legend.map(l => `<span><i style="border-top-color:${l.color};${l.dash ? "border-top-style:dashed" : ""}"></i>${esc(l.name)}</span>`).join("");
+  const panels = METRICS.map(mt => `<svg viewBox="0 0 ${PW} ${PH}" role="img" aria-label="${esc(mt.title)}" font-family="${GFONT}"><rect width="${PW}" height="${PH}" fill="${GC.surface}"/>${panelSVG(mt, m.labels, m.series)}</svg>`).join("");
+  const focus = m.series.filter(se => se.dots);
+  const table = `<details class="gtable"><summary>표로 보기</summary><div class="tablewrap"><table>
+    <thead><tr><th>${G.unit === "week" ? "주(월요일)" : "날짜"}</th>${focus.map(se => `<th class="num">${esc(se.name)} 문장</th>${METRICS.map(mt => `<th class="num">${esc(se.name)} ${esc(mt.title)}</th>`).join("")}`).join("")}</tr></thead>
+    <tbody>${m.keys.map((k, i) => `<tr><td>${k}</td>${focus.map(se => { const v = se.vals[i]; return `<td class="num">${v ? v.n : "–"}</td>${METRICS.map(mt => `<td class="num">${v ? mt.fmt(v[mt.key]) : "–"}</td>`).join("")}`; }).join("")}</tr>`).join("")}</tbody>
+  </table></div></details>`;
+  return tools + `<div class="figure"><p class="ftitle">${esc(m.title)}</p><div class="flegend">${legend}</div><div class="panels">${panels}</div>
+    <p class="fnote">${esc(m.note)}${m.keys.length < 2 ? " 날짜가 2개 이상 쌓이면 변화가 선으로 보여요." : ""}</p></div>${table}`;
+}
+// 보고서용 한 장짜리 그림 (제목 + 범례 + 그래프 3칸 + 설명)
+function figureSVG(scope){
+  const m = growthModel(scope);
+  const W = PW * 3 + 24, top = 64, H = top + PH + 34;
+  let lx = 16, legend = "";
+  m.legend.forEach(l => { legend += `<line x1="${lx}" x2="${lx + 22}" y1="46" y2="46" stroke="${l.color}" stroke-width="2.5" ${l.dash ? 'stroke-dasharray="5 4"' : ""}/><text x="${lx + 28}" y="50" font-size="12" fill="${GC.sub}">${esc(l.name)}</text>`; lx += 40 + l.name.length * 12; });
+  const panels = METRICS.map((mt, i) => `<g transform="translate(${12 + i * PW},${top})">${panelSVG(mt, m.labels, m.series)}</g>`).join("");
+  return { W, H, file:m.file, svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${GFONT}">
+    <rect width="${W}" height="${H}" fill="${GC.surface}"/>
+    <text x="16" y="26" font-size="17" font-weight="700" fill="${GC.ink}">${esc(m.title)}</text>${legend}${panels}
+    <text x="16" y="${H - 12}" font-size="11" fill="${GC.sub}">${esc(m.note)}</text></svg>` };
+}
+function saveBlob(blob, name){ const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+function exportFigure(scope, type){
+  const f = figureSVG(scope);
+  const svgBlob = new Blob([f.svg], { type:"image/svg+xml;charset=utf-8" });
+  if(type === "svg"){ saveBlob(svgBlob, f.file + ".svg"); return; }
+  const url = URL.createObjectURL(svgBlob); const img = new Image();
+  img.onload = () => {
+    const k = 3, c = document.createElement("canvas"); c.width = f.W * k; c.height = f.H * k;
+    const ctx = c.getContext("2d"); ctx.scale(k, k); ctx.drawImage(img, 0, 0); URL.revokeObjectURL(url);
+    c.toBlob(b => saveBlob(b, f.file + ".png"), "image/png");
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); V.msg = "그림을 만들지 못했어요. SVG 저장을 써 주세요."; render(); };
+  img.src = url;
+}
+
 /* ---------- views ---------- */
 function vLogin(){
   return `<h1>교사용 화면</h1><p class="lead">교사로 등록된 구글 계정으로 로그인해 주세요.</p>
@@ -279,6 +428,8 @@ function vClass(){
     </div>
     <div class="legend"><span><i style="background:var(--l1)"></i>🌱 단어 바꾸기 ${lv[0]}</span><span><i style="background:var(--l2)"></i>🌿 chunk 1개 ${lv[1]}</span><span><i style="background:var(--l3)"></i>🌳 chunk 2개 ${lv[2]}</span></div>
   </div>
+  <h2>변화 그래프</h2>
+  ${growthHTML("class")}
   <h2>학생별 기록</h2>
   ${rows.length ? `<div class="tablewrap"><table>
     <thead><tr><th class="num">번호</th><th>별명</th><th class="num">문장</th><th class="num">평균 chunk</th><th>최고 단계</th><th class="num">직접 쓴 표현</th><th class="num">녹음 연습</th><th class="num">쓰기 성공</th><th>최근 활동</th><th></th></tr></thead>
@@ -293,7 +444,10 @@ function vStudent(){
   const s = V.students.find(x => x.uid === V.student);
   const list = V.sentences.filter(x => x.uid === V.student).sort((a,b) => b.at - a.at);
   return `<button type="button" class="btn link" data-act="backClass">← ${esc(V.cls.name)}</button>
-  <h1>${s.number}번 · ${esc(s.nickname)}</h1><p class="lead">만든 문장 ${list.length}개 · 최근 순</p>
+  <h1>${s.number}번 · ${esc(s.nickname)}</h1><p class="lead">만든 문장 ${list.length}개 · 그래프의 이름은 보고서용으로 번호만 표시돼요</p>
+  <h2 style="margin-top:8px">변화 그래프</h2>
+  ${growthHTML("student")}
+  <h2>문장 기록 <span class="note">최근 순</span></h2>
   <div class="tablewrap"><table>
     <thead><tr><th>날짜</th><th>단계</th><th>문장</th><th class="num">chunk</th><th class="num">직접 쓴 표현</th><th class="num">녹음 연습</th><th>쓰기</th></tr></thead>
     <tbody>${list.map(x => `<tr><td>${fmtDate(x.at)}</td><td>${LEVEL_ICON[x.level] || ""}</td><td class="sent">${esc(x.text)}</td>
@@ -372,6 +526,10 @@ document.addEventListener("click", async ev => {
     if(a === "backClass") go("class");
     if(a === "student"){ V.student = b.dataset.uid; go("student"); }
     if(a === "csv") csv();
+    if(a === "gUnit"){ G.unit = b.dataset.u; render(); }
+    if(a === "gSpag"){ G.spaghetti = b.checked; render(); }
+    if(a === "gPng") exportFigure(b.dataset.scope, "png");
+    if(a === "gSvg") exportFigure(b.dataset.scope, "svg");
     if(a === "units"){ V.msg = ""; go("units"); }
     if(a === "grade"){ V.grade = +b.dataset.g; render(); }
     if(a === "editUnit"){ const n = +b.dataset.lesson; V.unit = toEditor(V.grade, n, V.units.find(x => x.grade === V.grade && x.lesson === n)); V.msg = ""; go("editor"); }
