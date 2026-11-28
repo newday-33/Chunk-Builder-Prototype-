@@ -1,4 +1,4 @@
-# Chunk Builder · Firebase 버전 설치 안내
+# 초청클 · Firebase 버전 설치 안내
 
 학생이 구글 계정으로 로그인해 문장을 만들면, 학습 기록이 Firebase에 쌓이고 교사가 학급별로 확인할 수 있는 버전입니다.
 
