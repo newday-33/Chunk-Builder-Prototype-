@@ -345,7 +345,7 @@ function viewLevel(){
   const c1 = ks[0] ? ((e.cats[ks[0]] || [])[0] || "…") : ""; const c2 = ks[1] ? ((e.cats[ks[1]] || [])[0] || "…") : "";
   const ex = [e.pre + " ____.", e.pre + " " + e.words[0].w + " " + c1 + ".", e.pre + " " + e.words[0].w + " " + c1 + " " + c2 + "."];
   return `<h1>오늘은 어떤 단계로 해 볼까?</h1>
-  <p class="lead">어느 단계든 괜찮아요. 쉬우면 다음 단계에 도전해요. ${sloganHTML("small")}</p>
+  <p class="lead">어느 단계든 괜찮아요. 쉬우면 다음 단계에 도전해요.</p>
   <div class="grid g3">${LEVELS.map((l,i) => { const ok = ks.length >= l.need; return `
     <button type="button" class="card level" data-act="pickLevel" data-n="${l.n}" ${ok ? "" : "disabled"} style="${ok ? "" : "opacity:.45;cursor:not-allowed"}">
       ${l.n >= 2 && ok ? `<span class="brave slogan small" aria-hidden="true"><span class="sq">Brave?</span><span class="st">Try!</span></span>` : ""}
