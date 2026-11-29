@@ -68,6 +68,33 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 .logo .tag{font-family:var(--display);font-size:15px;color:var(--primary);background:var(--primary-tint);border-radius:999px;padding:3px 10px;margin-left:6px}
 @media (max-width:560px){.logo .lt{width:36px;height:36px;font-size:21px;border-radius:11px}.logo .sprout{font-size:20px}}
 @media (prefers-reduced-motion: reduce){.logo .lt{transition:none}.logo:hover .sprout{animation:none}}
+/* Brave? Try! 구호 */
+.slogan{display:inline-flex;align-items:center;gap:8px;background:none;border:none;padding:4px 2px;font-family:var(--display);line-height:1;vertical-align:middle}
+.slogan .sq,.slogan .st{display:inline-block;padding:8px 14px;border-radius:14px;border:2px solid currentColor;border-bottom-width:5px;font-size:24px}
+.slogan .sq{background:var(--when-tint);color:var(--when);transform:rotate(-4deg)}
+.slogan .st{background:var(--who-tint);color:var(--who);transform:rotate(3deg) translateY(-2px)}
+.slogan .ss{font-size:20px}
+.slogan.big .sq,.slogan.big .st{font-size:clamp(30px,7vw,46px);padding:10px 20px;border-radius:18px}
+.slogan.big .ss{font-size:26px}
+.slogan.small{gap:5px;padding:0}
+.slogan.small .sq,.slogan.small .st{font-size:15px;padding:4px 8px;border-radius:10px;border-width:1.5px;border-bottom-width:3px}
+.slogan.small .ss{font-size:14px}
+.slogan:hover .st,.slogan:focus-visible .st{transform:rotate(6deg) translateY(-5px) scale(1.06)}
+.slogan .sq,.slogan .st{transition:transform .18s ease}
+.slogan.boing .sq{animation:boingQ .6s ease}
+.slogan.boing .st{animation:boingT .6s ease .12s}
+@keyframes boingQ{40%{transform:rotate(-8deg) translateY(-8px) scale(1.08)}}
+@keyframes boingT{40%{transform:rotate(8deg) translateY(-10px) scale(1.12)}}
+.level{position:relative}
+.level .brave{position:absolute;top:12px;right:12px}
+.trybar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;color:var(--muted)}
+.hero-slogan{margin:4px 0 18px}
+.hero-slogan .note{display:block;margin-top:8px}
+#toast{pointer-events:none;position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:50;background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;gap:6px;max-width:calc(100% - 28px);text-align:center}
+#toast .msg{font-size:15px;color:var(--ink);font-weight:700}
+#toast.show{animation:toastIn .35s ease-out}
+@keyframes toastIn{from{transform:translate(-50%,30px);opacity:0}}
+@media (prefers-reduced-motion: reduce){.slogan .sq,.slogan .st{transition:none}.slogan.boing .sq,.slogan.boing .st,#toast.show{animation:none}}
 .navbtn{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:15px;font-weight:500}
 h1{font-family:var(--display);font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.25;margin:0 0 6px}
 .lead{margin:0 0 24px;color:var(--muted)}
@@ -318,9 +345,10 @@ function viewLevel(){
   const c1 = ks[0] ? ((e.cats[ks[0]] || [])[0] || "…") : ""; const c2 = ks[1] ? ((e.cats[ks[1]] || [])[0] || "…") : "";
   const ex = [e.pre + " ____.", e.pre + " " + e.words[0].w + " " + c1 + ".", e.pre + " " + e.words[0].w + " " + c1 + " " + c2 + "."];
   return `<h1>오늘은 어떤 단계로 해 볼까?</h1>
-  <p class="lead">어느 단계든 괜찮아요. 쉬우면 다음 단계에 도전해요.</p>
+  <p class="lead">어느 단계든 괜찮아요. 쉬우면 다음 단계에 도전해요. ${sloganHTML("small")}</p>
   <div class="grid g3">${LEVELS.map((l,i) => { const ok = ks.length >= l.need; return `
     <button type="button" class="card level" data-act="pickLevel" data-n="${l.n}" ${ok ? "" : "disabled"} style="${ok ? "" : "opacity:.45;cursor:not-allowed"}">
+      ${l.n >= 2 && ok ? `<span class="brave slogan small" aria-hidden="true"><span class="sq">Brave?</span><span class="st">Try!</span></span>` : ""}
       <span class="icon" aria-hidden="true">${l.icon}</span>
       <span class="name">${l.name}</span>
       <span class="ex">${esc(ex[i])}</span>
@@ -378,7 +406,7 @@ function viewBuild(){
       </div>`).join("")}</div>`;
   return `<div class="strip">
     <div class="label"><span>${lv.icon} ${lv.name}</span>${S.grow ? `<button type="button" class="navbtn" data-act="cancelGrow">그만 키우기</button>` : `<button type="button" class="navbtn" data-act="toLevel">단계 바꾸기</button>`}</div>
-    ${S.grow ? `<div class="growbanner">🌱 지난 문장 다시 키우기 · ${fmtDay(S.grow.fromAt)}에 만든 <b>${esc(S.grow.fromText)}</b><br>단어와 붙어 있던 chunk는 그대로 두고, <b>chunk 하나</b>를 더 붙여요.</div>` : ""}
+    ${S.grow ? `<div class="growbanner">🌱 지난 문장 다시 키우기 · ${fmtDay(S.grow.fromAt)}에 만든 <b>${esc(S.grow.fromText)}</b><br>단어와 붙어 있던 chunk는 그대로 두고, <b>chunk 하나</b>를 더 붙여요. ${sloganHTML("small", "chunk 하나 더!")}</div>` : ""}
     ${stripHTML()}
     <div class="row" style="justify-content:space-between;margin-top:14px">
       <span class="status">${status}</span>
@@ -416,6 +444,7 @@ function viewPractice(){
       <button type="button" class="btn" data-say-sentence="1">🔊 듣기</button>
       <button type="button" class="btn" data-say-sentence="slow">🐢 천천히</button>
       <button type="button" class="btn" data-act="hideMore" ${S.hide >= total ? "disabled" : ""}>👻 하나 숨기기</button>
+      ${S.hide < total ? sloganHTML("small") : ""}
       <button type="button" class="btn" data-act="hideReset" ${S.hide ? "" : "disabled"}>다시 보기</button>
     </div>
     <p class="note" style="margin:10px 0 0">덩어리가 하나씩 사라져요. 안 보고도 끝까지 말할 수 있나요?</p>
@@ -423,6 +452,7 @@ function viewPractice(){
   <div class="card" style="margin-bottom:16px">
     <h2 class="section-title" style="margin-top:0">내 목소리 들어 보기</h2>
     ${stampsHTML()}
+    <p class="trybar">${sloganHTML("small")}<span>틀려도 괜찮아요. 소리 내어 말하는 것부터가 도전이에요!</span></p>
     <div class="row">${recBtn}${rec.blocked ? `<button type="button" class="btn" data-act="spoke">🗣️ 소리 내어 말했어요</button>` : ""}${rec.url ? `<audio controls src="${rec.url}"></audio>` : ""}</div>
     <p class="note">${esc(rec.msg || "녹음은 이 기기에서만 들을 수 있고 어디에도 저장되지 않아요.")}</p>
   </div>
@@ -578,11 +608,27 @@ async function startGrow(id){
   S.level = Math.min(3, Object.keys(chunks).length + 2);
   S.grow = { parentId: b.id, rootId: b.rootId || b.id, growStep: (b.growStep || 0) + 1, fromText: b.text, fromAt: b.at, fromExprId: b.exprId || null, fromUnitId: b.unitId, locked };
   S.openWord = false; S.openCat = null; S.draft = {}; S.hide = 0;
-  go("build");
+  go("build"); toast("chunk 하나 더 붙여서 문장을 키워요! 🌱"); sayBrave();
+}
+/* ---------- Brave? Try! ---------- */
+const SLOGAN = "Brave? Try!";
+function sloganHTML(size, extra){
+  return `<button type="button" class="slogan ${size || ""}" data-act="slogan" aria-label="Brave? Try! 소리로 듣기"><span class="sq" aria-hidden="true">Brave?</span><span class="st" aria-hidden="true">Try!</span>${extra ? `<span class="ss" aria-hidden="true">${extra}</span>` : ""}</button>`;
+}
+function sayBrave(){ speak(SLOGAN, 0.85); }
+let toastTimer = null;
+function toast(msg, opts){
+  let t = document.getElementById("toast");
+  if(!t){ t = document.createElement("div"); t.id = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+  t.innerHTML = `${opts && opts.slogan === false ? "" : sloganHTML("", "")}${msg ? `<span class="msg">${msg}</span>` : ""}`;
+  t.hidden = false; t.classList.remove("show"); void t.offsetWidth; t.classList.add("show");
+  const sl = t.querySelector(".slogan"); if(sl) sl.classList.add("boing");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, (opts && opts.ms) || 2200);
 }
 function viewLoading(){ return `<div class="card empty">불러오는 중이에요…</div>`; }
 function viewLogin(){
-  return `<h1>안녕! 영어 문장을 키우러 가 볼까?</h1>
+  return `<div class="hero-slogan">${sloganHTML("big")}<span class="note">🔊 눌러서 들어 봐요. 틀려도 괜찮아요, 용기 내서 해 보는 거예요!</span></div>
+  <h1>안녕! 영어 문장을 키우러 가 볼까?</h1>
   <p class="lead">학교에서 받은 구글 계정으로 로그인해요.</p>
   <button type="button" class="btn primary" data-act="login">Google 계정으로 로그인</button>
   <p class="hint">${esc(S.hint)}</p>`;
@@ -621,7 +667,7 @@ document.addEventListener("click", ev => {
   if(a === "grow"){ startGrow(b.dataset.id); return; }
   if(a === "cancelGrow"){ S.grow = null; S.growExpr = null; S.chunks = {}; S.word = null; go("bank"); return; }
   if(a === "pickExpr"){ S.grow = null; S.growExpr = null; S.expr = b.dataset.id; S.word = null; S.chunks = {}; S.openWord = false; S.openCat = null; S.draft = {}; go("level"); }
-  if(a === "pickLevel"){ S.level = +b.dataset.n; S.chunks = {}; S.hide = 0; go("build"); }
+  if(a === "pickLevel"){ S.level = +b.dataset.n; S.chunks = {}; S.hide = 0; go("build"); if(S.level >= 2){ toast(S.level === 3 ? "chunk 2개에 도전! 멋져요 🌳" : "chunk 붙이기에 도전! 🌿"); sayBrave(); } }
   if(a === "toLevel") go("level");
   if(a === "toBuild"){ S.hide = 0; go("build"); }
   if((a === "pickWord" || a === "openWord" || a === "addWord") && S.grow){ S.hint = "다시 키우기에서는 단어를 그대로 둬요. " + LOCK_MSG; render(); return; }
@@ -642,7 +688,7 @@ document.addEventListener("click", ev => {
     applyChunk(k, v); if(S.chunks[k] === v){ S.openCat = null; S.draft[k] = ""; } render();
   }
   if(a === "toPractice"){ S.stamps = 0; S.practiced = 0; S.hideMax = 0; S.writeAllOk = false; S.punctOk = false; S.punctPick = null; S.punctTries = 0; S.justStamped = false; S.hide = 0; S.tilesPicked = []; S.usedIdx = []; S.tileOrder = []; S.writeText = ""; go("practice"); }
-  if(a === "hideMore"){ S.hide++; S.hideMax = Math.max(S.hideMax || 0, S.hide); render(); }
+  if(a === "hideMore"){ if(!S.hide && !S.hideMax) toast("안 보고 말하기에 도전! 👻"); S.hide++; S.hideMax = Math.max(S.hideMax || 0, S.hide); render(); }
   if(a === "hideReset"){ S.hide = 0; render(); }
   if(a === "tile"){
     const j = +b.dataset.j; const t = S.tileOrder[j];
@@ -658,7 +704,8 @@ document.addEventListener("click", ev => {
     if(S.punctPick === "."){ S.punctOk = true; S.writeAllOk = true; }
     render();
   }
-  if(a === "spoke"){ addStamp(); render(); S.justStamped = false; }
+  if(a === "spoke"){ addStamp(); render(); S.justStamped = false; toast("You tried! 🎉 도장 하나!", { slogan:false, ms:1800 }); }
+  if(a === "slogan"){ sayBrave(); b.classList.remove("boing"); void b.offsetWidth; b.classList.add("boing"); return; }
   if(a === "login") doLogin();
   if(a === "join") doJoin();
   if(a === "save"){
@@ -709,7 +756,7 @@ async function startRec(){
       if(rec.url) URL.revokeObjectURL(rec.url);
       rec.url = URL.createObjectURL(new Blob(recChunks, { type: mediaRec.mimeType || "audio/webm" }));
       rec.state = "idle";
-      if(Date.now() - recStartAt >= 1000){ addStamp(); rec.msg = "도장 하나! ▶를 눌러 내 목소리를 들어 봐요."; }
+      if(Date.now() - recStartAt >= 1000){ addStamp(); rec.msg = "You tried! 🎉 도장 하나! ▶를 눌러 내 목소리를 들어 봐요."; toast("You tried! 🎉 도장 하나!", { slogan:false, ms:1800 }); }
       else { rec.msg = "너무 짧아요. 문장을 끝까지 말해 봐요."; }
       render(); S.justStamped = false;
     };
