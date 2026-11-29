@@ -447,17 +447,16 @@ function viewPractice(){
       ${S.hide < total ? sloganHTML("small") : ""}
       <button type="button" class="btn" data-act="hideReset" ${S.hide ? "" : "disabled"}>다시 보기</button>
     </div>
-    <p class="note" style="margin:10px 0 0">덩어리가 하나씩 사라져요. 안 보고도 끝까지 말할 수 있나요?</p>
   </div>
   <div class="card" style="margin-bottom:16px">
     <h2 class="section-title" style="margin-top:0">내 목소리 들어 보기</h2>
     ${stampsHTML()}
     <p class="trybar">${sloganHTML("small")}<span>틀려도 괜찮아요. 소리 내어 말하는 것부터가 도전이에요!</span></p>
     <div class="row">${recBtn}${rec.blocked ? `<button type="button" class="btn" data-act="spoke">🗣️ 소리 내어 말했어요</button>` : ""}${rec.url ? `<audio controls src="${rec.url}"></audio>` : ""}</div>
-    <p class="note">${esc(rec.msg || "녹음은 이 기기에서만 들을 수 있고 어디에도 저장되지 않아요.")}</p>
+    ${rec.msg ? `<p class="note">${esc(rec.msg)}</p>` : ""}
   </div>
   <div class="card">
-    <h2 class="section-title" style="margin-top:0">써 보기</h2>
+    <h2 class="section-title" style="margin-top:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap">써 보기 ${sloganHTML("small")}</h2>
     ${writing}
   </div>
   <div class="row" style="margin-top:18px;justify-content:flex-end">
@@ -540,7 +539,7 @@ function checksHTML(){
   <p class="status" style="margin-top:8px">${status}</p>`;
 }
 function typeHTML(){
-  return `<p class="note" style="margin:0 0 8px">문장을 가리고 기억나는 대로 써 봐요. 대문자로 시작하고 마침표(.)로 끝내요. 맞은 부분은 초록색이 돼요.</p>
+  return `<p class="note" style="margin:0 0 8px">문장을 가리고 기억나는 대로 써 봐요. 대문자로 시작하고 마침표(.)로 끝내요.</p>
   <textarea id="writeBox" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="여기에 영어로 써요">${esc(S.writeText)}</textarea>
   <div id="checkArea">${checksHTML()}</div>`;
 }
