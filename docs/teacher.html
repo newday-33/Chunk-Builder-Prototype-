@@ -173,10 +173,20 @@ const EXAMPLE_FUTURE = [
   { pre:"I will go on a", ko:"~을 갈 거예요", pic:"✈️", words:[["trip","여행","✈️"],["picnic","소풍","🧺"],["hike","하이킹","🥾"],["bike ride","자전거 타기","🚲"]], cats:{ who:["누구와?","with my parents\nwith my grandparents"], where:["어디로?","to Jeju Island\nto the beach"], when:["언제?","this winter\nnext month"] } },
   { pre:"I will take a", ko:"~을 들을 거예요", pic:"💻", words:[["coding class","코딩 수업","💻"],["swimming class","수영 수업","🏊"],["cooking class","요리 수업","🍳"],["drawing class","미술 수업","🎨"]], cats:{ who:["누구와?","with my friends\nwith my cousin"], where:["어디서?","at the community center\nonline"], when:["언제?","every Saturday\nduring the vacation"] } }
 ];
+// 8. My Favorite Subject Is Science (좋아하는 것)
+const EXAMPLE_LIKE = [
+  { pre:"I like speaking", ko:"~로 말하는 것을 좋아해요", pic:"🗣️", words:[["English","영어","🔤"],["Chinese","중국어","🏮"],["Japanese","일본어","🗾"],["Spanish","스페인어","💃"]], cats:{ who:["누구와?","with my teacher\nwith my friends"], where:["어디서?","in class\nat home"], when:["언제?","every day\nafter school"] } },
+  { pre:"I like playing", ko:"~하는 것을 좋아해요 (운동)", pic:"⚽", words:[["sports","운동","⚽"],["soccer","축구","⚽"],["basketball","농구","🏀"],["badminton","배드민턴","🏸"]], cats:{ who:["누구와?","with my friends\nwith my dad"], where:["어디서?","at the park\nin the gym"], when:["언제?","after school\non weekends"] } },
+  { pre:"I like making", ko:"~ 만드는 것을 좋아해요", pic:"🤖", words:[["robots","로봇","🤖"],["paper airplanes","종이비행기","✈️"],["cookies","쿠키","🍪"],["videos","영상","🎥"]], cats:{ who:["누구와?","with my brother\nwith my friends"], where:["어디서?","at home\nin the science club"], when:["언제?","after school\nin my free time"] } },
+  { pre:"I like", ko:"~하는 것을 좋아해요 (음악)", pic:"🎤", words:[["singing","노래하기","🎤"],["dancing","춤추기","💃"],["playing the piano","피아노 치기","🎹"],["listening to music","음악 듣기","🎧"]], cats:{ who:["누구와?","with my family\nwith my classmates"], where:["어디서?","at home\nat school"], when:["언제?","every morning\nafter dinner"] } },
+  { pre:"I like", ko:"~하는 것을 좋아해요 (미술)", pic:"🎨", words:[["drawing","그림 그리기","🎨"],["painting","색칠하기","🖌️"],["taking pictures","사진 찍기","📷"],["making cards","카드 만들기","💌"]], cats:{ who:["누구와?","with my mom\nwith my friends"], where:["어디서?","at home\nin the park"], when:["언제?","on Sundays\nin my free time"] } },
+  { pre:"I like reading", ko:"~ 읽는 것을 좋아해요", pic:"📚", words:[["science books","과학책","📚"],["comic books","만화책","📖"],["storybooks","동화책","📕"],["history books","역사책","🏯"]], cats:{ who:["누구와?","by myself\nwith my dad"], where:["어디서?","in the library\nin my room"], when:["언제?","before bed\non weekends"] } }
+];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
   { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME },
-  { id:"future", label:"12. I Will Join a Ski Camp (방학 계획 6문장)", title:"12. I Will Join a Ski Camp", list:EXAMPLE_FUTURE }
+  { id:"future", label:"12. I Will Join a Ski Camp (방학 계획 6문장)", title:"12. I Will Join a Ski Camp", list:EXAMPLE_FUTURE },
+  { id:"like", label:"8. My Favorite Subject Is Science (좋아하는 것 6문장)", title:"8. My Favorite Subject Is Science", list:EXAMPLE_LIKE }
 ];
 function exampleExprs(list = EXAMPLE){
   return list.map(x => ({ pre:x.pre, ko:x.ko, pic:x.pic, words:x.words.map(([w,ko,e]) => ({ w, ko, e })),

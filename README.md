@@ -152,3 +152,16 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 | ⛷️ I will join a ___. | **ski camp**, science camp, soccer club, reading club | with my best friend, with my brother | 어디서? in Pyeongchang, near my house | this winter, in January |
 | ✈️ I will go on a ___. | **trip**, picnic, hike, bike ride | with my parents, with my grandparents | 어디로? to Jeju Island, to the beach | this winter, next month |
 | 💻 I will take a ___. | **coding class**, swimming class, cooking class, drawing class | with my friends, with my cousin | 어디서? at the community center, online | every Saturday, during the vacation |
+
+## 예시 단원: 8. My Favorite Subject Is Science (5학년)
+
+**📚 단원 관리 → 5학년 → Lesson 8 → 예시 단원 "8. My Favorite Subject Is Science" → 예시 불러오기 → 저장**
+
+| 주요표현 | 단어(빈칸) | 누구와? | 어디서? | 언제? |
+| --- | --- | --- | --- | --- |
+| 🗣️ I like speaking ___. | **English**, Chinese, Japanese, Spanish | with my teacher, with my friends | in class, at home | every day, after school |
+| ⚽ I like playing ___. | **sports**, soccer, basketball, badminton | with my friends, with my dad | at the park, in the gym | after school, on weekends |
+| 🤖 I like making ___. | **robots**, paper airplanes, cookies, videos | with my brother, with my friends | at home, in the science club | after school, in my free time |
+| 🎤 I like ___. (음악) | **singing**, dancing, playing the piano, listening to music | with my family, with my classmates | at home, at school | every morning, after dinner |
+| 🎨 I like ___. (미술) | **drawing**, painting, taking pictures, making cards | with my mom, with my friends | at home, in the park | on Sundays, in my free time |
+| 📚 I like reading ___. | **science books**, comic books, storybooks, history books | by myself, with my dad | in the library, in my room | before bed, on weekends |
