@@ -165,3 +165,20 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 | 🎤 I like ___. (음악) | **singing**, dancing, playing the piano, listening to music | with my family, with my classmates | at home, at school | every morning, after dinner |
 | 🎨 I like ___. (미술) | **drawing**, painting, taking pictures, making cards | with my mom, with my friends | at home, in the park | on Sundays, in my free time |
 | 📚 I like reading ___. | **science books**, comic books, storybooks, history books | by myself, with my dad | in the library, in my room | before bed, on weekends |
+
+## 예시 단원: 11. I Want to Be a Cook (5학년)
+
+**📚 단원 관리 → 5학년 → Lesson 11 → 예시 단원 "11. I Want to Be a Cook" → 예시 불러오기 → 저장**
+
+장래 희망을 말하는 단원이라 "언제?" 대신 **누구를 위해?(for) → 어디서? → 누구와?** 순서로 chunk가 붙습니다.
+
+| 주요표현 | 단어(빈칸) | 누구를 위해? | 어디서? | 누구와? |
+| --- | --- | --- | --- | --- |
+| 🏫 I want to teach ___. | **English**, math, science, music | for young children, for kids in other countries | at a school, in my hometown | with my friends, with other teachers |
+| 🍳 I want to make ___. (요리) | **food**, cakes, bread, pizza | for my family, for hungry people | at a restaurant, in a big hotel | with my friends, with famous cooks |
+| 🚗 I want to design ___. | **cars**, clothes, houses, bikes | for everyone, for the earth | at a big company, in Korea | with my team, with my friends |
+| 🐶 I want to help ___. | **animals**, sick people, children, old people | (무엇을 위해?) for a better world, for the future | at an animal hospital, in my town | with my family, with volunteers |
+| 🏆 I want to play in the ___. | **World Cup**, Olympics, Asian Games, big league | for Korea, for my fans | in a big stadium, in Europe | with great players, with my best friend |
+| 🤖 I want to make ___. (과학) | **robots**, games, apps, rockets | for old people, for everyone | in a robot lab, at a big company | with scientists, with my friends |
+
+- 학생이 chunk를 **직접 쓰기** 할 때 나오는 도움말(for ~, in ~, with ~)은 이제 그 칸의 보기 chunk가 시작하는 말로 자동으로 정해집니다.

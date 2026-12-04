@@ -182,11 +182,21 @@ const EXAMPLE_LIKE = [
   { pre:"I like", ko:"~하는 것을 좋아해요 (미술)", pic:"🎨", words:[["drawing","그림 그리기","🎨"],["painting","색칠하기","🖌️"],["taking pictures","사진 찍기","📷"],["making cards","카드 만들기","💌"]], cats:{ who:["누구와?","with my mom\nwith my friends"], where:["어디서?","at home\nin the park"], when:["언제?","on Sundays\nin my free time"] } },
   { pre:"I like reading", ko:"~ 읽는 것을 좋아해요", pic:"📚", words:[["science books","과학책","📚"],["comic books","만화책","📖"],["storybooks","동화책","📕"],["history books","역사책","🏯"]], cats:{ who:["누구와?","by myself\nwith my dad"], where:["어디서?","in the library\nin my room"], when:["언제?","before bed\non weekends"] } }
 ];
+// 11. I Want to Be a Cook (장래 희망) — 언제 대신 누구를 위해 / 어디서 / 누구와
+const EXAMPLE_DREAM = [
+  { pre:"I want to teach", ko:"~을 가르치고 싶어요", pic:"🏫", words:[["English","영어","🔤"],["math","수학","➗"],["science","과학","🔬"],["music","음악","🎵"]], cats:{ who:["누구를 위해?","for young children\nfor kids in other countries"], where:["어디서?","at a school\nin my hometown"], when:["누구와?","with my friends\nwith other teachers"] } },
+  { pre:"I want to make", ko:"~을 만들고 싶어요 (요리)", pic:"🍳", words:[["food","음식","🍳"],["cakes","케이크","🎂"],["bread","빵","🍞"],["pizza","피자","🍕"]], cats:{ who:["누구를 위해?","for my family\nfor hungry people"], where:["어디서?","at a restaurant\nin a big hotel"], when:["누구와?","with my friends\nwith famous cooks"] } },
+  { pre:"I want to design", ko:"~을 디자인하고 싶어요", pic:"🚗", words:[["cars","자동차","🚗"],["clothes","옷","👗"],["houses","집","🏠"],["bikes","자전거","🚲"]], cats:{ who:["누구를 위해?","for everyone\nfor the earth"], where:["어디서?","at a big company\nin Korea"], when:["누구와?","with my team\nwith my friends"] } },
+  { pre:"I want to help", ko:"~을 돕고 싶어요", pic:"🐶", words:[["animals","동물","🐶"],["sick people","아픈 사람들","🏥"],["children","어린이들","🧒"],["old people","어르신들","👵"]], cats:{ who:["무엇을 위해?","for a better world\nfor the future"], where:["어디서?","at an animal hospital\nin my town"], when:["누구와?","with my family\nwith volunteers"] } },
+  { pre:"I want to play in the", ko:"~에서 뛰고 싶어요", pic:"🏆", words:[["World Cup","월드컵","🏆"],["Olympics","올림픽","🥇"],["Asian Games","아시안 게임","🏅"],["big league","프로 리그","⚾"]], cats:{ who:["누구를 위해?","for Korea\nfor my fans"], where:["어디서?","in a big stadium\nin Europe"], when:["누구와?","with great players\nwith my best friend"] } },
+  { pre:"I want to make", ko:"~을 만들고 싶어요 (과학)", pic:"🤖", words:[["robots","로봇","🤖"],["games","게임","🎮"],["apps","앱","📱"],["rockets","로켓","🚀"]], cats:{ who:["누구를 위해?","for old people\nfor everyone"], where:["어디서?","in a robot lab\nat a big company"], when:["누구와?","with scientists\nwith my friends"] } }
+];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
   { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME },
   { id:"future", label:"12. I Will Join a Ski Camp (방학 계획 6문장)", title:"12. I Will Join a Ski Camp", list:EXAMPLE_FUTURE },
-  { id:"like", label:"8. My Favorite Subject Is Science (좋아하는 것 6문장)", title:"8. My Favorite Subject Is Science", list:EXAMPLE_LIKE }
+  { id:"like", label:"8. My Favorite Subject Is Science (좋아하는 것 6문장)", title:"8. My Favorite Subject Is Science", list:EXAMPLE_LIKE },
+  { id:"dream", label:"11. I Want to Be a Cook (장래 희망 6문장)", title:"11. I Want to Be a Cook", list:EXAMPLE_DREAM }
 ];
 function exampleExprs(list = EXAMPLE){
   return list.map(x => ({ pre:x.pre, ko:x.ko, pic:x.pic, words:x.words.map(([w,ko,e]) => ({ w, ko, e })),
