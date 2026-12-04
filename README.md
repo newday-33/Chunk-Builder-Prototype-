@@ -139,3 +139,16 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 | 🛏️ I go to bed at ___. | **10:30**, 9, 9:30, 10 | with my teddy bear, with my little brother | in my room, at my grandma's house | every night, on school nights |
 
 - 시각(7:30)도 글자 카드·직접 쓰기·쓰기 검사에서 숫자 그대로 쓰고 확인합니다(시각이 틀리면 쓰기 성공이 아님).
+
+## 예시 단원: 12. I Will Join a Ski Camp
+
+**📚 단원 관리 → 학년(5·6학년) → Lesson 12 → 예시 단원 "12. I Will Join a Ski Camp" → 예시 불러오기 → 저장** (Lesson 12는 5·6학년에만 있습니다.)
+
+| 주요표현 | 단어(빈칸) | 누구와? | 두 번째 chunk | 언제? |
+| --- | --- | --- | --- | --- |
+| 🏮 I will learn ___. | **Chinese**, Japanese, taekwondo, the guitar | with my friend, with my sister | 어디서? at home, online | this winter, during the vacation |
+| 🏛️ I will visit the ___. | **museum**, zoo, aquarium, science center | with my family, with my classmates | 어떻게? by subway, by bus | this weekend, next Saturday |
+| 🏠 I will stay ___. | **home**, at my aunt's house, at a hotel, in Busan | with my dog, with my cousins | 무엇을 하며? and read books, and watch movies | all day, during the holidays |
+| ⛷️ I will join a ___. | **ski camp**, science camp, soccer club, reading club | with my best friend, with my brother | 어디서? in Pyeongchang, near my house | this winter, in January |
+| ✈️ I will go on a ___. | **trip**, picnic, hike, bike ride | with my parents, with my grandparents | 어디로? to Jeju Island, to the beach | this winter, next month |
+| 💻 I will take a ___. | **coding class**, swimming class, cooking class, drawing class | with my friends, with my cousin | 어디서? at the community center, online | every Saturday, during the vacation |
