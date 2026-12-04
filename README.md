@@ -124,3 +124,18 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 | 🌱 다시 키우기 | 배너에 "Brave? Try! chunk 하나 더!", 시작할 때 팝업 |
 
 틀렸을 때나 저장이 막혔을 때는 구호가 나오지 않습니다(꾸중처럼 느껴지지 않게). 로고 옆처럼 늘 보이는 곳에도 두지 않았습니다.
+
+## 예시 단원: 6. What Time Do You Get Up?
+
+교사용 **📚 단원 관리 → 학년 → Lesson 6 → 예시 단원 고르기 → 예시 불러오기 → 저장**으로 바로 넣을 수 있습니다. 저장한 뒤 학급 화면의 **현재 단원**에서 고르면 학생 앱에 나옵니다.
+
+| 주요표현 | 단어(빈칸) | 누구와?/어떻게? | 어디서?/어떻게? | 언제? |
+| --- | --- | --- | --- | --- |
+| ⏰ I get up at ___. | **7**, 6:30, 7:10, 8 | by myself, with my alarm | in my room, at home | every day, on school days |
+| 🏫 I go to school at ___. | **7:30**, 8, 8:10, 8:20 | with my friends, with my sister | by bus, on foot | every day, on weekdays |
+| 🍱 I have lunch at ___. | **12:10**, 12, 12:30, 1 | with my friends, with my classmates | at school, in the cafeteria | every day, on weekdays |
+| 🏠 I get home at ___. | **5**, 3, 4:30, 6 | with my brother, with my mom | by bus, on foot | after school, every day |
+| 📝 I do my homework at ___. | **7:20**, 6, 8, 9 | by myself, with my sister | in my room, at the library | after dinner, every night |
+| 🛏️ I go to bed at ___. | **10:30**, 9, 9:30, 10 | with my teddy bear, with my little brother | in my room, at my grandma's house | every night, on school nights |
+
+- 시각(7:30)도 글자 카드·직접 쓰기·쓰기 검사에서 숫자 그대로 쓰고 확인합니다(시각이 틀리면 쓰기 성공이 아님).

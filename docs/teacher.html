@@ -155,8 +155,21 @@ const EXAMPLE = [
   { pre:"I visited my", ko:"~을 방문했어요", pic:"👵", words:[["grandparents","조부모님","👵"],["uncle","삼촌","👨"],["aunt","이모·고모","👩"],["cousin","사촌","🧒"]], cats:{ who:["누구와?","with my parents\nwith my brother"], where:["어디서?","in Busan\nin the countryside"], when:["언제?","on Chuseok\nlast weekend"] } }
 ];
 function blankExpr(){ return { pre:"", ko:"", pic:"", words:[0,1,2,3].map(() => ({ w:"", ko:"", e:"" })), cats:{ who:{ name:CAT_DEFAULT.who, opts:"" }, where:{ name:CAT_DEFAULT.where, opts:"" }, when:{ name:CAT_DEFAULT.when, opts:"" } } }; }
-function exampleExprs(){
-  return EXAMPLE.map(x => ({ pre:x.pre, ko:x.ko, pic:x.pic, words:x.words.map(([w,ko,e]) => ({ w, ko, e })),
+// 6. What Time Do You Get Up? (하루 일과)
+const EXAMPLE_TIME = [
+  { pre:"I get up at", ko:"~에 일어나요", pic:"⏰", words:[["7","7시","🕖"],["6:30","6시 30분","🕡"],["7:10","7시 10분","🕖"],["8","8시","🕗"]], cats:{ who:["어떻게?","by myself\nwith my alarm"], where:["어디서?","in my room\nat home"], when:["언제?","every day\non school days"] } },
+  { pre:"I go to school at", ko:"~에 학교에 가요", pic:"🏫", words:[["7:30","7시 30분","🕢"],["8","8시","🕗"],["8:10","8시 10분","🕗"],["8:20","8시 20분","🕗"]], cats:{ who:["누구와?","with my friends\nwith my sister"], where:["어떻게?","by bus\non foot"], when:["언제?","every day\non weekdays"] } },
+  { pre:"I have lunch at", ko:"~에 점심을 먹어요", pic:"🍱", words:[["12:10","12시 10분","🕛"],["12","12시","🕛"],["12:30","12시 30분","🕧"],["1","1시","🕐"]], cats:{ who:["누구와?","with my friends\nwith my classmates"], where:["어디서?","at school\nin the cafeteria"], when:["언제?","every day\non weekdays"] } },
+  { pre:"I get home at", ko:"~에 집에 와요", pic:"🏠", words:[["5","5시","🕔"],["3","3시","🕒"],["4:30","4시 30분","🕟"],["6","6시","🕕"]], cats:{ who:["누구와?","with my brother\nwith my mom"], where:["어떻게?","by bus\non foot"], when:["언제?","after school\nevery day"] } },
+  { pre:"I do my homework at", ko:"~에 숙제를 해요", pic:"📝", words:[["7:20","7시 20분","🕖"],["6","6시","🕕"],["8","8시","🕗"],["9","9시","🕘"]], cats:{ who:["누구와?","by myself\nwith my sister"], where:["어디서?","in my room\nat the library"], when:["언제?","after dinner\nevery night"] } },
+  { pre:"I go to bed at", ko:"~에 잠자리에 들어요", pic:"🛏️", words:[["10:30","10시 30분","🕥"],["9","9시","🕘"],["9:30","9시 30분","🕤"],["10","10시","🕙"]], cats:{ who:["누구와?","with my teddy bear\nwith my little brother"], where:["어디서?","in my room\nat my grandma's house"], when:["언제?","every night\non school nights"] } }
+];
+const PRESETS = [
+  { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
+  { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME }
+];
+function exampleExprs(list = EXAMPLE){
+  return list.map(x => ({ pre:x.pre, ko:x.ko, pic:x.pic, words:x.words.map(([w,ko,e]) => ({ w, ko, e })),
     cats:Object.fromEntries(CATS.map(k => [k, { name:x.cats[k][0], opts:x.cats[k][1] }])) }));
 }
 function toEditor(grade, lesson, u){
@@ -211,7 +224,8 @@ function vEditor(){
   <div class="card ed">
     <label class="lab">단원 제목 (학생 첫 화면에 크게 보여요)</label>
     ${field("title", u.title, "예: What did you do last weekend?", "wide", 60)}
-    <div class="row"><button type="button" class="btn" data-act="example">예시 불러오기 (과거 경험 6문장)</button><span class="note">지금 입력한 내용은 예시로 바뀌어요.</span></div>
+    <div class="row"><label for="preset" class="note">예시 단원</label><select id="preset">${PRESETS.map(p => `<option value="${p.id}">${esc(p.label)}</option>`).join("")}</select>
+      <button type="button" class="btn" data-act="example">예시 불러오기</button><span class="note">제목과 주요표현이 예시로 바뀌어요. 불러온 뒤 고쳐서 저장할 수 있어요.</span></div>
   </div>
   ${u.exprs.map((x, i) => `
   <div class="card ed">
@@ -583,7 +597,7 @@ document.addEventListener("click", async ev => {
     if(a === "editUnit"){ const n = +b.dataset.lesson; V.unit = toEditor(V.grade, n, V.units.find(x => x.grade === V.grade && x.lesson === n)); V.msg = ""; go("editor"); }
     if(a === "addExpr"){ if(V.unit.exprs.length < 8) V.unit.exprs.push(blankExpr()); render(); }
     if(a === "delExpr"){ V.unit.exprs.splice(+b.dataset.i, 1); if(!V.unit.exprs.length) V.unit.exprs.push(blankExpr()); render(); }
-    if(a === "example"){ V.unit.exprs = exampleExprs(); if(!V.unit.title) V.unit.title = "What did you do last weekend?"; render(); }
+    if(a === "example"){ const ps = PRESETS.find(p => p.id === $("#preset").value) || PRESETS[0]; V.unit.exprs = exampleExprs(ps.list); V.unit.title = ps.title; V.msg = `‘${ps.label}’를 불러왔어요. 확인하고 아래 저장을 눌러 주세요.`; render(); }
     if(a === "saveUnit") await saveUnit();
     if(a === "saveUnitSel"){
       const id = $("#setUnit").value;

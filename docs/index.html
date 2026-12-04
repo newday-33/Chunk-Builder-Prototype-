@@ -374,7 +374,7 @@ function customChunkHTML(e, k){
     <button type="button" class="btn primary" data-act="addChunk" data-cat="${k}">붙이기</button></div>
   </div>`;
 }
-function clean(v){ return v.replace(/[^A-Za-z' -]/g, " ").replace(/\s+/g, " ").trim(); }
+function clean(v){ return v.replace(/[’‘]/g, "'").replace(/[^A-Za-z0-9:' -]/g, " ").replace(/\s+/g, " ").trim(); } // 시각(7:30)도 쓸 수 있게
 function isLocked(k){ return !!(S.grow && S.grow.locked[k]); }
 const LOCK_MSG = "지난 문장에 있던 부분은 그대로 두고, 새 chunk를 하나 더 붙여요.";
 function applyChunk(k, v){
@@ -500,7 +500,7 @@ function punctPickHTML(){
   </div>`;
 }
 function tileWord(){ return S.word.replace(/^the /,""); }
-function norm(s){ return s.toLowerCase().replace(/[^a-z\s]/g," ").replace(/\s+/g," ").trim(); }
+function norm(s){ return s.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9:'\s]/g," ").replace(/\s+/g," ").trim(); } // 숫자·시각·'도 비교
 // 대문자로 시작하고 마침표 하나로 끝나는지 (문장부호 바르게 쓰기)
 function punctCheck(raw){
   const t = raw.trim(); const fix = [];
@@ -675,14 +675,14 @@ document.addEventListener("click", ev => {
   if(a === "openWord"){ S.openWord = !S.openWord; S.openCat = null; render(); if(S.openWord){ const i = $("#customWord"); if(i) i.focus(); } }
   if(a === "addWord"){
     const v = clean(($("#customWord") || {}).value || "");
-    if(!v){ S.hint = "영어 알파벳으로 써 주세요."; render(); return; }
+    if(!v){ S.hint = "영어로 써 주세요. 시각은 7:30처럼 숫자로 써도 돼요."; render(); return; }
     S.word = v; S.openWord = false; S.hint = ""; speak(v); render();
   }
   if(a === "openCat"){ const k = b.dataset.cat; S.openCat = S.openCat === k ? null : k; S.openWord = false; render(); const i = $("#cin-" + k); if(i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
   if(a === "starter"){ const k = b.dataset.cat; const i = $("#cin-" + k); if(i){ i.value = b.dataset.val + " "; S.draft[k] = i.value; i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
   if(a === "addChunk"){
     const k = b.dataset.cat; const v = clean(($("#cin-" + k) || {}).value || "");
-    if(!v){ S.hint = "영어 알파벳으로 써 주세요."; render(); return; }
+    if(!v){ S.hint = "영어로 써 주세요. 시각은 7:30처럼 숫자로 써도 돼요."; render(); return; }
     if(S.chunks[k] === v){ S.openCat = null; render(); return; }
     applyChunk(k, v); if(S.chunks[k] === v){ S.openCat = null; S.draft[k] = ""; } render();
   }
