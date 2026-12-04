@@ -217,3 +217,12 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 - 단원 편집기의 주요표현마다 **문장 끝 부호**(자동 / . 마침표 / ? 물음표)를 고를 수 있습니다. "자동"이면 Can, Do, What… 같은 묻는 말로 시작할 때 물음표가 됩니다. 이전에 저장한 단원도 같은 규칙으로 자동 처리됩니다.
 - 학생 앱의 문장 띠, 첫 화면, 1단계 문장부호 고르기, 2·3단계 쓰기 검사가 모두 그 부호를 따릅니다.
 - chunk **칸 이름과 보기를 모두 비우면** 그 칸은 학생에게 보이지 않습니다(표현마다 어울리는 칸만 쓰기).
+
+## 예시 단원: 1. I'm from Spain (5학년)
+
+**📚 단원 관리 → 5학년 → Lesson 1 → 예시 단원 "1. I'm from Spain" → 예시 불러오기 → 저장**
+
+| 주요표현 | 단어(빈칸) | 첫 번째 chunk | 두 번째 chunk |
+| --- | --- | --- | --- |
+| 🍞 I like ___. (음식) | **bread**, cake, cookies, sandwiches | 무엇과 함께? with milk, with juice | 언제? for breakfast, for a snack |
+| 🎨 I can ___. (잘하는 것) | **draw pictures well**, sing songs well, play soccer well, cook well | 어디서? at school, at home | 언제? now, these days |

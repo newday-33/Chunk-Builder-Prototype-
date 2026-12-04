@@ -209,6 +209,11 @@ const EXAMPLE_ASK = [
   { pre:"Can I borrow your", ko:"~을 빌려도 돼요?", pic:"🖊️", end:"?", words:[["pen","펜","🖊️"],["pencil","연필","✏️"],["ruler","자","📏"],["scissors","가위","✂️"]], cats:{ who:["얼마나?","for a minute\nfor today"], where:["무엇을 하려고?","to write my name\nto do my homework"], when:["",""] } },
   { pre:"Can I go to the", ko:"~에 가도 돼요?", pic:"🚻", end:"?", words:[["restroom","화장실","🚻"],["nurse's office","보건실","🏥"],["library","도서관","📚"],["playground","운동장","⚽"]], cats:{ who:["누구와?","with my friend\nby myself"], where:["",""], when:["언제?","now\nduring break"] } }
 ];
+// 1. I'm from Spain (좋아하는 음식 · 잘하는 것)
+const EXAMPLE_SPAIN = [
+  { pre:"I like", ko:"~을 좋아해요 (음식)", pic:"🍞", end:".", words:[["bread","빵","🍞"],["cake","케이크","🍰"],["cookies","쿠키","🍪"],["sandwiches","샌드위치","🥪"]], cats:{ who:["무엇과 함께?","with milk\nwith juice"], where:["",""], when:["언제?","for breakfast\nfor a snack"] } },
+  { pre:"I can", ko:"~을 잘할 수 있어요", pic:"🎨", end:".", words:[["draw pictures well","그림을 잘 그리다","🎨"],["sing songs well","노래를 잘 부르다","🎤"],["play soccer well","축구를 잘하다","⚽"],["cook well","요리를 잘하다","🍳"]], cats:{ who:["",""], where:["어디서?","at school\nat home"], when:["언제?","now\nthese days"] } }
+];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
   { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME },
@@ -216,7 +221,8 @@ const PRESETS = [
   { id:"like", label:"8. My Favorite Subject Is Science (좋아하는 것 6문장)", title:"8. My Favorite Subject Is Science", list:EXAMPLE_LIKE },
   { id:"dream", label:"11. I Want to Be a Cook (장래 희망 6문장)", title:"11. I Want to Be a Cook", list:EXAMPLE_DREAM },
   { id:"camp", label:"5. Let's Go Camping (제안하기 6문장)", title:"5. Let's Go Camping", list:EXAMPLE_CAMP },
-  { id:"ask", label:"3. Can I Sit Here? (허락 구하기 6문장, 물음표)", title:"3. Can I Sit Here?", list:EXAMPLE_ASK }
+  { id:"ask", label:"3. Can I Sit Here? (허락 구하기 6문장, 물음표)", title:"3. Can I Sit Here?", list:EXAMPLE_ASK },
+  { id:"spain", label:"1. I'm from Spain (좋아하는 음식·잘하는 것 2문장)", title:"1. I'm from Spain", list:EXAMPLE_SPAIN }
 ];
 function exampleExprs(list = EXAMPLE){
   return list.map(x => ({ pre:x.pre, ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),
