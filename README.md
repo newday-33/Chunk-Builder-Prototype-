@@ -235,3 +235,20 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 | --- | --- | --- | --- | --- |
 | 🎂 We can eat it on ___. | **our birthdays**, New Year's Day, Chuseok, Children's Day | 누구와? with our family, with our friends | 그리고 (and) and have a party, and play games | 어디서? at home, at a restaurant |
 | 🍬 We can make it with ___. | **sugar**, rice, milk, flour | 그리고 (and) and eggs, and butter | 누구와? with my mom, with our friends | 어디서? at home, in the kitchen |
+
+## 예시 단원: 4. Whose Bottle Is This? (5학년, 물건의 특징)
+
+**📚 단원 관리 → 5학년 → Lesson 4 → 예시 단원 "4. Whose Bottle Is This?" → 예시 불러오기 → 저장**
+
+크기·색은 영어에서 **단어 앞**에 오므로(It has **big blue** stars.) 그 칸을 "단어 앞에 붙어요"로 정했습니다.
+
+| 주요표현 | 단어(빈칸) = 무늬·부분 | 크기? (단어 앞) | 무슨 색? (단어 앞) | 단어 뒤 |
+| --- | --- | --- | --- | --- |
+| ⭐ It has ___. | **stars**, hearts, stripes, dots | big, small | red, blue, pink, yellow | 어디에? on it, on the cap |
+| 🧴 It has a ___. | **cap**, straw, handle, strap | big, small, long, short | red, blue, pink, yellow | 그리고 (and) and stars, and my name on it |
+
+예: It has **small pink** hearts. / It has **blue** stars **on the cap**. / It has a **long yellow** straw **and stars**.
+
+### 단어 앞에 붙는 chunk
+- 단원 편집기의 chunk 칸마다 **붙는 자리**(단어 뒤 / 단어 앞)를 고를 수 있습니다. 여러 칸이 단어 앞이면 첫 번째 → 두 번째 순서로 붙습니다(크기 → 색).
+- 쓰기 검사는 꾸밈말과 단어를 **순서까지** 한 덩어리로 확인합니다(pink small hearts ✗).
