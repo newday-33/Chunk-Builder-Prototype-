@@ -224,6 +224,11 @@ const EXAMPLE_BOTTLE = [
   { pre:"It has", ko:"~ 무늬가 있어요", pic:"⭐", end:".", words:[["stars","별","⭐"],["hearts","하트","💕"],["stripes","줄무늬","🦓"],["dots","물방울무늬","⚫"]], cats:{ who:["크기?","big\nsmall","before"], where:["무슨 색?","red\nblue\npink\nyellow","before"], when:["어디에?","on it\non the cap","after"] } },
   { pre:"It has a", ko:"~이 있어요 (부분)", pic:"🧴", end:".", words:[["cap","뚜껑","🔘"],["straw","빨대","🥤"],["handle","손잡이","☕"],["strap","끈","🎒"]], cats:{ who:["크기?","big\nsmall\nlong\nshort","before"], where:["무슨 색?","red\nblue\npink\nyellow","before"], when:["그리고 (and)","and stars\nand my name on it","after"] } }
 ];
+// 9. What's in the Bedroom? — There is a + 단수 / There are + 복수, on·in·under
+const EXAMPLE_ROOM = [
+  { pre:"There is a", ko:"~이 (하나) 있어요", pic:"🎸", end:".", words:[["guitar","기타","🎸"],["lamp","전등","💡"],["clock","시계","🕰️"],["ball","공","⚽"]], cats:{ who:["크기?","big\nsmall\nnew\nlittle","before"], where:["무슨 색?","red\nblue\nbrown\nblack","before"], when:["어디에?","on the bed\non the desk\nin the box\nunder the bed","after"] } },
+  { pre:"There are", ko:"~들이 있어요", pic:"🤖", end:".", words:[["robots","로봇들","🤖"],["books","책들","📚"],["teddy bears","곰 인형들","🧸"],["pencils","연필들","✏️"]], cats:{ who:["몇 개?","two\nthree\nmany\nsome","before"], where:["크기?","big\nsmall\nnew\nold","before"], when:["어디에?","on the desk\non the shelf\nin the box\nunder the bed","after"] } }
+];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
   { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME },
@@ -234,7 +239,8 @@ const PRESETS = [
   { id:"ask", label:"3. Can I Sit Here? (허락 구하기 6문장, 물음표)", title:"3. Can I Sit Here?", list:EXAMPLE_ASK },
   { id:"spain", label:"1. I'm from Spain (좋아하는 음식·잘하는 것 2문장)", title:"1. I'm from Spain", list:EXAMPLE_SPAIN },
   { id:"soup", label:"2. Do You Want Some Soup? (음식 소개 2문장, and 늘리기)", title:"2. Do You Want Some Soup?", list:EXAMPLE_SOUP },
-  { id:"bottle", label:"4. Whose Bottle Is This? (물건의 특징: 크기·색·무늬)", title:"4. Whose Bottle Is This?", list:EXAMPLE_BOTTLE }
+  { id:"bottle", label:"4. Whose Bottle Is This? (물건의 특징: 크기·색·무늬)", title:"4. Whose Bottle Is This?", list:EXAMPLE_BOTTLE },
+  { id:"room", label:"9. What's in the Bedroom? (There is a 단수 / There are 복수)", title:"9. What's in the Bedroom?", list:EXAMPLE_ROOM }
 ];
 function exampleExprs(list = EXAMPLE){
   return list.map(x => ({ pre:x.pre, ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),

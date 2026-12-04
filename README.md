@@ -252,3 +252,14 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 ### 단어 앞에 붙는 chunk
 - 단원 편집기의 chunk 칸마다 **붙는 자리**(단어 뒤 / 단어 앞)를 고를 수 있습니다. 여러 칸이 단어 앞이면 첫 번째 → 두 번째 순서로 붙습니다(크기 → 색).
 - 쓰기 검사는 꾸밈말과 단어를 **순서까지** 한 덩어리로 확인합니다(pink small hearts ✗).
+
+## 예시 단원: 9. What's in the Bedroom? (5학년)
+
+**📚 단원 관리 → 5학년 → Lesson 9 → 예시 단원 "9. What's in the Bedroom?" → 예시 불러오기 → 저장**
+
+| 주요표현 | 단어(빈칸) | 단어 앞 ① | 단어 앞 ② | 어디에? (단어 뒤) |
+| --- | --- | --- | --- | --- |
+| 🎸 There is a ___. (단수) | **guitar**, lamp, clock, ball | 크기? big, small, new, little | 무슨 색? red, blue, brown, black | on the bed, on the desk, in the box, under the bed |
+| 🤖 There are ___. (복수) | **robots**, books, teddy bears, pencils | 몇 개? two, three, many, some | 크기? big, small, new, old | on the desk, on the shelf, in the box, under the bed |
+
+예: There is a **big brown** guitar. / There is a **small** lamp **under the bed**. / There are **two small** robots. / There are **three** teddy bears **on the shelf**.
