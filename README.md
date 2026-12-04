@@ -226,3 +226,12 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 | --- | --- | --- | --- |
 | 🍞 I like ___. (음식) | **bread**, cake, cookies, sandwiches | 무엇과 함께? with milk, with juice | 언제? for breakfast, for a snack |
 | 🎨 I can ___. (잘하는 것) | **draw pictures well**, sing songs well, play soccer well, cook well | 어디서? at school, at home | 언제? now, these days |
+
+## 예시 단원: 2. Do You Want Some Soup? (5학년, and로 늘리기)
+
+**📚 단원 관리 → 5학년 → Lesson 2 → 예시 단원 "2. Do You Want Some Soup?" → 예시 불러오기 → 저장**
+
+| 주요표현 | 단어(빈칸) | 첫 번째 chunk | 두 번째 chunk | 세 번째 chunk |
+| --- | --- | --- | --- | --- |
+| 🎂 We can eat it on ___. | **our birthdays**, New Year's Day, Chuseok, Children's Day | 누구와? with our family, with our friends | 그리고 (and) and have a party, and play games | 어디서? at home, at a restaurant |
+| 🍬 We can make it with ___. | **sugar**, rice, milk, flour | 그리고 (and) and eggs, and butter | 누구와? with my mom, with our friends | 어디서? at home, in the kitchen |

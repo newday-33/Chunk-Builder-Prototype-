@@ -214,6 +214,11 @@ const EXAMPLE_SPAIN = [
   { pre:"I like", ko:"~을 좋아해요 (음식)", pic:"🍞", end:".", words:[["bread","빵","🍞"],["cake","케이크","🍰"],["cookies","쿠키","🍪"],["sandwiches","샌드위치","🥪"]], cats:{ who:["무엇과 함께?","with milk\nwith juice"], where:["",""], when:["언제?","for breakfast\nfor a snack"] } },
   { pre:"I can", ko:"~을 잘할 수 있어요", pic:"🎨", end:".", words:[["draw pictures well","그림을 잘 그리다","🎨"],["sing songs well","노래를 잘 부르다","🎤"],["play soccer well","축구를 잘하다","⚽"],["cook well","요리를 잘하다","🍳"]], cats:{ who:["",""], where:["어디서?","at school\nat home"], when:["언제?","now\nthese days"] } }
 ];
+// 2. Do You Want Some Soup? (음식 소개) — and로 문장 늘리기
+const EXAMPLE_SOUP = [
+  { pre:"We can eat it on", ko:"~에 그것을 먹어요", pic:"🎂", end:".", words:[["our birthdays","우리 생일","🎂"],["New Year's Day","설날","🎍"],["Chuseok","추석","🌕"],["Children's Day","어린이날","🎈"]], cats:{ who:["누구와?","with our family\nwith our friends"], where:["그리고 (and)","and have a party\nand play games"], when:["어디서?","at home\nat a restaurant"] } },
+  { pre:"We can make it with", ko:"~로 그것을 만들어요", pic:"🍬", end:".", words:[["sugar","설탕","🍬"],["rice","쌀","🍚"],["milk","우유","🥛"],["flour","밀가루","🌾"]], cats:{ who:["그리고 (and)","and eggs\nand butter"], where:["누구와?","with my mom\nwith our friends"], when:["어디서?","at home\nin the kitchen"] } }
+];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
   { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME },
@@ -222,7 +227,8 @@ const PRESETS = [
   { id:"dream", label:"11. I Want to Be a Cook (장래 희망 6문장)", title:"11. I Want to Be a Cook", list:EXAMPLE_DREAM },
   { id:"camp", label:"5. Let's Go Camping (제안하기 6문장)", title:"5. Let's Go Camping", list:EXAMPLE_CAMP },
   { id:"ask", label:"3. Can I Sit Here? (허락 구하기 6문장, 물음표)", title:"3. Can I Sit Here?", list:EXAMPLE_ASK },
-  { id:"spain", label:"1. I'm from Spain (좋아하는 음식·잘하는 것 2문장)", title:"1. I'm from Spain", list:EXAMPLE_SPAIN }
+  { id:"spain", label:"1. I'm from Spain (좋아하는 음식·잘하는 것 2문장)", title:"1. I'm from Spain", list:EXAMPLE_SPAIN },
+  { id:"soup", label:"2. Do You Want Some Soup? (음식 소개 2문장, and 늘리기)", title:"2. Do You Want Some Soup?", list:EXAMPLE_SOUP }
 ];
 function exampleExprs(list = EXAMPLE){
   return list.map(x => ({ pre:x.pre, ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),
