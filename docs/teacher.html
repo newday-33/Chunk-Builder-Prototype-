@@ -191,12 +191,22 @@ const EXAMPLE_DREAM = [
   { pre:"I want to play in the", ko:"~에서 뛰고 싶어요", pic:"🏆", words:[["World Cup","월드컵","🏆"],["Olympics","올림픽","🥇"],["Asian Games","아시안 게임","🏅"],["big league","프로 리그","⚾"]], cats:{ who:["누구를 위해?","for Korea\nfor my fans"], where:["어디서?","in a big stadium\nin Europe"], when:["누구와?","with great players\nwith my best friend"] } },
   { pre:"I want to make", ko:"~을 만들고 싶어요 (과학)", pic:"🤖", words:[["robots","로봇","🤖"],["games","게임","🎮"],["apps","앱","📱"],["rockets","로켓","🚀"]], cats:{ who:["누구를 위해?","for old people\nfor everyone"], where:["어디서?","in a robot lab\nat a big company"], when:["누구와?","with scientists\nwith my friends"] } }
 ];
+// 5. Let's Go Camping (제안하기)
+const EXAMPLE_CAMP = [
+  { pre:"Let's go", ko:"~하러 가자 (자연)", pic:"⛺", words:[["camping","캠핑","⛺"],["fishing","낚시","🎣"],["boating","보트 타기","🚣"],["rafting","래프팅","🛶"]], cats:{ who:["누구와?","with our family\nwith our friends"], where:["어디로?","in the mountains\nby the river"], when:["언제?","this weekend\nnext Saturday"] } },
+  { pre:"Let's go", ko:"~하러 가자 (걷기)", pic:"🥾", words:[["hiking","등산","🥾"],["jogging","조깅","🏃"],["walking","산책","🚶"],["mountain climbing","암벽 등반","🧗"]], cats:{ who:["누구와?","with our classmates\nwith my dog"], where:["어디로?","on the mountain\nin the park"], when:["언제?","tomorrow morning\nthis Sunday"] } },
+  { pre:"Let's go", ko:"~하러 가자 (물놀이)", pic:"🏊", words:[["swimming","수영","🏊"],["surfing","서핑","🏄"],["snorkeling","스노클링","🤿"],["sailing","요트 타기","⛵"]], cats:{ who:["누구와?","with our cousins\nwith our friends"], where:["어디로?","at the beach\nin the pool"], when:["언제?","this summer\nafter school"] } },
+  { pre:"Let's go", ko:"~하러 가자 (눈놀이)", pic:"⛷️", words:[["skiing","스키","⛷️"],["snowboarding","스노보드","🏂"],["sledding","썰매 타기","🛷"],["ice skating","스케이트","⛸️"]], cats:{ who:["누구와?","with our family\nwith our teacher"], where:["어디로?","in Pyeongchang\nat the ski resort"], when:["언제?","this winter\nin January"] } },
+  { pre:"Let's go", ko:"~하러 가자 (외출)", pic:"🛍️", words:[["shopping","쇼핑","🛍️"],["bowling","볼링","🎳"],["sightseeing","구경","🏙️"],["dancing","춤추기","💃"]], cats:{ who:["누구와?","with Mom\nwith my sister"], where:["어디로?","at the mall\nat the market"], when:["언제?","this afternoon\non Saturday"] } },
+  { pre:"Let's go", ko:"~하러 가자 (바퀴)", pic:"🛼", words:[["in-line skating","인라인스케이트","🛼"],["skateboarding","스케이트보드","🛹"],["bike riding","자전거 타기","🚲"],["roller skating","롤러스케이트","🛼"]], cats:{ who:["누구와?","with our friends\nwith my brother"], where:["어디로?","at the park\nby the river"], when:["언제?","after school\nthis evening"] } }
+];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
   { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME },
   { id:"future", label:"12. I Will Join a Ski Camp (방학 계획 6문장)", title:"12. I Will Join a Ski Camp", list:EXAMPLE_FUTURE },
   { id:"like", label:"8. My Favorite Subject Is Science (좋아하는 것 6문장)", title:"8. My Favorite Subject Is Science", list:EXAMPLE_LIKE },
-  { id:"dream", label:"11. I Want to Be a Cook (장래 희망 6문장)", title:"11. I Want to Be a Cook", list:EXAMPLE_DREAM }
+  { id:"dream", label:"11. I Want to Be a Cook (장래 희망 6문장)", title:"11. I Want to Be a Cook", list:EXAMPLE_DREAM },
+  { id:"camp", label:"5. Let's Go Camping (제안하기 6문장)", title:"5. Let's Go Camping", list:EXAMPLE_CAMP }
 ];
 function exampleExprs(list = EXAMPLE){
   return list.map(x => ({ pre:x.pre, ko:x.ko, pic:x.pic, words:x.words.map(([w,ko,e]) => ({ w, ko, e })),

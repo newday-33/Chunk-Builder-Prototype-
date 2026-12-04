@@ -486,7 +486,7 @@ function tilesHTML(){
 }
 const PUNCT = [
   { c:".", name:"마침표", why:"" },
-  { c:"?", name:"물음표", why:"물음표(?)는 무엇을 물어볼 때 써요. 이 문장은 내가 한 일을 말하는 문장이에요." },
+  { c:"?", name:"물음표", why:"물음표(?)는 무엇을 물어볼 때 써요. 이 문장은 묻는 문장이 아니에요." },
   { c:"!", name:"느낌표", why:"느낌표(!)는 아주 놀라거나 신날 때 써요. 이 문장은 차분하게 말하는 문장이에요." },
   { c:",", name:"쉼표", why:"쉼표(,)는 문장 중간에서 잠깐 쉴 때 써요. 문장이 끝날 때는 쓰지 않아요." }
 ];
@@ -498,7 +498,7 @@ function punctPickHTML(){
     <p class="note" style="margin:0">문장 끝에 어떤 문장부호가 들어갈까요?</p>
     <div class="psentence">${esc(body)}<span class="pslot">${S.punctPick ? esc(S.punctPick) : "&nbsp;"}</span></div>
     <div class="row">${PUNCT.map(x => `<button type="button" class="pbtn" data-act="punct" data-c="${esc(x.c)}" aria-pressed="${S.punctPick === x.c}" aria-label="${x.name}">${esc(x.c)}<span class="pn">${x.name}</span></button>`).join("")}</div>
-    ${S.punctPick ? (ok ? `<p class="status" style="margin-top:10px">맞아요! 내가 한 일을 말하는 문장은 마침표(.)로 끝나요. 공책에도 문장 전체를 따라 써 봐요. 대문자로 시작하고 마침표로 끝내요.</p>`
+    ${S.punctPick ? (ok ? `<p class="status" style="margin-top:10px">맞아요! 묻는 문장이 아니면 마침표(.)로 끝나요. 공책에도 문장 전체를 따라 써 봐요. 대문자로 시작하고 마침표로 끝내요.</p>`
                         : `<p class="hint" style="color:var(--ink)">${esc(p.why)} 다시 골라 볼까요?</p>`) : ""}
   </div>`;
 }
@@ -512,7 +512,7 @@ function punctCheck(raw){
   let dotOk = false;
   if(/\s+\.$/.test(t)) fix.push("마침표는 띄우지 말고 마지막 단어에 붙여 써요. 예: park.");
   else if(/\.{2,}$/.test(t)) fix.push("마침표는 하나만 찍어요.");
-  else if(/[?!]$/.test(t)) fix.push(t.endsWith("?") ? "물음표(?)는 물어볼 때 써요. 내가 한 일을 말하는 문장은 마침표(.)로 끝나요." : "느낌표(!)는 놀라거나 신날 때 써요. 이 문장은 마침표(.)로 끝내요.");
+  else if(/[?!]$/.test(t)) fix.push(t.endsWith("?") ? "물음표(?)는 물어볼 때 써요. 이 문장은 묻는 문장이 아니라서 마침표(.)로 끝나요." : "느낌표(!)는 놀라거나 신날 때 써요. 이 문장은 마침표(.)로 끝내요.");
   else if(/,$/.test(t)) fix.push("문장 끝에는 쉼표(,)가 아니라 마침표(.)를 찍어요.");
   else if(!t.endsWith(".")) fix.push("문장 끝에 마침표(.)를 찍어요.");
   else dotOk = true;

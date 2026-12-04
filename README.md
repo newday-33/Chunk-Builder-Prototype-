@@ -182,3 +182,20 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 | 🤖 I want to make ___. (과학) | **robots**, games, apps, rockets | for old people, for everyone | in a robot lab, at a big company | with scientists, with my friends |
 
 - 학생이 chunk를 **직접 쓰기** 할 때 나오는 도움말(for ~, in ~, with ~)은 이제 그 칸의 보기 chunk가 시작하는 말로 자동으로 정해집니다.
+
+## 예시 단원: 5. Let's Go Camping (5학년)
+
+**📚 단원 관리 → 5학년 → Lesson 5 → 예시 단원 "5. Let's Go Camping" → 예시 불러오기 → 저장**
+
+여섯 문장 모두 "Let's go ___."라서 빈칸 단어를 주제별로 묶었습니다.
+
+| 주요표현 | 단어(빈칸) | 누구와? | 어디로? | 언제? |
+| --- | --- | --- | --- | --- |
+| ⛺ Let's go ___. (자연) | **camping**, fishing, boating, rafting | with our family, with our friends | in the mountains, by the river | this weekend, next Saturday |
+| 🥾 Let's go ___. (걷기) | **hiking**, jogging, walking, mountain climbing | with our classmates, with my dog | on the mountain, in the park | tomorrow morning, this Sunday |
+| 🏊 Let's go ___. (물놀이) | **swimming**, surfing, snorkeling, sailing | with our cousins, with our friends | at the beach, in the pool | this summer, after school |
+| ⛷️ Let's go ___. (눈놀이) | **skiing**, snowboarding, sledding, ice skating | with our family, with our teacher | in Pyeongchang, at the ski resort | this winter, in January |
+| 🛍️ Let's go ___. (외출) | **shopping**, bowling, sightseeing, dancing | with Mom, with my sister | at the mall, at the market | this afternoon, on Saturday |
+| 🛼 Let's go ___. (바퀴) | **in-line skating**, skateboarding, bike riding, roller skating | with our friends, with my brother | at the park, by the river | after school, this evening |
+
+- 문장부호 안내 문구를 "묻는 문장이 아니면 마침표(.)로 끝나요"로 바꿔 제안하는 문장(Let's ~)에도 맞게 했습니다.
