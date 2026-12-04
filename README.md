@@ -199,3 +199,21 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 | 🛼 Let's go ___. (바퀴) | **in-line skating**, skateboarding, bike riding, roller skating | with our friends, with my brother | at the park, by the river | after school, this evening |
 
 - 문장부호 안내 문구를 "묻는 문장이 아니면 마침표(.)로 끝나요"로 바꿔 제안하는 문장(Let's ~)에도 맞게 했습니다.
+
+## 예시 단원: 3. Can I Sit Here? (5학년, 묻는 문장)
+
+**📚 단원 관리 → 5학년 → Lesson 3 → 예시 단원 "3. Can I Sit Here?" → 예시 불러오기 → 저장**
+
+| 주요표현 | 단어(빈칸) | 첫 번째 chunk | 두 번째 chunk | 세 번째 chunk |
+| --- | --- | --- | --- | --- |
+| 🪑 Can I sit ___? | **here**, there, next to you, by the window | 누구와? with my friend, with my sister | – | 얼마나? for a minute, for a while |
+| 👆 Can I touch ___? | **this**, that, your puppy, the robot | 어떻게? gently, with one finger | – | 얼마나? for a second, just once |
+| 📷 Can I take a ___? | **picture**, photo, video, quick picture | 무엇을? of this, of you | 어디서? here, in the museum | 누구와? with my friends, with you |
+| 🧃 Can I drink some ___? | **juice**, water, milk, tea | – | 어디서? here, in the classroom | 언제? now, after lunch |
+| 🖊️ Can I borrow your ___? | **pen**, pencil, ruler, scissors | 얼마나? for a minute, for today | 무엇을 하려고? to write my name, to do my homework | – |
+| 🚻 Can I go to the ___? | **restroom**, nurse's office, library, playground | 누구와? with my friend, by myself | – | 언제? now, during break |
+
+### 묻는 문장(?) 지원
+- 단원 편집기의 주요표현마다 **문장 끝 부호**(자동 / . 마침표 / ? 물음표)를 고를 수 있습니다. "자동"이면 Can, Do, What… 같은 묻는 말로 시작할 때 물음표가 됩니다. 이전에 저장한 단원도 같은 규칙으로 자동 처리됩니다.
+- 학생 앱의 문장 띠, 첫 화면, 1단계 문장부호 고르기, 2·3단계 쓰기 검사가 모두 그 부호를 따릅니다.
+- chunk **칸 이름과 보기를 모두 비우면** 그 칸은 학생에게 보이지 않습니다(표현마다 어울리는 칸만 쓰기).
