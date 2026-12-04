@@ -263,3 +263,18 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 | 🤖 There are ___. (복수) | **robots**, books, teddy bears, pencils | 몇 개? two, three, many, some | 크기? big, small, new, old | on the desk, on the shelf, in the box, under the bed |
 
 예: There is a **big brown** guitar. / There is a **small** lamp **under the bed**. / There are **two small** robots. / There are **three** teddy bears **on the shelf**.
+
+## 예시 단원: 10. Where Is the Bookstore? (5학년)
+
+**📚 단원 관리 → 5학년 → Lesson 10 → 예시 단원 "10. Where Is the Bookstore?" → 예시 불러오기 → 저장**
+
+마을에서 흔히 보는 장소마다 "You can ___."(그곳에서 할 수 있는 일)을 만들었습니다.
+
+| 장소 | 단어(빈칸) = 할 수 있는 일 | 어디서? | 누구와? | 그리고 (and) |
+| --- | --- | --- | --- | --- |
+| 📚 서점 | **buy books**, buy comic books, buy notebooks, read new books | at the bookstore, at the bookstore near the school | with your friends, with your family | and buy pens, and look around |
+| 🏛️ 도서관 | **borrow books**, read books, study, use computers | at the library, at the school library | with your friends, with your classmates | and do your homework, and watch movies |
+| 🌳 공원 | **ride a bike**, play soccer, walk your dog, fly a kite | at the park, at the big park | with your friends, with your family | and have a picnic, and play games |
+| 🥐 빵집 | **buy bread**, buy a cake, eat donuts, buy cookies | at the bakery, at the bakery near your house | with your mom, with your friends | and drink milk, and drink juice |
+| 🛒 마트 | **buy fruit**, buy snacks, buy milk, buy vegetables | at the supermarket, at the big supermarket | with your mom, with your dad | and buy ice cream, and buy some juice |
+| 🏥 병원 | **see a doctor**, get a checkup, get a shot, see a nurse | at the hospital, at the hospital near your house | with your mom, with your dad | and feel better, and get some medicine |

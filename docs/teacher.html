@@ -229,6 +229,15 @@ const EXAMPLE_ROOM = [
   { pre:"There is a", ko:"~이 (하나) 있어요", pic:"🎸", end:".", words:[["guitar","기타","🎸"],["lamp","전등","💡"],["clock","시계","🕰️"],["ball","공","⚽"]], cats:{ who:["크기?","big\nsmall\nnew\nlittle","before"], where:["무슨 색?","red\nblue\nbrown\nblack","before"], when:["어디에?","on the bed\non the desk\nin the box\nunder the bed","after"] } },
   { pre:"There are", ko:"~들이 있어요", pic:"🤖", end:".", words:[["robots","로봇들","🤖"],["books","책들","📚"],["teddy bears","곰 인형들","🧸"],["pencils","연필들","✏️"]], cats:{ who:["몇 개?","two\nthree\nmany\nsome","before"], where:["크기?","big\nsmall\nnew\nold","before"], when:["어디에?","on the desk\non the shelf\nin the box\nunder the bed","after"] } }
 ];
+// 10. Where Is the Bookstore? — You can + 그 장소에서 할 수 있는 일
+const EXAMPLE_TOWN = [
+  { pre:"You can", ko:"서점에서 할 수 있는 일", pic:"📚", end:".", words:[["buy books","책을 사다","📚"],["buy comic books","만화책을 사다","📖"],["buy notebooks","공책을 사다","📓"],["read new books","새 책을 읽다","📕"]], cats:{ who:["어디서?","at the bookstore\nat the bookstore near the school"], where:["누구와?","with your friends\nwith your family"], when:["그리고 (and)","and buy pens\nand look around"] } },
+  { pre:"You can", ko:"도서관에서 할 수 있는 일", pic:"🏛️", end:".", words:[["borrow books","책을 빌리다","📚"],["read books","책을 읽다","📖"],["study","공부하다","✏️"],["use computers","컴퓨터를 쓰다","💻"]], cats:{ who:["어디서?","at the library\nat the school library"], where:["누구와?","with your friends\nwith your classmates"], when:["그리고 (and)","and do your homework\nand watch movies"] } },
+  { pre:"You can", ko:"공원에서 할 수 있는 일", pic:"🌳", end:".", words:[["ride a bike","자전거를 타다","🚲"],["play soccer","축구를 하다","⚽"],["walk your dog","개를 산책시키다","🐕"],["fly a kite","연을 날리다","🪁"]], cats:{ who:["어디서?","at the park\nat the big park"], where:["누구와?","with your friends\nwith your family"], when:["그리고 (and)","and have a picnic\nand play games"] } },
+  { pre:"You can", ko:"빵집에서 할 수 있는 일", pic:"🥐", end:".", words:[["buy bread","빵을 사다","🍞"],["buy a cake","케이크를 사다","🎂"],["eat donuts","도넛을 먹다","🍩"],["buy cookies","쿠키를 사다","🍪"]], cats:{ who:["어디서?","at the bakery\nat the bakery near your house"], where:["누구와?","with your mom\nwith your friends"], when:["그리고 (and)","and drink milk\nand drink juice"] } },
+  { pre:"You can", ko:"마트에서 할 수 있는 일", pic:"🛒", end:".", words:[["buy fruit","과일을 사다","🍎"],["buy snacks","과자를 사다","🍿"],["buy milk","우유를 사다","🥛"],["buy vegetables","채소를 사다","🥕"]], cats:{ who:["어디서?","at the supermarket\nat the big supermarket"], where:["누구와?","with your mom\nwith your dad"], when:["그리고 (and)","and buy ice cream\nand buy some juice"] } },
+  { pre:"You can", ko:"병원에서 할 수 있는 일", pic:"🏥", end:".", words:[["see a doctor","의사 선생님을 만나다","🩺"],["get a checkup","검사를 받다","📋"],["get a shot","주사를 맞다","💉"],["see a nurse","간호사 선생님을 만나다","👩"]], cats:{ who:["어디서?","at the hospital\nat the hospital near your house"], where:["누구와?","with your mom\nwith your dad"], when:["그리고 (and)","and feel better\nand get some medicine"] } }
+];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
   { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME },
@@ -240,7 +249,8 @@ const PRESETS = [
   { id:"spain", label:"1. I'm from Spain (좋아하는 음식·잘하는 것 2문장)", title:"1. I'm from Spain", list:EXAMPLE_SPAIN },
   { id:"soup", label:"2. Do You Want Some Soup? (음식 소개 2문장, and 늘리기)", title:"2. Do You Want Some Soup?", list:EXAMPLE_SOUP },
   { id:"bottle", label:"4. Whose Bottle Is This? (물건의 특징: 크기·색·무늬)", title:"4. Whose Bottle Is This?", list:EXAMPLE_BOTTLE },
-  { id:"room", label:"9. What's in the Bedroom? (There is a 단수 / There are 복수)", title:"9. What's in the Bedroom?", list:EXAMPLE_ROOM }
+  { id:"room", label:"9. What's in the Bedroom? (There is a 단수 / There are 복수)", title:"9. What's in the Bedroom?", list:EXAMPLE_ROOM },
+  { id:"town", label:"10. Where Is the Bookstore? (마을 장소에서 할 수 있는 일 6문장)", title:"10. Where Is the Bookstore?", list:EXAMPLE_TOWN }
 ];
 function exampleExprs(list = EXAMPLE){
   return list.map(x => ({ pre:x.pre, ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),
