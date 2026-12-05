@@ -316,6 +316,18 @@ const EXAMPLE_THIS = [
   { pre:"", phrase:true, ko:"~이에요 (학용품)", pic:"🎒", end:".", words:[["bag","가방","🎒"],["pen","펜","🖊️"],["book","책","📖"],["pencil","연필","✏️"],["ruler","자","📏"],["desk","책상","🪑"]], cats:{ who:["어떤 문장?","It's\nThis is\nThat is","before"], where:["a / my","a\nmy","before"], when:["",""] } },
   { pre:"", phrase:true, ko:"~이에요 (장난감·물건)", pic:"🤖", end:".", words:[["robot","로봇","🤖"],["cup","컵","🥤"],["hat","모자","👒"],["ball","공","⚽"],["doll","인형","🪆"],["kite","연","🪁"],["box","상자","📦"],["clock","시계","🕰️"]], cats:{ who:["어떤 문장?","It's\nThis is\nThat is","before"], where:["a / my","a\nmy","before"], when:["",""] } }
 ];
+// 3학년 3. Sit Down, Please — 명령문 + chunk 1개
+const EXAMPLE_SIT = [
+  { pre:"Sit", ko:"~ (앉기)", pic:"🪑", end:".", words:[["down","앉아요","🪑"]], cats:{ who:["더 붙이기",", please\non the chair\nhere"], where:["",""], when:["",""] } },
+  { pre:"Stand", ko:"~ (서기)", pic:"🧍", end:".", words:[["up","일어서요","🧍"]], cats:{ who:["더 붙이기",", please\nin line\nhere"], where:["",""], when:["",""] } },
+  { pre:"Open", ko:"~을 열어요", pic:"🚪", end:".", words:[["the door","문","🚪"],["the window","창문","🪟"],["your book","책","📖"],["the box","상자","📦"]], cats:{ who:["더 붙이기",", please\nnow"], where:["",""], when:["",""] } },
+  { pre:"Close", ko:"~을 닫아요", pic:"🚪", end:".", words:[["the door","문","🚪"],["the window","창문","🪟"],["your book","책","📖"],["the box","상자","📦"]], cats:{ who:["더 붙이기",", please\nnow"], where:["",""], when:["",""] } },
+  { pre:"Come", ko:"~ (오기)", pic:"👋", end:".", words:[["here","이리 와요","👋"],["in","들어와요","🚪"],["back","돌아와요","🔙"]], cats:{ who:["더 붙이기",", please\nnow\nwith me"], where:["",""], when:["",""] } }
+];
+// 3학년 4. How Many Melons? — 단계형: apples → two apples → I have two apples.
+const EXAMPLE_MELON = [
+  { pre:"", phrase:true, ko:"~이 있어요 (과일·채소)", pic:"🍉", end:".", words:[["apples","사과","🍎"],["lemons","레몬","🍋"],["oranges","오렌지","🍊"],["melons","멜론","🍈"],["carrots","당근","🥕"],["tomatoes","토마토","🍅"]], cats:{ who:["누가?","I have\nWe have","before"], where:["몇 개?","two\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten","before"], when:["",""] } }
+];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
   { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME },
@@ -339,7 +351,9 @@ const PRESETS = [
   { id:"visit", label:"6학년 9. How Can I Get to the Market? (방문 계획 2문장)", title:"9. How Can I Get to the Market?", list:EXAMPLE_VISIT },
   { id:"why", label:"6학년 11. Why Are You So Happy? (감정의 원인 6문장)", title:"11. Why Are You So Happy?", list:EXAMPLE_WHY },
   { id:"earth", label:"6학년 12. We Should Save the Earth (환경 보호 제안 5문장, 물음표)", title:"12. We Should Save the Earth", list:EXAMPLE_EARTH },
-  { id:"this", label:"3학년 2. What's This? (단계형: bag → a bag → It's a bag.)", title:"2. What's This?", list:EXAMPLE_THIS }
+  { id:"this", label:"3학년 2. What's This? (단계형: bag → a bag → It's a bag.)", title:"2. What's This?", list:EXAMPLE_THIS },
+  { id:"sit", label:"3학년 3. Sit Down, Please (명령문 + chunk 1개)", title:"3. Sit Down, Please", list:EXAMPLE_SIT },
+  { id:"melon", label:"3학년 4. How Many Melons? (단계형: apples → two apples → I have two apples.)", title:"4. How Many Melons?", list:EXAMPLE_MELON }
 ];
 function exampleExprs(list = EXAMPLE){
   return list.map(x => ({ pre:x.pre || "", post:x.post || "", phrase:x.phrase ? "1" : "", ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),
@@ -370,7 +384,7 @@ function fromEditor(){
     // 이름도 보기도 비운 칸은 학생 화면에 안 나옴 ("")
     const catKo = {};
     CATS.forEach(k => {
-      const rows = String(x.cats[k].opts || "").split("\n").map(line => { const at = line.indexOf("="); return at < 0 ? [enClean(line), ""] : [enClean(line.slice(0, at)), enClean(line.slice(at + 1))]; }).filter(r => r[0]).slice(0,4);
+      const rows = String(x.cats[k].opts || "").split("\n").map(line => { const at = line.indexOf("="); return at < 0 ? [enClean(line), ""] : [enClean(line.slice(0, at)), enClean(line.slice(at + 1))]; }).filter(r => r[0]).slice(0,10);
       cats[k] = rows.map(r => r[0].slice(0,40)); catKo[k] = rows.map(r => r[1].slice(0,30));
       const n = enClean(x.cats[k].name).slice(0,10); catNames[k] = n || (cats[k].length ? CAT_DEFAULT[k] : ""); });
     const end = (x.end === "?" || x.end === ".") ? x.end : (Q_START.test(pre) ? "?" : ".");
@@ -424,7 +438,7 @@ function vEditor(){
     </div>
     <label class="lab">빈칸에 들어갈 단어 (영어 · 한국어 뜻 · 그림)</label>
     <div class="words">${x.words.map((w, j) => `<div class="wrow">${field(`x.${i}.w.${j}.w`, w.w, "beach")}${field(`x.${i}.w.${j}.ko`, w.ko, "해변", "", 20)}${field(`x.${i}.w.${j}.e`, w.e, "🏖️", "short", 4)}</div>`).join("")}</div>
-    <label class="lab">chunk (한 줄에 하나씩, 최대 4개 · "영어 = 한국어 뜻"으로 쓰면 학생 연습 화면에 문장 뜻이 나와요 · 칸 이름과 보기를 모두 비우면 그 칸은 안 보여요)</label>
+    <label class="lab">chunk (한 줄에 하나씩, 최대 10개 · 쉼표로 시작하면(, please) 앞말에 붙어요 · "영어 = 한국어 뜻"으로 쓰면 학생 연습 화면에 문장 뜻이 나와요 · 칸 이름과 보기를 모두 비우면 그 칸은 안 보여요)</label>
     <div class="grid3">${CATS.map(k => `<div>${field(`x.${i}.c.${k}.name`, x.cats[k].name, CAT_DEFAULT[k], "wide", 10)}
       <select data-f="x.${i}.c.${k}.pos" aria-label="붙는 자리">${[["after", "단어 뒤에 붙어요"], ["before", "단어 앞에 붙어요 (크기·색 등)"]].map(([v, n]) => `<option value="${v}" ${(x.cats[k].pos || "after") === v ? "selected" : ""}>${n}</option>`).join("")}</select>
       <textarea data-f="x.${i}.c.${k}.opts" rows="4" placeholder="${k === "who" ? "with my family\nwith my friends" : k === "where" ? "at the park\nat school" : "last weekend\non Saturday"}">${esc(x.cats[k].opts)}</textarea></div>`).join("")}</div>

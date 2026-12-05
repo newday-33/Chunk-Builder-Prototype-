@@ -369,13 +369,14 @@ function isFull(e, picks){ return !e.phrase || stepKeys(e).every(k => picks[k]);
 function compose(e, word, picks){
   const b = CAT_ORDER.filter(k => picks[k] && isBefore(e, k)).map(k => picks[k]);
   const a = CAT_ORDER.filter(k => picks[k] && !isBefore(e, k)).map(k => picks[k]);
-  return [e.pre, ...b, word, ...(e.post ? [e.post] : []), ...a].filter(Boolean).join(" ") + (isFull(e, picks) ? endOf(e) : "");
+  return [e.pre, ...b, word, ...(e.post ? [e.post] : []), ...a].filter(Boolean).join(" ").replace(/ ,/g, ",") + (isFull(e, picks) ? endOf(e) : "");
 }
 const Q_START = /^(can|could|may|do|does|did|are|is|was|were|will|would|shall|should|what|where|when|who|whose|which|why|how)\b/i;
 function endOf(e){ return (e && (e.end === "?" || e.end === ".")) ? e.end : (e && Q_START.test(e.pre || "") ? "?" : "."); }
 function END(){ return endOf(E()); }
 function ENDNOW(){ return isFull(E(), S.chunks) ? END() : ""; } // 지금 문장 띠에 붙일 부호
-function sentenceText(){ return pieces().map(p => p.text).join(" ") + ENDNOW(); }
+const tidy = t => t.replace(/ ,/g, ","); // ", please"는 앞말에 붙여 씀
+function sentenceText(){ return tidy(pieces().map(p => p.text).join(" ")) + ENDNOW(); }
 function chunkCount(){ return CAT_ORDER.filter(k => S.chunks[k]).length; }
 function ready(){ const lv = LEVELS[S.level-1]; return !!S.word && chunkCount() === lv.need; }
 

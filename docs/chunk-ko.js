@@ -110,6 +110,10 @@ export const CHUNK_KO = {
   "to make art": "작품을 만들려고", "to keep the earth clean": "지구를 깨끗하게 지키려고", "to protect animals": "동물을 보호하려고",
   // 3학년 2단원 (단계형)
   "it's": "그것은 ~이에요", "this is": "이것은 ~이에요", "that is": "저것은 ~이에요", "a": "하나의", "my": "나의",
+  // 3학년 3·4단원
+  ", please": "부탁해요", "on the chair": "의자에", "in line": "줄을 서서", "with me": "나와 함께",
+  "i have": "나는 ~이 있어요", "we have": "우리는 ~이 있어요", "four": "네 개의", "five": "다섯 개의", "six": "여섯 개의",
+  "seven": "일곱 개의", "eight": "여덟 개의", "nine": "아홉 개의", "ten": "열 개의",
   // and로 늘리기 (그리고 … → 문장 뒤에)
   "and read books": "그리고 책을 읽을 거예요", "and watch movies": "그리고 영화를 볼 거예요",
   "and have a party": "그리고 파티도 할 수 있어요", "and play games": "그리고 게임도 할 수 있어요",

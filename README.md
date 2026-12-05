@@ -443,3 +443,33 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 - 단원 편집기의 주요표현마다 **문장 종류**를 "단계형"으로 고르면, 단어 **앞에 붙는** chunk 칸이 단어에 가까운 칸부터 하나씩 열립니다(2단계: a/my, 3단계: It's/This is/That is까지).
 - 1·2단계(단어·구)는 대문자·마침표를 검사하지 않고, 1단계 문장부호 고르기도 나오지 않습니다. 모든 칸을 채운 3단계 문장만 대문자와 마침표를 검사합니다.
 - 단계형은 문장 앞부분을 비워 둘 수 있습니다.
+
+## 예시 단원: 3학년 3. Sit Down, Please (chunk 1개까지)
+
+**📚 단원 관리 → 3학년 → Lesson 3 → 예시 단원 "3학년 3. Sit Down, Please" → 예시 불러오기 → 저장**
+
+chunk 칸이 하나씩만 있어서 3단계(chunk 2개)는 고를 수 없습니다.
+
+| 주요표현 | 단어(빈칸) | 더 붙이기 (chunk 1개) |
+| --- | --- | --- |
+| 🪑 Sit ___. | **down** | , please / on the chair / here |
+| 🧍 Stand ___. | **up** | , please / in line / here |
+| 🚪 Open ___. | **the door**, the window, your book, the box | , please / now |
+| 🚪 Close ___. | **the door**, the window, your book, the box | , please / now |
+| 👋 Come ___. | **here**, in, back | , please / now / with me |
+
+예: Sit down**, please**. / Open the window **now**. / Come here **with me**.
+- 쉼표로 시작하는 chunk(, please)는 앞말에 붙어서 "Sit down, please."가 됩니다.
+
+## 예시 단원: 3학년 4. How Many Melons? (단계형)
+
+**📚 단원 관리 → 3학년 → Lesson 4 → 예시 단원 "3학년 4. How Many Melons?" → 예시 불러오기 → 저장**
+
+| 단계 | 모양 | 예 |
+| --- | --- | --- |
+| 🌱 1단계 | 단어 | apples |
+| 🌿 2단계 | two~ten + 단어 | two apples, ten melons |
+| 🌳 3단계 | I have / We have + 수 + 단어 + . | I have two apples. / We have ten melons. |
+
+- 단어: **apples**, lemons, oranges, melons, carrots, tomatoes
+- chunk 칸의 보기는 이제 최대 10개까지 넣을 수 있습니다(two~ten 9개).
