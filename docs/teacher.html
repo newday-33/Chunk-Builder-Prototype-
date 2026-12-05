@@ -491,7 +491,7 @@ function vEditor(){
     <div class="words">${x.words.map((w, j) => `<div class="wrow">${field(`x.${i}.w.${j}.w`, w.w, "beach")}${field(`x.${i}.w.${j}.ko`, w.ko, "해변", "", 20)}${field(`x.${i}.w.${j}.e`, w.e, "🏖️", "short", 4)}</div>`).join("")}</div>
     <label class="lab">chunk (한 줄에 하나씩, 최대 12개 · "@ 단어"를 붙이면 그 단어에만 나와요(strawberry @ cake) · 쉼표로 시작하면(, please) 앞말에 붙어요 · "영어 = 한국어 뜻"으로 쓰면 학생 연습 화면에 문장 뜻이 나와요 · 칸 이름과 보기를 모두 비우면 그 칸은 안 보여요)</label>
     <div class="grid3">${CATS.map(k => `<div>${field(`x.${i}.c.${k}.name`, x.cats[k].name, CAT_DEFAULT[k], "wide", 10)}
-      <select data-f="x.${i}.c.${k}.pos" aria-label="붙는 자리">${[["after", "단어 뒤에 붙어요"], ["before", "단어 앞에 붙어요 (크기·색 등)"]].map(([v, n]) => `<option value="${v}" ${(x.cats[k].pos || "after") === v ? "selected" : ""}>${n}</option>`).join("")}</select>
+      <select data-f="x.${i}.c.${k}.pos" aria-label="붙는 자리">${[["after", "단어 뒤에 붙어요"], ["before", "단어 앞에 붙어요"]].map(([v, n]) => `<option value="${v}" ${(x.cats[k].pos || "after") === v ? "selected" : ""}>${n}</option>`).join("")}</select>
       <textarea data-f="x.${i}.c.${k}.opts" rows="4" placeholder="${k === "who" ? "with my family\nwith my friends" : k === "where" ? "at the park\nat school" : "last weekend\non Saturday"}">${esc(x.cats[k].opts)}</textarea></div>`).join("")}</div>
   </div>`).join("")}
   <div class="row" style="justify-content:space-between;margin-top:14px">
