@@ -316,3 +316,19 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 
 ### 빈칸 뒤 고정 말
 - 단원 편집기의 주요표현마다 **빈칸 뒤 고정 말**(예: today)을 넣을 수 있습니다. 문장은 "앞부분 + 단어 + 고정 말 + chunk" 순서로 만들어지고, 글자 카드(1단계)에는 고정 말이 들어가지 않습니다.
+
+## 예시 단원: 10. Where Is the Bookstore? (학교 행사·기념일)
+
+**📚 단원 관리 → 학년 → Lesson 10 → 예시 단원 "10. Where Is the Bookstore? (학교 행사·기념일에 할 수 있는 일 7문장)" → 예시 불러오기 → 저장**
+
+마을 장소 버전과 같은 "You can ___." 표현을 학교·학급 행사와 기념일 맥락으로 만들었습니다. 같은 학년·Lesson에 저장하면 그 칸의 단원이 이 내용으로 바뀝니다.
+
+| 행사 | 단어(빈칸) = 할 수 있는 일 | 언제·어디서? | 누구와? | 그리고 (and) |
+| --- | --- | --- | --- | --- |
+| 🔬 과학의 날 | **do experiments**, make slime, launch water rockets, look through a microscope | on science day, in the science room | with your classmates, with your team | and win a prize, and take pictures |
+| 🛍️ 학교 장터 | **sell old toys**, buy snacks, buy used books, open a shop | on school market day, in the schoolyard | with your friends, with your classmates | and save money, and make new friends |
+| 🏃 운동회 | **run a race**, play tug-of-war, play dodgeball, cheer for your team | on sports day, on the playground | with your team, with your classmates | and win a medal, and have fun |
+| 🚌 현장 체험 학습 | **visit a museum**, see animals, ride a bus, eat lunch outside | on the field trip, at the zoo | with your classmates, with your teacher | and take pictures, and have a picnic |
+| 🍕 피자 파티 | **eat pizza**, drink soda, play games, watch a movie | at the pizza party, in our classroom | with your classmates, with your teacher | and sing songs, and have fun |
+| 🎂 생일 | **eat cake**, get presents, sing a birthday song, blow out the candles | at the birthday party, at your friend's house | with your friends, with your family | and play games, and take pictures |
+| 🎪 학교 축제 | **watch a magic show**, dance on the stage, sing on the stage, eat snacks | at the school festival, in the school gym | with your friends, with your classmates | and have fun, and take pictures |

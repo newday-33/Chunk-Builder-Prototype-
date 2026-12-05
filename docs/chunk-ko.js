@@ -70,6 +70,15 @@ export const CHUNK_KO = {
   "and take some medicine": "그리고 약을 먹어", "and brush your teeth": "그리고 이를 닦아", "and drink warm water": "그리고 따뜻한 물을 마셔",
   "and wash your hands": "그리고 손을 씻어", "tonight": "오늘 밤에", "today": "오늘", "right now": "지금 당장", "after meals": "밥 먹은 후에",
   "for a few days": "며칠 동안", "outside": "밖에서",
+  // 학교 행사·기념일 (5학년 10단원)
+  "on science day": "과학의 날에", "in the science room": "과학실에서", "with your team": "팀과 함께", "with your teacher": "선생님과 함께",
+  "and win a prize": "그리고 상도 받을 수 있어요", "and take pictures": "그리고 사진도 찍을 수 있어요",
+  "on school market day": "학교 장터 날에", "in the schoolyard": "운동장에서", "and save money": "그리고 돈도 아낄 수 있어요",
+  "and make new friends": "그리고 새 친구도 사귈 수 있어요", "on sports day": "운동회 날에", "on the playground": "운동장에서",
+  "and win a medal": "그리고 메달도 딸 수 있어요", "and have fun": "그리고 즐거운 시간을 보낼 수 있어요",
+  "on the field trip": "현장 체험 학습에서", "at the zoo": "동물원에서", "at the pizza party": "피자 파티에서",
+  "in our classroom": "우리 교실에서", "and sing songs": "그리고 노래도 부를 수 있어요", "at the birthday party": "생일 파티에서",
+  "at your friend's house": "친구 집에서", "at the school festival": "학교 축제에서", "in the school gym": "학교 체육관에서",
   // and로 늘리기 (그리고 … → 문장 뒤에)
   "and read books": "그리고 책을 읽을 거예요", "and watch movies": "그리고 영화를 볼 거예요",
   "and have a party": "그리고 파티도 할 수 있어요", "and play games": "그리고 게임도 할 수 있어요",
