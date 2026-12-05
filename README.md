@@ -279,13 +279,11 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 | 🛒 마트 | **buy fruit**, buy snacks, buy milk, buy vegetables | at the supermarket, at the big supermarket | with your mom, with your dad | and buy ice cream, and buy some juice |
 | 🏥 병원 | **see a doctor**, get a checkup, get a shot, see a nurse | at the hospital, at the hospital near your house | with your mom, with your dad | and feel better, and get some medicine |
 
-## 문장의 한국어 뜻
+## chunk의 한국어 뜻
 
-- 학생의 **말하기 연습** 화면에서 만든 문장 아래에 한국어 뜻이 나옵니다. 예: I went to the park with my family last weekend. → 가족과 함께 지난 주말에 공원에 갔어요.
-- 처음 화면의 문장 카드도 보기 문장의 실제 뜻으로 보여 줍니다(예: 해변에 갔어요, 책을 살 수 있어요 (서점)).
-- 만드는 방법: 주요표현의 한국어 뜻(`~에 갔어요`)의 `~` 자리에 단어 뜻을 넣고, chunk 뜻을 앞에 붙입니다. "그리고"로 시작하는 chunk 뜻은 문장 뒤에 이어 붙습니다. 조사(을/를, 이/가, 은/는, 와/과, 으로/로)는 받침에 맞춰 바뀌고, `~ 수 있어요`는 사다 → 살, 읽다 → 읽을처럼 바뀝니다.
-- chunk 뜻: 단원 편집기에서 chunk를 **"영어 = 한국어"**로 쓰면 그 뜻을 씁니다. 비어 있으면 `docs/chunk-ko.js`의 기본 뜻 목록에서 찾고, 그래도 없으면(학생이 직접 쓴 chunk 등) 영어 그대로 보여 줍니다.
-- 주요표현 뜻에 `~`가 없으면 문장 뜻은 나오지 않습니다.
+- 학생의 문장 만들기 화면에서 chunk 버튼 옆에 한국어 뜻이 괄호로 나옵니다. 예: at home (집에서), last weekend (지난 주말에)
+- 단원 편집기에서 chunk를 **"영어 = 한국어"**로 쓰면 그 뜻을 쓰고, 비어 있으면 `docs/chunk-ko.js`의 기본 뜻 목록에서 찾습니다. 뜻을 모르는 chunk는 괄호 없이 영어만 나옵니다.
+- 처음 화면의 문장 카드는 보기 문장의 뜻으로 보여 줍니다(예: 해변에 갔어요, 책을 살 수 있어요 (서점)).
 
 ## 예시 단원: 6학년 1. What Grade Are You In?
 
