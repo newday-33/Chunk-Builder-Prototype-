@@ -326,7 +326,7 @@ const EXAMPLE_SIT = [
 ];
 // 3학년 4. How Many Melons? — 단계형: apples → two apples → I have two apples.
 const EXAMPLE_MELON = [
-  { pre:"", phrase:true, ko:"~이 있어요 (과일·채소)", pic:"🍉", end:".", words:[["apples","사과","🍎"],["lemons","레몬","🍋"],["oranges","오렌지","🍊"],["melons","멜론","🍈"],["carrots","당근","🥕"],["tomatoes","토마토","🍅"]], cats:{ who:["누가?","I have\nWe have","before"], where:["몇 개?","two\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten","before"], when:["",""] } }
+  { pre:"", phrase:true, ko:"~이 있어요 (과일·채소)", pic:"🍉", end:".", words:[["apples","사과","🍎"],["lemons","레몬","🍋"],["oranges","오렌지","🍊"],["melons","멜론","🍈"],["carrots","당근","🥕"],["tomatoes","토마토","🍅"]], cats:{ who:["어떤 문장?","I have\nThese are\nThose are\nThey are","before"], where:["몇 개?","two\nthree\nfour\nfive\nsix\nseven\neight\nnine\nten","before"], when:["",""] } }
 ];
 // 3학년 5. I Like Pizza — 음식 앞에 꾸밈말 1개 (단어에 맞춘 chunk)
 const FOOD_MODS = "cheese @ pizza, cake\npotato @ pizza, salad\nbulgogi @ pizza\nstrawberry @ cake\nchocolate @ cake\nfruit @ salad\nchicken @ salad\nfried @ fish, chicken\ngrilled @ fish, steak, chicken\nspicy @ chicken, fish\nbeef @ steak";
@@ -339,6 +339,10 @@ const EXAMPLE_PIZZA = [
 const EXAMPLE_COLOR = [
   { pre:"", phrase:true, ko:"~이에요 (색깔)", pic:"🎨", end:".", words:[["red","빨간색","🔴"], ["orange","주황색","🟠"], ["yellow","노란색","🟡"], ["green","초록색","🟢"], ["blue","파란색","🔵"], ["white","하얀색","⚪"], ["black","검은색","⚫"]],
     cats:{ who:["누가?", "It is = 그것은\nThe ball is = 그 공은\nMy bag is = 내 가방은\nThe car is = 그 자동차는\nMy pencil is = 내 연필은", "before"], where:["",""], when:["and 색깔", "and red = 그리고 빨간색 @ orange, yellow, green, blue, white, black\nand orange = 그리고 주황색 @ red, yellow, green, blue, white, black\nand yellow = 그리고 노란색 @ red, orange, green, blue, white, black\nand green = 그리고 초록색 @ red, orange, yellow, blue, white, black\nand blue = 그리고 파란색 @ red, orange, yellow, green, white, black\nand white = 그리고 하얀색 @ red, orange, yellow, green, blue, black\nand black = 그리고 검은색 @ red, orange, yellow, green, blue, white", "after"] } }
+];
+// 3학년 7. Is It a Dog? — dog → a dog → It's a dog. / It's not a dog.
+const EXAMPLE_DOG = [
+  { pre:"", phrase:true, ko:"~이에요 (동물)", pic:"🐶", end:".", words:[["dog","개","🐶"],["cat","고양이","🐱"],["bird","새","🐦"],["fox","여우","🦊"],["bear","곰","🐻"],["zebra","얼룩말","🦓"]], cats:{ who:["맞아? 아니야?","It's\nIt's not","before"], where:["a","a","before"], when:["",""] } }
 ];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
@@ -367,7 +371,8 @@ const PRESETS = [
   { id:"sit", label:"3학년 3. Sit Down, Please (명령문 + chunk 1개)", title:"3. Sit Down, Please", list:EXAMPLE_SIT },
   { id:"melon", label:"3학년 4. How Many Melons? (단계형: apples → two apples → I have two apples.)", title:"4. How Many Melons?", list:EXAMPLE_MELON },
   { id:"pizza", label:"3학년 5. I Like Pizza (음식 앞에 꾸밈말 1개)", title:"5. I Like Pizza", list:EXAMPLE_PIZZA },
-  { id:"color", label:"3학년 6. What Color Is It? (단계형: red → It is red. → It is red and blue.)", title:"6. What Color Is It?", list:EXAMPLE_COLOR }
+  { id:"color", label:"3학년 6. What Color Is It? (단계형: red → It is red. → It is red and blue.)", title:"6. What Color Is It?", list:EXAMPLE_COLOR },
+  { id:"dog", label:"3학년 7. Is It a Dog? (단계형: dog → a dog → It's a dog. / It's not a dog.)", title:"7. Is It a Dog?", list:EXAMPLE_DOG }
 ];
 function exampleExprs(list = EXAMPLE){
   return list.map(x => ({ pre:x.pre || "", post:x.post || "", phrase:x.phrase ? "1" : "", ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),

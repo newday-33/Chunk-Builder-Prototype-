@@ -503,3 +503,17 @@ chunk 칸이 하나씩만 있어서 3단계(chunk 2개)는 고를 수 없습니�
 - 주어 is: It is, The ball is, My bag is, The car is, My pencil is
 - and 색깔은 고른 색과 같은 색은 나오지 않아요 (red를 고르면 and red는 숨김).
 - 단계형 문장은 이제 **단어 앞 칸이 모두 채워지면** 완성된 문장으로 보고 대문자·마침표를 검사해요. 단어 뒤에 붙는 칸(and 색깔)은 더 붙이는 말이에요.
+
+## 3학년 7. Is It a Dog? (예시 단원) · 3학년 4단원 수정
+
+**3학년 7단원** — 예시 단원 "3학년 7. Is It a Dog?"
+
+| 단계 | 예 |
+|---|---|
+| 1단계 | dog |
+| 2단계 | a dog |
+| 3단계 | It's a dog. / It's not a dog. |
+
+- 동물 단어: dog, cat, bird, fox, bear, zebra
+
+**3학년 4단원 (How Many Melons?)** — 3단계 문장 칸을 I have, These are, Those are, They are로 바꿨어요. (apples → two apples → I have two apples. / These are two apples.)
