@@ -420,6 +420,7 @@ function isCustomWord(){ return !!S.word && !E().words.some(w => w.w === S.word)
 function isCustomChunk(k){ return !!S.chunks[k] && !(E().cats[k] || []).includes(S.chunks[k]); }
 function starters(e, k){
   if(isBefore(e, k)) return [];
+  if((e.cats[k] || []).length && e.cats[k].every(c => /^[A-Z]/.test(c))) return []; // 작품 이름처럼 고유명사 칸
   // 이 칸의 보기 chunk가 시작하는 말을 먼저 보여 줌 (for ~, with ~, in ~ …)
   const fromOpts = [...new Set((e.cats[k] || []).map(c => c.split(" ")[0]).filter(Boolean))].slice(0, 3);
   if(fromOpts.length) return fromOpts;

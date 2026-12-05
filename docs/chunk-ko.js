@@ -88,6 +88,10 @@ export const CHUNK_KO = {
   // 계획 (6학년 5단원)
   "this saturday": "이번 토요일에", "tomorrow": "내일", "and have lunch": "그리고 점심도 먹을 거예요", "and go shopping": "그리고 쇼핑도 할 거예요",
   "for my mom": "엄마를 위해", "for my friend": "친구를 위해", "in art class": "미술 시간에", "on tv": "TV로",
+  // 작품 이름·지난 때 (6학년 7단원)
+  "the lion king": "라이온 킹", "frozen": "겨울왕국", "aladdin": "알라딘", "matilda": "마틸다", "harry potter": "해리 포터",
+  "charlotte's web": "샬롯의 거미줄", "the little prince": "어린 왕자", "toy story": "토이 스토리", "inside out": "인사이드 아웃",
+  "last week": "지난주에", "last month": "지난달에", "last saturday": "지난 토요일에", "last sunday": "지난 일요일에",
   // and로 늘리기 (그리고 … → 문장 뒤에)
   "and read books": "그리고 책을 읽을 거예요", "and watch movies": "그리고 영화를 볼 거예요",
   "and have a party": "그리고 파티도 할 수 있어요", "and play games": "그리고 게임도 할 수 있어요",

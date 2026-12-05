@@ -358,3 +358,18 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 | 🔬 I'm going to do ___. | **my science project**, my homework, my art project, the dishes | 누구와? with my friends, with my sister | 어디서? at home, at the library | 언제? tonight, this weekend |
 
 - 편집기의 chunk 줄에 "영어 = 한국어"를 적어 두면 그 단원에서만 쓰는 뜻이 됩니다(예: `and play games = 그리고 게임도 할 거예요`).
+
+## 예시 단원: 6학년 7. I Think It's Fun
+
+**📚 단원 관리 → 6학년 → Lesson 7 → 예시 단원 "6학년 7. I Think It's Fun" → 예시 불러오기 → 저장**
+
+| 주요표현 | 단어(빈칸) = 작품 종류 | chunk ① 작품 이름 | chunk ② 언제? |
+| --- | --- | --- | --- |
+| 🎭 I saw ___. | **the musical**, the movie, the play, the show | The Lion King, Frozen, Aladdin, Matilda | yesterday, last week, last weekend, last Saturday |
+| 📖 I read ___. | **the book**, the comic book, the storybook, the novel | Matilda, Harry Potter, Charlotte's Web, The Little Prince | last night, last week, last month, during the vacation |
+| 📺 I watched ___. | **the movie**, the cartoon, the musical, the TV show | Frozen, Toy Story, Inside Out, The Lion King | yesterday, last night, last Sunday, last weekend |
+
+예: I saw the musical **The Lion King** **last week**. / I read the book **Charlotte's Web** **during the vacation**.
+
+- 작품 이름은 책·뮤지컬·영화로 모두 나온 작품을 골라 어떤 종류를 골라도 맞게 했습니다.
+- 작품 이름처럼 보기 chunk가 모두 대문자로 시작하는 칸은, 직접 쓰기에서 도움말 버튼(The ~ 등)을 보여 주지 않습니다.

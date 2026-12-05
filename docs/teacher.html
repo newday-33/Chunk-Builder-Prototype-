@@ -273,6 +273,12 @@ const EXAMPLE_PLAN = [
   { pre:"I'm going to watch", ko:"~을 볼 거예요", pic:"⚾", end:".", words:[["a baseball game","야구 경기","⚾"],["a movie","영화","🎬"],["a soccer game","축구 경기","⚽"],["a magic show","마술 쇼","🎩"]], cats:{ who:["누구와?","with my dad\nwith my family"], where:["어디서?","on TV\nat home"], when:["언제?","tonight\nthis Sunday"] } },
   { pre:"I'm going to do", ko:"~을 할 거예요", pic:"🔬", end:".", words:[["my science project","과학 프로젝트","🔬"],["my homework","숙제","📚"],["my art project","미술 프로젝트","🎨"],["the dishes","설거지","🍽️"]], cats:{ who:["누구와?","with my friends\nwith my sister"], where:["어디서?","at home\nat the library"], when:["언제?","tonight\nthis weekend"] } }
 ];
+// 6학년 7. I Think It's Fun — 감상한 작품 (단어: 종류, chunk ①: 작품 이름, ②: 언제)
+const EXAMPLE_FUN = [
+  { pre:"I saw", ko:"~을 봤어요", pic:"🎭", end:".", words:[["the musical","뮤지컬","🎭"],["the movie","영화","🎬"],["the play","연극","🎪"],["the show","공연","🎤"]], cats:{ who:["작품 이름","The Lion King\nFrozen\nAladdin\nMatilda"], where:["언제?","yesterday\nlast week\nlast weekend\nlast Saturday"], when:["",""] } },
+  { pre:"I read", ko:"~을 읽었어요", pic:"📖", end:".", words:[["the book","책","📖"],["the comic book","만화책","📚"],["the storybook","동화책","📕"],["the novel","소설","📗"]], cats:{ who:["작품 이름","Matilda\nHarry Potter\nCharlotte's Web\nThe Little Prince"], where:["언제?","last night\nlast week\nlast month\nduring the vacation"], when:["",""] } },
+  { pre:"I watched", ko:"~을 봤어요", pic:"📺", end:".", words:[["the movie","영화","🎬"],["the cartoon","만화 영화","📺"],["the musical","뮤지컬","🎭"],["the TV show","TV 프로그램","📺"]], cats:{ who:["작품 이름","Frozen\nToy Story\nInside Out\nThe Lion King"], where:["언제?","yesterday\nlast night\nlast Sunday\nlast weekend"], when:["",""] } }
+];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
   { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME },
@@ -290,7 +296,8 @@ const PRESETS = [
   { id:"town", label:"10. Where Is the Bookstore? (마을 장소에서 할 수 있는 일 6문장)", title:"10. Where Is the Bookstore?", list:EXAMPLE_TOWN },
   { id:"events", label:"6학년 3. When Is Your Birthday? (학교 행사·기념일에 할 수 있는 일 7문장)", title:"3. When Is Your Birthday?", list:EXAMPLE_EVENTS },
   { id:"wear", label:"6학년 4. She Has Short Curly Hair (옷차림: 단수·복수 2문장)", title:"4. She Has Short Curly Hair", list:EXAMPLE_WEAR },
-  { id:"plan", label:"6학년 5. I'm Going to Meet My Friends (동사별 계획 6문장)", title:"5. I'm Going to Meet My Friends", list:EXAMPLE_PLAN }
+  { id:"plan", label:"6학년 5. I'm Going to Meet My Friends (동사별 계획 6문장)", title:"5. I'm Going to Meet My Friends", list:EXAMPLE_PLAN },
+  { id:"fun", label:"6학년 7. I Think It's Fun (감상한 작품 3문장)", title:"7. I Think It's Fun", list:EXAMPLE_FUN }
 ];
 function exampleExprs(list = EXAMPLE){
   return list.map(x => ({ pre:x.pre, post:x.post || "", ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),
