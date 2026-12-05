@@ -539,3 +539,14 @@ chunk 칸이 하나씩만 있어서 3단계(chunk 2개)는 고를 수 없습니�
 
 - 움직임 단어: run, jump, sing, dance, swim, skate
 - and 움직임은 고른 단어와 같은 말은 나오지 않아요 (swim → and swim 숨김).
+
+## 3학년 10. She's My Mom (예시 단원)
+
+| 단계 | 예 |
+|---|---|
+| 1단계 | mom |
+| 2단계 | my mom |
+| 3단계 | She is my mom. / He's my dad. |
+
+- 가족 단어: mom, dad, sister, brother, grandma, grandpa
+- She is / She's 는 mom, sister, grandma에만, He is / He's 는 dad, brother, grandpa에만 나와요.
