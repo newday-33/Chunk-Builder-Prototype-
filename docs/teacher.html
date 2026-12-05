@@ -155,7 +155,7 @@ const EXAMPLE = [
   { pre:"I made a", ko:"~을 만들었어요", pic:"🎥", words:[["video","영상","🎥"],["cake","케이크","🎂"],["card","카드","💌"],["robot","로봇","🤖"]], cats:{ who:["누구와?","with my sister\nwith my dad"], where:["어디서?","at home\nat school"], when:["언제?","last weekend\nyesterday"] } },
   { pre:"I visited my", ko:"~을 방문했어요", pic:"👵", words:[["grandparents","조부모님","👵"],["uncle","삼촌","👨"],["aunt","이모·고모","👩"],["cousin","사촌","🧒"]], cats:{ who:["누구와?","with my parents\nwith my brother"], where:["어디서?","in Busan\nin the countryside"], when:["언제?","on Chuseok\nlast weekend"] } }
 ];
-function blankExpr(){ return { pre:"", ko:"", pic:"", end:"", words:[0,1,2,3].map(() => ({ w:"", ko:"", e:"" })), cats:{ who:{ name:CAT_DEFAULT.who, opts:"", pos:"after" }, where:{ name:CAT_DEFAULT.where, opts:"", pos:"after" }, when:{ name:CAT_DEFAULT.when, opts:"", pos:"after" } } }; }
+function blankExpr(){ return { pre:"", post:"", ko:"", pic:"", end:"", words:[0,1,2,3].map(() => ({ w:"", ko:"", e:"" })), cats:{ who:{ name:CAT_DEFAULT.who, opts:"", pos:"after" }, where:{ name:CAT_DEFAULT.where, opts:"", pos:"after" }, when:{ name:CAT_DEFAULT.when, opts:"", pos:"after" } } }; }
 // 6. What Time Do You Get Up? (하루 일과)
 const EXAMPLE_TIME = [
   { pre:"I get up at", ko:"~에 일어나요", pic:"⏰", words:[["7","7시","🕖"],["6:30","6시 30분","🕡"],["7:10","7시 10분","🕖"],["8","8시","🕗"]], cats:{ who:["어떻게?","by myself\nwith my alarm"], where:["어디서?","in my room\nat home"], when:["언제?","every day\non school days"] } },
@@ -239,6 +239,16 @@ const EXAMPLE_TOWN = [
   { pre:"You can", ko:"~ 수 있어요 (마트)", pic:"🛒", end:".", words:[["buy fruit","과일을 사다","🍎"],["buy snacks","과자를 사다","🍿"],["buy milk","우유를 사다","🥛"],["buy vegetables","채소를 사다","🥕"]], cats:{ who:["어디서?","at the supermarket\nat the big supermarket"], where:["누구와?","with your mom\nwith your dad"], when:["그리고 (and)","and buy ice cream\nand buy some juice"] } },
   { pre:"You can", ko:"~ 수 있어요 (병원)", pic:"🏥", end:".", words:[["see a doctor","의사 선생님을 만나다","🩺"],["get a checkup","검사를 받다","📋"],["get a shot","주사를 맞다","💉"],["see a nurse","간호사 선생님을 만나다","👩"]], cats:{ who:["어디서?","at the hospital\nat the hospital near your house"], where:["누구와?","with your mom\nwith your dad"], when:["그리고 (and)","and feel better\nand get some medicine"] } }
 ];
+// 6학년 2. I Have a Cold — I can't ~ today (because …) / 친구의 조언 (명령문 + and)
+const EXAMPLE_COLD = [
+  { pre:"I can't", post:"today", ko:"오늘 ~ 수 없어요 (몸이 아파서)", pic:"🤒", end:".", words:[["play soccer","축구를 하다","⚽"],["go swimming","수영하러 가다","🏊"],["play outside","밖에서 놀다","🤸"],["ride my bike","자전거를 타다","🚲"]], cats:{ who:["왜?","because I have a cold\nbecause I have a headache\nbecause I have a fever\nbecause I have a runny nose"], where:["그리고 (and)","and I feel tired\nand I feel sick"], when:["",""] } },
+  { pre:"I can't", post:"today", ko:"오늘 ~ 수 없어요 (먹는 것)", pic:"🍦", end:".", words:[["eat ice cream","아이스크림을 먹다","🍦"],["eat candy","사탕을 먹다","🍬"],["eat spicy food","매운 음식을 먹다","🌶️"],["drink cold juice","차가운 주스를 마시다","🧃"]], cats:{ who:["왜?","because I have a toothache\nbecause I have a stomachache\nbecause I have a sore throat\nbecause I have a cold"], where:["그리고 (and)","and I feel sick\nand I can't sleep"], when:["",""] } },
+  { pre:"Drink", ko:"~을 마셔 (감기·목감기)", pic:"🍵", end:".", words:[["warm water","따뜻한 물","💧"],["hot tea","뜨거운 차","🍵"],["warm milk","따뜻한 우유","🥛"],["honey tea","꿀차","🍯"]], cats:{ who:["언제?","every day\ntonight"], where:["그리고 (and)","and get some rest\nand go to bed early\nand take some medicine"], when:["",""] } },
+  { pre:"Go see a", ko:"~에게 가 봐 (병원)", pic:"🦷", end:".", words:[["dentist","치과 의사 선생님","🦷"],["doctor","의사 선생님","🩺"],["school nurse","보건 선생님","🏥"]], cats:{ who:["언제?","today\nright now"], where:["그리고 (and)","and take some medicine\nand get some rest\nand brush your teeth"], when:["",""] } },
+  { pre:"Take some", ko:"~을 먹어 (머리·열)", pic:"💊", end:".", words:[["medicine","약","💊"],["cold medicine","감기약","💊"],["headache medicine","두통약","🤕"],["vitamins","비타민","🍊"]], cats:{ who:["언제?","after meals\nbefore bed"], where:["그리고 (and)","and get some rest\nand drink warm water\nand go to bed early"], when:["",""] } },
+  { pre:"Don't eat", ko:"~을 먹지 마 (배·이)", pic:"🚫", end:".", words:[["ice cream","아이스크림","🍦"],["candy","사탕","🍬"],["cold food","차가운 음식","🧊"],["spicy food","매운 음식","🌶️"]], cats:{ who:["언제?","today\nfor a few days"], where:["그리고 (and)","and brush your teeth\nand drink warm water\nand get some rest"], when:["",""] } },
+  { pre:"Wear a", ko:"~을 착용해 (콧물·감기)", pic:"😷", end:".", words:[["mask","마스크","😷"],["warm jacket","따뜻한 겉옷","🧥"],["hat","모자","🧢"],["scarf","목도리","🧣"]], cats:{ who:["어디서?","at school\noutside"], where:["그리고 (and)","and wash your hands\nand drink warm water\nand get some rest"], when:["",""] } }
+];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
   { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME },
@@ -252,10 +262,11 @@ const PRESETS = [
   { id:"bottle", label:"4. Whose Bottle Is This? (물건의 특징: 크기·색·무늬)", title:"4. Whose Bottle Is This?", list:EXAMPLE_BOTTLE },
   { id:"room", label:"9. What's in the Bedroom? (There is a 단수 / There are 복수)", title:"9. What's in the Bedroom?", list:EXAMPLE_ROOM },
   { id:"grade6-1", label:"6학년 1. What Grade Are You In? (5학년 8단원과 같은 표현)", title:"1. What Grade Are You In?", list:EXAMPLE_LIKE },
+  { id:"cold", label:"6학년 2. I Have a Cold (할 수 없는 것·친구의 조언 7문장)", title:"2. I Have a Cold", list:EXAMPLE_COLD },
   { id:"town", label:"10. Where Is the Bookstore? (마을 장소에서 할 수 있는 일 6문장)", title:"10. Where Is the Bookstore?", list:EXAMPLE_TOWN }
 ];
 function exampleExprs(list = EXAMPLE){
-  return list.map(x => ({ pre:x.pre, ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),
+  return list.map(x => ({ pre:x.pre, post:x.post || "", ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),
     cats:Object.fromEntries(CATS.map(k => [k, { name:x.cats[k][0], opts:withKo(String(x.cats[k][1] || "").split("\n").filter(Boolean), []), pos:x.cats[k][2] || "after" }])) }));
 }
 function toEditor(grade, lesson, u){
@@ -263,7 +274,7 @@ function toEditor(grade, lesson, u){
   return { grade, lesson, title:u.title || "", exprs:(u.exprs || []).map(x => {
     const ws = (x.words || []).map(w => ({ w:w.w || "", ko:w.ko || "", e:w.e || "" }));
     while(ws.length < 4) ws.push({ w:"", ko:"", e:"" });
-    return { pre:x.pre || "", ko:x.ko || "", pic:x.pic || "", end:x.end || "", words:ws,
+    return { pre:x.pre || "", post:x.post || "", ko:x.ko || "", pic:x.pic || "", end:x.end || "", words:ws,
       cats:Object.fromEntries(CATS.map(k => [k, { name:(x.catNames && typeof x.catNames[k] === "string") ? x.catNames[k] : CAT_DEFAULT[k], opts:withKo((x.cats && x.cats[k]) || [], (x.catKo && x.catKo[k]) || []), pos:(x.catPos && x.catPos[k]) === "before" ? "before" : "after" }])) };
   }) };
 }
@@ -287,7 +298,7 @@ function fromEditor(){
       const n = enClean(x.cats[k].name).slice(0,10); catNames[k] = n || (cats[k].length ? CAT_DEFAULT[k] : ""); });
     const end = (x.end === "?" || x.end === ".") ? x.end : (Q_START.test(pre) ? "?" : ".");
     CATS.forEach(k => { catPos[k] = x.cats[k].pos === "before" ? "before" : "after"; });
-    return { id:"e" + i, pre:pre.slice(0,40), ko:enClean(x.ko).slice(0,20), pic:enClean(x.pic).slice(0,4), end, words, cats, catNames, catPos, catKo };
+    return { id:"e" + i, pre:pre.slice(0,40), post:enClean(x.post).slice(0,30), ko:enClean(x.ko).slice(0,20), pic:enClean(x.pic).slice(0,4), end, words, cats, catNames, catPos, catKo };
   }).filter(Boolean);
   if(!exprs.length) problems.push("표현을 하나 이상 넣어 주세요.");
   return { exprs, problems };
@@ -328,6 +339,7 @@ function vEditor(){
     <div class="row" style="justify-content:space-between"><h2 style="margin:0">주요표현 ${i+1}</h2><button type="button" class="btn link" data-act="delExpr" data-i="${i}">삭제</button></div>
     <div class="grid3">
       <div><label class="lab">문장 앞부분 (빈칸 앞까지)</label>${field(`x.${i}.pre`, x.pre, "예: I went to the", "wide")}</div>
+      <div><label class="lab">빈칸 뒤 고정 말 (없으면 비워 둬요)</label>${field(`x.${i}.post`, x.post || "", "예: today", "wide", 30)}</div>
       <div><label class="lab">한국어 뜻</label>${field(`x.${i}.ko`, x.ko, "예: ~에 갔어요", "wide", 20)}</div>
       <div><label class="lab">그림(이모지)</label>${field(`x.${i}.pic`, x.pic, "🏖️", "short", 4)}</div>
       <div><label class="lab">문장 끝 부호</label><select data-f="x.${i}.end">${[["", "자동 (묻는 말이면 ?)"], [".", ". 마침표"], ["?", "? 물음표"]].map(([v, n]) => `<option value="${v}" ${x.end === v ? "selected" : ""}>${n}</option>`).join("")}</select></div>

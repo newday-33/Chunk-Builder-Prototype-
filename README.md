@@ -290,3 +290,29 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 **📚 단원 관리 → 6학년 → Lesson 1 → 예시 단원 "6학년 1. What Grade Are You In?" → 예시 불러오기 → 저장**
 
 주요표현과 chunk는 5학년 8단원(My Favorite Subject Is Science)과 같습니다.
+
+## 예시 단원: 6학년 2. I Have a Cold
+
+**📚 단원 관리 → 6학년 → Lesson 2 → 예시 단원 "6학년 2. I Have a Cold" → 예시 불러오기 → 저장**
+
+### ① 아파서 오늘 할 수 없는 것: I can't ___ today.
+
+| 주요표현 | 단어(빈칸) | 왜? | 그리고 (and) |
+| --- | --- | --- | --- |
+| 🤒 I can't ___ today. (몸 쓰는 일) | **play soccer**, go swimming, play outside, ride my bike | because I have a cold / a headache / a fever / a runny nose | and I feel tired, and I feel sick |
+| 🍦 I can't ___ today. (먹는 것) | **eat ice cream**, eat candy, eat spicy food, drink cold juice | because I have a toothache / a stomachache / a sore throat / a cold | and I feel sick, and I can't sleep |
+
+### ② 친구의 조언 (명령문 + and)
+
+| 주요표현 | 단어(빈칸) | 첫 번째 chunk | 그리고 (and) |
+| --- | --- | --- | --- |
+| 🍵 Drink ___. (감기·목감기) | **warm water**, hot tea, warm milk, honey tea | 언제? every day, tonight | and get some rest, and go to bed early, and take some medicine |
+| 🦷 Go see a ___. (병원) | **dentist**, doctor, school nurse | 언제? today, right now | and take some medicine, and get some rest, and brush your teeth |
+| 💊 Take some ___. (머리·열) | **medicine**, cold medicine, headache medicine, vitamins | 언제? after meals, before bed | and get some rest, and drink warm water, and go to bed early |
+| 🚫 Don't eat ___. (배·이) | **ice cream**, candy, cold food, spicy food | 언제? today, for a few days | and brush your teeth, and drink warm water, and get some rest |
+| 😷 Wear a ___. (콧물·감기) | **mask**, warm jacket, hat, scarf | 어디서? at school, outside | and wash your hands, and drink warm water, and get some rest |
+
+예: I can't go swimming today **because I have a cold** **and I feel tired**. / Take some medicine **after meals** **and go to bed early**.
+
+### 빈칸 뒤 고정 말
+- 단원 편집기의 주요표현마다 **빈칸 뒤 고정 말**(예: today)을 넣을 수 있습니다. 문장은 "앞부분 + 단어 + 고정 말 + chunk" 순서로 만들어지고, 글자 카드(1단계)에는 고정 말이 들어가지 않습니다.

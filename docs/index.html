@@ -310,6 +310,7 @@ function pieces(){
   const e = E(); const out = [{ cls:"pre", text:e.pre }];
   CAT_ORDER.forEach(k => { if(S.chunks[k] && isBefore(e, k)) out.push({ cls:"tape "+k, cat:k, text:S.chunks[k] }); }); // 단어 앞 (big blue …)
   out.push(S.word ? { cls:"word", text:S.word } : { cls:"blank", text:"____" });
+  if(e.post) out.push({ cls:"pre", post:true, text:e.post }); // 빈칸 뒤 고정 말 (예: today)
   CAT_ORDER.forEach(k => { if(S.chunks[k] && !isBefore(e, k)) out.push({ cls:"tape "+k, cat:k, text:S.chunks[k] }); });
   return out;
 }
@@ -360,7 +361,7 @@ function homeKo(e){
 function compose(e, word, picks){
   const b = CAT_ORDER.filter(k => picks[k] && isBefore(e, k)).map(k => picks[k]);
   const a = CAT_ORDER.filter(k => picks[k] && !isBefore(e, k)).map(k => picks[k]);
-  return [e.pre, ...b, word, ...a].join(" ") + endOf(e);
+  return [e.pre, ...b, word, ...(e.post ? [e.post] : []), ...a].join(" ") + endOf(e);
 }
 const Q_START = /^(can|could|may|do|does|did|are|is|was|were|will|would|shall|should|what|where|when|who|whose|which|why|how)\b/i;
 function endOf(e){ return (e && (e.end === "?" || e.end === ".")) ? e.end : (e && Q_START.test(e.pre || "") ? "?" : "."); }
@@ -392,10 +393,10 @@ function viewHome(){
     <div class="card expr">
       <span class="pic" aria-hidden="true">${e.pic}</span>
       <button type="button" data-act="pickExpr" data-id="${e.id}" style="flex:1;background:none;border:none;text-align:left;padding:0;min-height:60px">
-        <div class="en">${esc(e.pre)} ${esc(e.words[0].w)}${endOf(e)}</div>
+        <div class="en">${esc(compose(e, e.words[0].w, {}))}</div>
         <div class="ko">${esc(homeKo(e))}</div>
       </button>
-      <button type="button" class="say" data-say="${esc(e.pre+" "+e.words[0].w+endOf(e))}" aria-label="듣기">🔊</button>
+      <button type="button" class="say" data-say="${esc(compose(e, e.words[0].w, {}))}" aria-label="듣기">🔊</button>
     </div>`).join("")}</div>`;
 }
 function catKeys(e){ return CAT_ORDER.filter(k => ((e.cats[k] || []).length > 0) || (e.catNames && e.catNames[k])); }
@@ -489,7 +490,7 @@ function viewBuild(){
       <span class="pic" aria-hidden="true">✏️</span><span class="en">${isCustomWord() ? esc(S.word) : "my word"}</span><span class="ko">내가 쓰고 싶은 단어</span>
     </button></div>
   ${S.openWord ? `<div class="card custom">
-    <label for="customWord">${esc(e.pre)} ____${endOf(e)} 빈칸에 넣고 싶은 단어를 영어로 써요.</label>
+    <label for="customWord">${esc(compose(e, "____", {}))} 빈칸에 넣고 싶은 단어를 영어로 써요.</label>
     <div class="row"><input id="customWord" class="cin" data-enter="addWord" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: ${esc(e.words[0].w)}" value="${isCustomWord() ? esc(S.word) : ""}">
     <button type="button" class="btn primary" data-act="addWord">넣기</button></div>
     <p class="note">영어 단어를 모르면 선생님이나 친구에게 물어봐도 좋아요.</p>
@@ -651,7 +652,7 @@ function viewBank(){
 // 지난 문장의 표현(단어·chunk 목록) 찾기: 지금 단원 → 기본 단원 → 그 문장의 단원 → 문장에서 되살리기
 function normExpr(x, i){
   const nm = (k, d) => (x.catNames && typeof x.catNames[k] === "string") ? x.catNames[k] : d; // "" = 안 쓰는 칸
-  return { id: x.id || ("e" + i), pre: x.pre, pic: x.pic || "💬", ko: x.ko || "", end: (x.end === "?" || x.end === ".") ? x.end : "",
+  return { id: x.id || ("e" + i), pre: x.pre, post: x.post || "", pic: x.pic || "💬", ko: x.ko || "", end: (x.end === "?" || x.end === ".") ? x.end : "",
     words: (x.words || []).map(w => ({ w: w.w, e: w.e || "🔤", ko: w.ko || "" })),
     cats: { who: (x.cats && x.cats.who) || [], where: (x.cats && x.cats.where) || [], when: (x.cats && x.cats.when) || [] },
     catNames: { who: nm("who", "누구와?"), where: nm("where", "어디서?"), when: nm("when", "언제?") },

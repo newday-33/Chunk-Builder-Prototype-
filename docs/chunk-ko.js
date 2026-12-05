@@ -62,6 +62,14 @@ export const CHUNK_KO = {
   "big": "큰", "small": "작은", "little": "작은", "long": "긴", "short": "짧은", "new": "새", "old": "오래된",
   "red": "빨간", "blue": "파란", "pink": "분홍색", "yellow": "노란", "brown": "갈색", "black": "검은",
   "two": "두 개의", "three": "세 개의", "many": "많은", "some": "몇몇",
+  // 아플 때 (6학년 2단원)
+  "because i have a cold": "감기에 걸려서", "because i have a headache": "머리가 아파서", "because i have a fever": "열이 나서",
+  "because i have a runny nose": "콧물이 나서", "because i have a toothache": "이가 아파서", "because i have a stomachache": "배가 아파서",
+  "because i have a sore throat": "목이 아파서", "and i feel tired": "그리고 피곤해요", "and i feel sick": "그리고 몸이 안 좋아요",
+  "and i can't sleep": "그리고 잠을 잘 수 없어요", "and get some rest": "그리고 푹 쉬어", "and go to bed early": "그리고 일찍 자",
+  "and take some medicine": "그리고 약을 먹어", "and brush your teeth": "그리고 이를 닦아", "and drink warm water": "그리고 따뜻한 물을 마셔",
+  "and wash your hands": "그리고 손을 씻어", "tonight": "오늘 밤에", "today": "오늘", "right now": "지금 당장", "after meals": "밥 먹은 후에",
+  "for a few days": "며칠 동안", "outside": "밖에서",
   // and로 늘리기 (그리고 … → 문장 뒤에)
   "and read books": "그리고 책을 읽을 거예요", "and watch movies": "그리고 영화를 볼 거예요",
   "and have a party": "그리고 파티도 할 수 있어요", "and play games": "그리고 게임도 할 수 있어요",
