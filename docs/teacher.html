@@ -155,7 +155,7 @@ const EXAMPLE = [
   { pre:"I made a", ko:"~을 만들었어요", pic:"🎥", words:[["video","영상","🎥"],["cake","케이크","🎂"],["card","카드","💌"],["robot","로봇","🤖"]], cats:{ who:["누구와?","with my sister\nwith my dad"], where:["어디서?","at home\nat school"], when:["언제?","last weekend\nyesterday"] } },
   { pre:"I visited my", ko:"~을 방문했어요", pic:"👵", words:[["grandparents","조부모님","👵"],["uncle","삼촌","👨"],["aunt","이모·고모","👩"],["cousin","사촌","🧒"]], cats:{ who:["누구와?","with my parents\nwith my brother"], where:["어디서?","in Busan\nin the countryside"], when:["언제?","on Chuseok\nlast weekend"] } }
 ];
-function blankExpr(){ return { pre:"", post:"", ko:"", pic:"", end:"", words:[0,1,2,3].map(() => ({ w:"", ko:"", e:"" })), cats:{ who:{ name:CAT_DEFAULT.who, opts:"", pos:"after" }, where:{ name:CAT_DEFAULT.where, opts:"", pos:"after" }, when:{ name:CAT_DEFAULT.when, opts:"", pos:"after" } } }; }
+function blankExpr(){ return { pre:"", post:"", phrase:"", ko:"", pic:"", end:"", words:[0,1,2,3].map(() => ({ w:"", ko:"", e:"" })), cats:{ who:{ name:CAT_DEFAULT.who, opts:"", pos:"after" }, where:{ name:CAT_DEFAULT.where, opts:"", pos:"after" }, when:{ name:CAT_DEFAULT.when, opts:"", pos:"after" } } }; }
 // 6. What Time Do You Get Up? (하루 일과)
 const EXAMPLE_TIME = [
   { pre:"I get up at", ko:"~에 일어나요", pic:"⏰", words:[["7","7시","🕖"],["6:30","6시 30분","🕡"],["7:10","7시 10분","🕖"],["8","8시","🕗"]], cats:{ who:["어떻게?","by myself\nwith my alarm"], where:["어디서?","in my room\nat home"], when:["언제?","every day\non school days"] } },
@@ -311,6 +311,11 @@ const EXAMPLE_EARTH = [
   { pre:"How about recycling", ko:"~을 재활용하는 게 어때?", pic:"🗑️", end:"?", words:[["cans","캔","🥫"],["plastic","플라스틱","🧴"],["paper","종이","📰"],["glass bottles","유리병","🍾"]], cats:{ who:["어디서?","at school\nat home"], where:["누구와?","with your family\nwith your classmates"], when:["무엇을 위해?","for the earth\nto keep the earth clean"] } },
   { pre:"How about reducing", ko:"~을 줄이는 게 어때?", pic:"🌍", end:"?", words:[["food waste","음식물 쓰레기","🍽️"],["plastic bags","비닐봉지","🛍️"],["trash","쓰레기","🗑️"],["paper cups","종이컵","🥛"]], cats:{ who:["어디서?","at school\nat home"], where:["누구와?","with your family\nwith your friends"], when:["무엇을 위해?","for the earth\nto protect animals"] } }
 ];
+// 3학년 2. What's This? — 단계형: bag → a bag / my bag → It's a bag. (단어에 가까운 칸부터 열림)
+const EXAMPLE_THIS = [
+  { pre:"", phrase:true, ko:"~이에요 (학용품)", pic:"🎒", end:".", words:[["bag","가방","🎒"],["pen","펜","🖊️"],["book","책","📖"],["pencil","연필","✏️"],["ruler","자","📏"],["desk","책상","🪑"]], cats:{ who:["어떤 문장?","It's\nThis is\nThat is","before"], where:["a / my","a\nmy","before"], when:["",""] } },
+  { pre:"", phrase:true, ko:"~이에요 (장난감·물건)", pic:"🤖", end:".", words:[["robot","로봇","🤖"],["cup","컵","🥤"],["hat","모자","👒"],["ball","공","⚽"],["doll","인형","🪆"],["kite","연","🪁"],["box","상자","📦"],["clock","시계","🕰️"]], cats:{ who:["어떤 문장?","It's\nThis is\nThat is","before"], where:["a / my","a\nmy","before"], when:["",""] } }
+];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
   { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME },
@@ -333,10 +338,11 @@ const PRESETS = [
   { id:"often", label:"6학년 8. How Often Do You Exercise? (생활 습관·횟수 7문장)", title:"8. How Often Do You Exercise?", list:EXAMPLE_OFTEN },
   { id:"visit", label:"6학년 9. How Can I Get to the Market? (방문 계획 2문장)", title:"9. How Can I Get to the Market?", list:EXAMPLE_VISIT },
   { id:"why", label:"6학년 11. Why Are You So Happy? (감정의 원인 6문장)", title:"11. Why Are You So Happy?", list:EXAMPLE_WHY },
-  { id:"earth", label:"6학년 12. We Should Save the Earth (환경 보호 제안 5문장, 물음표)", title:"12. We Should Save the Earth", list:EXAMPLE_EARTH }
+  { id:"earth", label:"6학년 12. We Should Save the Earth (환경 보호 제안 5문장, 물음표)", title:"12. We Should Save the Earth", list:EXAMPLE_EARTH },
+  { id:"this", label:"3학년 2. What's This? (단계형: bag → a bag → It's a bag.)", title:"2. What's This?", list:EXAMPLE_THIS }
 ];
 function exampleExprs(list = EXAMPLE){
-  return list.map(x => ({ pre:x.pre, post:x.post || "", ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),
+  return list.map(x => ({ pre:x.pre || "", post:x.post || "", phrase:x.phrase ? "1" : "", ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),
     cats:Object.fromEntries(CATS.map(k => [k, { name:x.cats[k][0], opts:withKo(String(x.cats[k][1] || "").split("\n").filter(Boolean), []), pos:x.cats[k][2] || "after" }])) }));
 }
 function toEditor(grade, lesson, u){
@@ -344,7 +350,7 @@ function toEditor(grade, lesson, u){
   return { grade, lesson, title:u.title || "", exprs:(u.exprs || []).map(x => {
     const ws = (x.words || []).map(w => ({ w:w.w || "", ko:w.ko || "", e:w.e || "" }));
     while(ws.length < 4) ws.push({ w:"", ko:"", e:"" });
-    return { pre:x.pre || "", post:x.post || "", ko:x.ko || "", pic:x.pic || "", end:x.end || "", words:ws,
+    return { pre:x.pre || "", post:x.post || "", phrase:x.phrase ? "1" : "", ko:x.ko || "", pic:x.pic || "", end:x.end || "", words:ws,
       cats:Object.fromEntries(CATS.map(k => [k, { name:(x.catNames && typeof x.catNames[k] === "string") ? x.catNames[k] : CAT_DEFAULT[k], opts:withKo((x.cats && x.cats[k]) || [], (x.catKo && x.catKo[k]) || []), pos:(x.catPos && x.catPos[k]) === "before" ? "before" : "after" }])) };
   }) };
 }
@@ -356,8 +362,9 @@ function fromEditor(){
   const u = V.unit; const problems = [];
   const exprs = u.exprs.map((x, i) => {
     const pre = enClean(x.pre); const words = x.words.filter(w => enClean(w.w)).map(w => ({ w:enClean(w.w).slice(0,30), ko:enClean(w.ko).slice(0,20), e:enClean(w.e).slice(0,4) }));
+    const phrase = x.phrase === "1";
     if(!pre && !words.length) return null;
-    if(!pre) problems.push(`표현 ${i+1}: 문장 앞부분을 써 주세요.`);
+    if(!pre && !phrase) problems.push(`표현 ${i+1}: 문장 앞부분을 써 주세요.`);
     if(!words.length) problems.push(`표현 ${i+1}: 단어를 하나 이상 써 주세요.`);
     const cats = {}, catNames = {}, catPos = {};
     // 이름도 보기도 비운 칸은 학생 화면에 안 나옴 ("")
@@ -368,7 +375,7 @@ function fromEditor(){
       const n = enClean(x.cats[k].name).slice(0,10); catNames[k] = n || (cats[k].length ? CAT_DEFAULT[k] : ""); });
     const end = (x.end === "?" || x.end === ".") ? x.end : (Q_START.test(pre) ? "?" : ".");
     CATS.forEach(k => { catPos[k] = x.cats[k].pos === "before" ? "before" : "after"; });
-    return { id:"e" + i, pre:pre.slice(0,40), post:enClean(x.post).slice(0,30), ko:enClean(x.ko).slice(0,20), pic:enClean(x.pic).slice(0,4), end, words, cats, catNames, catPos, catKo };
+    return { id:"e" + i, phrase, pre:pre.slice(0,40), post:enClean(x.post).slice(0,30), ko:enClean(x.ko).slice(0,20), pic:enClean(x.pic).slice(0,4), end, words, cats, catNames, catPos, catKo };
   }).filter(Boolean);
   if(!exprs.length) problems.push("표현을 하나 이상 넣어 주세요.");
   return { exprs, problems };
@@ -412,6 +419,7 @@ function vEditor(){
       <div><label class="lab">빈칸 뒤 고정 말 (없으면 비워 둬요)</label>${field(`x.${i}.post`, x.post || "", "예: today", "wide", 30)}</div>
       <div><label class="lab">한국어 뜻</label>${field(`x.${i}.ko`, x.ko, "예: ~에 갔어요", "wide", 20)}</div>
       <div><label class="lab">그림(이모지)</label>${field(`x.${i}.pic`, x.pic, "🏖️", "short", 4)}</div>
+      <div><label class="lab">문장 종류</label><select data-f="x.${i}.phrase">${[["", "일반 (chunk를 자유롭게)"], ["1", "단계형 (bag → a bag → It's a bag.)"]].map(([v, n]) => `<option value="${v}" ${(x.phrase || "") === v ? "selected" : ""}>${n}</option>`).join("")}</select></div>
       <div><label class="lab">문장 끝 부호</label><select data-f="x.${i}.end">${[["", "자동 (묻는 말이면 ?)"], [".", ". 마침표"], ["?", "? 물음표"]].map(([v, n]) => `<option value="${v}" ${x.end === v ? "selected" : ""}>${n}</option>`).join("")}</select></div>
     </div>
     <label class="lab">빈칸에 들어갈 단어 (영어 · 한국어 뜻 · 그림)</label>

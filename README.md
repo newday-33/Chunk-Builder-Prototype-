@@ -425,3 +425,21 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 | ♻️ How about reusing ___? | **plastic bottles**, old paper, boxes, shopping bags | 어디서? at school, at home | 누구와? with your classmates, with your family | to make toys, to make art |
 | 🗑️ How about recycling ___? | **cans**, plastic, paper, glass bottles | 어디서? at school, at home | 누구와? with your family, with your classmates | for the earth, to keep the earth clean |
 | 🌍 How about reducing ___? | **food waste**, plastic bags, trash, paper cups | 어디서? at school, at home | 누구와? with your family, with your friends | for the earth, to protect animals |
+
+## 예시 단원: 3학년 2. What's This? (단계형)
+
+**📚 단원 관리 → 3학년 → Lesson 2 → 예시 단원 "3학년 2. What's This?" → 예시 불러오기 → 저장**
+
+| 단계 | 모양 | 예 |
+| --- | --- | --- |
+| 🌱 1단계 | 단어 | bag |
+| 🌿 2단계 | a / my + 단어 | a bag, my bag |
+| 🌳 3단계 | It's / This is / That is + a / my + 단어 + . | It's a bag. / This is my pen. / That is a robot. |
+
+- 단어(학용품): **bag**, pen, book, pencil, ruler, desk / 단어(장난감·물건): **robot**, cup, hat, ball, doll, kite, box, clock
+- "an"이 필요한 단어(apple, eraser 등)는 넣지 않았습니다.
+
+### 단계형 표현
+- 단원 편집기의 주요표현마다 **문장 종류**를 "단계형"으로 고르면, 단어 **앞에 붙는** chunk 칸이 단어에 가까운 칸부터 하나씩 열립니다(2단계: a/my, 3단계: It's/This is/That is까지).
+- 1·2단계(단어·구)는 대문자·마침표를 검사하지 않고, 1단계 문장부호 고르기도 나오지 않습니다. 모든 칸을 채운 3단계 문장만 대문자와 마침표를 검사합니다.
+- 단계형은 문장 앞부분을 비워 둘 수 있습니다.
