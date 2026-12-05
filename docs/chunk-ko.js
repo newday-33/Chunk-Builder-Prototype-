@@ -92,6 +92,11 @@ export const CHUNK_KO = {
   "the lion king": "라이온 킹", "frozen": "겨울왕국", "aladdin": "알라딘", "matilda": "마틸다", "harry potter": "해리 포터",
   "charlotte's web": "샬롯의 거미줄", "the little prince": "어린 왕자", "toy story": "토이 스토리", "inside out": "인사이드 아웃",
   "last week": "지난주에", "last month": "지난달에", "last saturday": "지난 토요일에", "last sunday": "지난 일요일에",
+  // 얼마나 자주 (6학년 8단원)
+  "once a week": "일주일에 한 번", "twice a week": "일주일에 두 번", "three times a week": "일주일에 세 번", "five times a week": "일주일에 다섯 번",
+  "once a day": "하루에 한 번", "twice a day": "하루에 두 번", "three times a day": "하루에 세 번", "five times a day": "하루에 다섯 번",
+  "twice a month": "한 달에 두 번", "at the gym": "체육관에서", "for dinner": "저녁으로", "in the bathroom": "화장실에서",
+  "before meals": "밥 먹기 전에", "in the morning": "아침에", "on fridays": "금요일마다",
   // and로 늘리기 (그리고 … → 문장 뒤에)
   "and read books": "그리고 책을 읽을 거예요", "and watch movies": "그리고 영화를 볼 거예요",
   "and have a party": "그리고 파티도 할 수 있어요", "and play games": "그리고 게임도 할 수 있어요",

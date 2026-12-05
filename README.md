@@ -373,3 +373,19 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 
 - 작품 이름은 책·뮤지컬·영화로 모두 나온 작품을 골라 어떤 종류를 골라도 맞게 했습니다.
 - 작품 이름처럼 보기 chunk가 모두 대문자로 시작하는 칸은, 직접 쓰기에서 도움말 버튼(The ~ 등)을 보여 주지 않습니다.
+
+## 예시 단원: 6학년 8. How Often Do You Exercise?
+
+**📚 단원 관리 → 6학년 → Lesson 8 → 예시 단원 "6학년 8. How Often Do You Exercise?" → 예시 불러오기 → 저장**
+
+횟수 chunk는 영어 어순에 맞게 **맨 뒤**에 붙습니다(I exercise with my dad **twice a week**.).
+
+| 주요표현 | 단어(빈칸) | 첫 번째 chunk | 두 번째 chunk | 얼마나 자주? (맨 뒤) |
+| --- | --- | --- | --- | --- |
+| 🏃 I ___. (운동) | **exercise**, jog, swim, ride my bike | 누구와? with my dad, with my friends | 어디서? at the park, at the gym | once a week, twice a week, three times a week, every day |
+| 🍳 I have ___. | **breakfast**, lunch, dinner, a snack | 누구와? with my family, with my sister | 어디서? at home, in the kitchen | every day, five times a week, once a week |
+| 🥦 I eat ___. | **vegetables**, fruit, fish, eggs | 어디서? at school, at home | 언제? for lunch, for dinner | every day, twice a day, three times a week |
+| 🪥 I brush ___. | **my teeth**, my hair, my dog's hair | 어디서? in the bathroom, in my room | 언제? after meals, before bed | once a day, twice a day, three times a day |
+| 🧼 I wash ___. | **my hands**, my face, my feet, my hair | 어디서? in the bathroom, at school | 언제? before meals, after school | once a day, twice a day, five times a day |
+| 🧹 I clean ___. | **my room**, my desk, my closet, the living room | 누구와? with my mom, by myself | 언제? after school, in the morning | once a week, twice a week, every day |
+| 🌙 I ___. (잠) | **stay up late**, go to bed early, get up early, sleep in | 누구와? with my brother, with my sister | 언제? on weekends, on Fridays, during the vacation | once a week, twice a month, every day |

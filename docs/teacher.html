@@ -279,6 +279,16 @@ const EXAMPLE_FUN = [
   { pre:"I read", ko:"~을 읽었어요", pic:"📖", end:".", words:[["the book","책","📖"],["the comic book","만화책","📚"],["the storybook","동화책","📕"],["the novel","소설","📗"]], cats:{ who:["작품 이름","Matilda\nHarry Potter\nCharlotte's Web\nThe Little Prince"], where:["언제?","last night\nlast week\nlast month\nduring the vacation"], when:["",""] } },
   { pre:"I watched", ko:"~을 봤어요", pic:"📺", end:".", words:[["the movie","영화","🎬"],["the cartoon","만화 영화","📺"],["the musical","뮤지컬","🎭"],["the TV show","TV 프로그램","📺"]], cats:{ who:["작품 이름","Frozen\nToy Story\nInside Out\nThe Lion King"], where:["언제?","yesterday\nlast night\nlast Sunday\nlast weekend"], when:["",""] } }
 ];
+// 6학년 8. How Often Do You Exercise? — 생활 습관 + 횟수(맨 뒤)
+const EXAMPLE_OFTEN = [
+  { pre:"I", ko:"~ (운동)", pic:"🏃", end:".", words:[["exercise","운동해요","🏋️"],["jog","조깅해요","🏃"],["swim","수영해요","🏊"],["ride my bike","자전거를 타요","🚲"]], cats:{ who:["누구와?","with my dad\nwith my friends"], where:["어디서?","at the park\nat the gym"], when:["얼마나 자주?","once a week\ntwice a week\nthree times a week\nevery day"] } },
+  { pre:"I have", ko:"~을 먹어요 (식사)", pic:"🍳", end:".", words:[["breakfast","아침","🍳"],["lunch","점심","🍱"],["dinner","저녁","🍲"],["a snack","간식","🍪"]], cats:{ who:["누구와?","with my family\nwith my sister"], where:["어디서?","at home\nin the kitchen"], when:["얼마나 자주?","every day\nfive times a week\nonce a week"] } },
+  { pre:"I eat", ko:"~을 먹어요 (건강한 음식)", pic:"🥦", end:".", words:[["vegetables","채소","🥦"],["fruit","과일","🍎"],["fish","생선","🐟"],["eggs","달걀","🥚"]], cats:{ who:["어디서?","at school\nat home"], where:["언제?","for lunch\nfor dinner"], when:["얼마나 자주?","every day\ntwice a day\nthree times a week"] } },
+  { pre:"I brush", ko:"~ (닦기·빗기)", pic:"🪥", end:".", words:[["my teeth","이를 닦아요","🦷"],["my hair","머리를 빗어요","💇"],["my dog's hair","강아지 털을 빗어요","🐕"]], cats:{ who:["어디서?","in the bathroom\nin my room"], where:["언제?","after meals\nbefore bed"], when:["얼마나 자주?","once a day\ntwice a day\nthree times a day"] } },
+  { pre:"I wash", ko:"~을 씻어요", pic:"🧼", end:".", words:[["my hands","손","🙌"],["my face","얼굴","😊"],["my feet","발","🦶"],["my hair","머리","💇"]], cats:{ who:["어디서?","in the bathroom\nat school"], where:["언제?","before meals\nafter school"], when:["얼마나 자주?","once a day\ntwice a day\nfive times a day"] } },
+  { pre:"I clean", ko:"~을 청소해요", pic:"🧹", end:".", words:[["my room","내 방","🛏️"],["my desk","내 책상","🪑"],["my closet","내 옷장","🚪"],["the living room","거실","🛋️"]], cats:{ who:["누구와?","with my mom\nby myself"], where:["언제?","after school\nin the morning"], when:["얼마나 자주?","once a week\ntwice a week\nevery day"] } },
+  { pre:"I", ko:"~ (잠)", pic:"🌙", end:".", words:[["stay up late","늦게까지 안 자요","🌙"],["go to bed early","일찍 자요","🛌"],["get up early","일찍 일어나요","⏰"],["sleep in","늦잠을 자요","😴"]], cats:{ who:["누구와?","with my brother\nwith my sister"], where:["언제?","on weekends\non Fridays\nduring the vacation"], when:["얼마나 자주?","once a week\ntwice a month\nevery day"] } }
+];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
   { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME },
@@ -297,7 +307,8 @@ const PRESETS = [
   { id:"events", label:"6학년 3. When Is Your Birthday? (학교 행사·기념일에 할 수 있는 일 7문장)", title:"3. When Is Your Birthday?", list:EXAMPLE_EVENTS },
   { id:"wear", label:"6학년 4. She Has Short Curly Hair (옷차림: 단수·복수 2문장)", title:"4. She Has Short Curly Hair", list:EXAMPLE_WEAR },
   { id:"plan", label:"6학년 5. I'm Going to Meet My Friends (동사별 계획 6문장)", title:"5. I'm Going to Meet My Friends", list:EXAMPLE_PLAN },
-  { id:"fun", label:"6학년 7. I Think It's Fun (감상한 작품 3문장)", title:"7. I Think It's Fun", list:EXAMPLE_FUN }
+  { id:"fun", label:"6학년 7. I Think It's Fun (감상한 작품 3문장)", title:"7. I Think It's Fun", list:EXAMPLE_FUN },
+  { id:"often", label:"6학년 8. How Often Do You Exercise? (생활 습관·횟수 7문장)", title:"8. How Often Do You Exercise?", list:EXAMPLE_OFTEN }
 ];
 function exampleExprs(list = EXAMPLE){
   return list.map(x => ({ pre:x.pre, post:x.post || "", ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),
