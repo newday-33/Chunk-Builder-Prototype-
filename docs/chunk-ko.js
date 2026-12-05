@@ -99,6 +99,9 @@ export const CHUNK_KO = {
   "before meals": "밥 먹기 전에", "in the morning": "아침에", "on fridays": "금요일마다",
   // 방문 계획 (6학년 9단원)
   "this fall": "이번 가을에", "next sunday": "다음 주 일요일에",
+  // 위인의 업적 (6학년 10단원)
+  "a long time ago": "오래전에", "hundreds of years ago": "수백 년 전에", "during the war": "전쟁 중에", "for many years": "오랫동안",
+  "and why": "그리고 왜", "and how": "그리고 어떻게",
   // and로 늘리기 (그리고 … → 문장 뒤에)
   "and read books": "그리고 책을 읽을 거예요", "and watch movies": "그리고 영화를 볼 거예요",
   "and have a party": "그리고 파티도 할 수 있어요", "and play games": "그리고 게임도 할 수 있어요",
