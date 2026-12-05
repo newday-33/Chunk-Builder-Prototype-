@@ -97,6 +97,8 @@ export const CHUNK_KO = {
   "once a day": "하루에 한 번", "twice a day": "하루에 두 번", "three times a day": "하루에 세 번", "five times a day": "하루에 다섯 번",
   "twice a month": "한 달에 두 번", "at the gym": "체육관에서", "for dinner": "저녁으로", "in the bathroom": "화장실에서",
   "before meals": "밥 먹기 전에", "in the morning": "아침에", "on fridays": "금요일마다",
+  // 방문 계획 (6학년 9단원)
+  "this fall": "이번 가을에", "next sunday": "다음 주 일요일에",
   // and로 늘리기 (그리고 … → 문장 뒤에)
   "and read books": "그리고 책을 읽을 거예요", "and watch movies": "그리고 영화를 볼 거예요",
   "and have a party": "그리고 파티도 할 수 있어요", "and play games": "그리고 게임도 할 수 있어요",

@@ -289,6 +289,11 @@ const EXAMPLE_OFTEN = [
   { pre:"I clean", ko:"~을 청소해요", pic:"🧹", end:".", words:[["my room","내 방","🛏️"],["my desk","내 책상","🪑"],["my closet","내 옷장","🚪"],["the living room","거실","🛋️"]], cats:{ who:["누구와?","with my mom\nby myself"], where:["언제?","after school\nin the morning"], when:["얼마나 자주?","once a week\ntwice a week\nevery day"] } },
   { pre:"I", ko:"~ (잠)", pic:"🌙", end:".", words:[["stay up late","늦게까지 안 자요","🌙"],["go to bed early","일찍 자요","🛌"],["get up early","일찍 일어나요","⏰"],["sleep in","늦잠을 자요","😴"]], cats:{ who:["누구와?","with my brother\nwith my sister"], where:["언제?","on weekends\non Fridays\nduring the vacation"], when:["얼마나 자주?","once a week\ntwice a month\nevery day"] } }
 ];
+// 6학년 9. How Can I Get to the Market? — I'm going to visit + 너/장소, 언제, 누구와
+const EXAMPLE_VISIT = [
+  { pre:"I'm going to visit", ko:"~을 방문할 거예요 (가까운 곳)", pic:"🏪", end:".", words:[["you","너","🙋"],["the market","시장","🏪"],["the museum","박물관","🏛️"],["the library","도서관","📚"]], cats:{ who:["언제?","this fall\nthis weekend\nnext Sunday\ntomorrow"], where:["누구와?","with my sister\nwith my friends\nwith my parents\nwith my classmates"], when:["",""] } },
+  { pre:"I'm going to visit", ko:"~을 방문할 거예요 (여행)", pic:"🧳", end:".", words:[["Busan","부산","🌉"],["Jeju Island","제주도","🍊"],["Seoul","서울","🏙️"],["Gyeongju","경주","🏯"]], cats:{ who:["언제?","this fall\nthis winter\nnext month\nduring the vacation"], where:["누구와?","with my family\nwith my grandparents\nwith my parents\nwith my best friend"], when:["",""] } }
+];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
   { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME },
@@ -308,7 +313,8 @@ const PRESETS = [
   { id:"wear", label:"6학년 4. She Has Short Curly Hair (옷차림: 단수·복수 2문장)", title:"4. She Has Short Curly Hair", list:EXAMPLE_WEAR },
   { id:"plan", label:"6학년 5. I'm Going to Meet My Friends (동사별 계획 6문장)", title:"5. I'm Going to Meet My Friends", list:EXAMPLE_PLAN },
   { id:"fun", label:"6학년 7. I Think It's Fun (감상한 작품 3문장)", title:"7. I Think It's Fun", list:EXAMPLE_FUN },
-  { id:"often", label:"6학년 8. How Often Do You Exercise? (생활 습관·횟수 7문장)", title:"8. How Often Do You Exercise?", list:EXAMPLE_OFTEN }
+  { id:"often", label:"6학년 8. How Often Do You Exercise? (생활 습관·횟수 7문장)", title:"8. How Often Do You Exercise?", list:EXAMPLE_OFTEN },
+  { id:"visit", label:"6학년 9. How Can I Get to the Market? (방문 계획 2문장)", title:"9. How Can I Get to the Market?", list:EXAMPLE_VISIT }
 ];
 function exampleExprs(list = EXAMPLE){
   return list.map(x => ({ pre:x.pre, post:x.post || "", ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),

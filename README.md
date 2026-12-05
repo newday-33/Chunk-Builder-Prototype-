@@ -389,3 +389,14 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 | 🧼 I wash ___. | **my hands**, my face, my feet, my hair | 어디서? in the bathroom, at school | 언제? before meals, after school | once a day, twice a day, five times a day |
 | 🧹 I clean ___. | **my room**, my desk, my closet, the living room | 누구와? with my mom, by myself | 언제? after school, in the morning | once a week, twice a week, every day |
 | 🌙 I ___. (잠) | **stay up late**, go to bed early, get up early, sleep in | 누구와? with my brother, with my sister | 언제? on weekends, on Fridays, during the vacation | once a week, twice a month, every day |
+
+## 예시 단원: 6학년 9. How Can I Get to the Market?
+
+**📚 단원 관리 → 6학년 → Lesson 9 → 예시 단원 "6학년 9. How Can I Get to the Market?" → 예시 불러오기 → 저장**
+
+| 주요표현 | 단어(빈칸) = 너·장소 | chunk ① 언제? | chunk ② 누구와? |
+| --- | --- | --- | --- |
+| 🏪 I'm going to visit ___. (가까운 곳) | **you**, the market, the museum, the library | this fall, this weekend, next Sunday, tomorrow | with my sister, with my friends, with my parents, with my classmates |
+| 🧳 I'm going to visit ___. (여행) | **Busan**, Jeju Island, Seoul, Gyeongju | this fall, this winter, next month, during the vacation | with my family, with my grandparents, with my parents, with my best friend |
+
+예: I'm going to visit the market **this fall**. / I'm going to visit you **next Sunday** **with my sister**.
