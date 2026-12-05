@@ -401,21 +401,6 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 
 예: I'm going to visit the market **this fall**. / I'm going to visit you **next Sunday** **with my sister**.
 
-## 예시 단원: 6학년 10. Who Painted the Picture? (묻는 문장)
-
-**📚 단원 관리 → 6학년 → Lesson 10 → 예시 단원 "6학년 10. Who Painted the Picture?" → 예시 불러오기 → 저장**
-
-| 주요표현 | 단어(빈칸) = 업적 | chunk ① 언제? | chunk ② 그리고 (and) |
-| --- | --- | --- | --- |
-| 🗼 Who built ___? | **the Eiffel Tower**, Cheomseongdae, the Great Wall, the pyramids | a long time ago, hundreds of years ago | and why, and how |
-| 🤝 Who helped ___? | **sick people**, poor people, the soldiers, children | a long time ago, during the war | and why, and how |
-| ✍️ Who wrote ___? | **this book**, this poem, Romeo and Juliet, Nanjung Ilgi | a long time ago, hundreds of years ago | and why, and how |
-| 🖼️ Who painted ___? | **the picture**, the Mona Lisa, Sunflowers, this painting | a long time ago, hundreds of years ago | and why, and how |
-| 💡 Who made ___? | **Hangeul**, the light bulb, the telephone, the rain gauge | a long time ago, hundreds of years ago | and why, and how |
-| 🔭 Who studied ___? | **the stars**, insects, plants, science | a long time ago, for many years | and why, and how |
-
-예: Who built Cheomseongdae **a long time ago**? / Who helped the soldiers **during the war** **and how**?
-
 ## 예시 단원: 6학년 11. Why Are You So Happy? (감정의 원인)
 
 **📚 단원 관리 → 6학년 → Lesson 11 → 예시 단원 "6학년 11. Why Are You So Happy?" → 예시 불러오기 → 저장**

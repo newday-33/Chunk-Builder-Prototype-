@@ -294,15 +294,6 @@ const EXAMPLE_VISIT = [
   { pre:"I'm going to visit", ko:"~을 방문할 거예요 (가까운 곳)", pic:"🏪", end:".", words:[["you","너","🙋"],["the market","시장","🏪"],["the museum","박물관","🏛️"],["the library","도서관","📚"]], cats:{ who:["언제?","this fall\nthis weekend\nnext Sunday\ntomorrow"], where:["누구와?","with my sister\nwith my friends\nwith my parents\nwith my classmates"], when:["",""] } },
   { pre:"I'm going to visit", ko:"~을 방문할 거예요 (여행)", pic:"🧳", end:".", words:[["Busan","부산","🌉"],["Jeju Island","제주도","🍊"],["Seoul","서울","🏙️"],["Gyeongju","경주","🏯"]], cats:{ who:["언제?","this fall\nthis winter\nnext month\nduring the vacation"], where:["누구와?","with my family\nwith my grandparents\nwith my parents\nwith my best friend"], when:["",""] } }
 ];
-// 6학년 10. Who Painted the Picture? — 위인의 업적 묻기 (Who ~ ?)
-const EXAMPLE_WHO = [
-  { pre:"Who built", ko:"누가 ~을 지었어요?", pic:"🗼", end:"?", words:[["the Eiffel Tower","에펠탑","🗼"],["Cheomseongdae","첨성대","🔭"],["the Great Wall","만리장성","🧱"],["the pyramids","피라미드","🔺"]], cats:{ who:["언제?","a long time ago\nhundreds of years ago"], where:["그리고 (and)","and why\nand how"], when:["",""] } },
-  { pre:"Who helped", ko:"누가 ~을 도왔어요?", pic:"🤝", end:"?", words:[["sick people","아픈 사람들","🤒"],["poor people","가난한 사람들","🍞"],["the soldiers","군인들","🪖"],["children","어린이들","🧒"]], cats:{ who:["언제?","a long time ago\nduring the war"], where:["그리고 (and)","and why\nand how"], when:["",""] } },
-  { pre:"Who wrote", ko:"누가 ~을 썼어요?", pic:"✍️", end:"?", words:[["this book","이 책","📖"],["this poem","이 시","📜"],["Romeo and Juliet","로미오와 줄리엣","🎭"],["Nanjung Ilgi","난중일기","📔"]], cats:{ who:["언제?","a long time ago\nhundreds of years ago"], where:["그리고 (and)","and why\nand how"], when:["",""] } },
-  { pre:"Who painted", ko:"누가 ~을 그렸어요?", pic:"🖼️", end:"?", words:[["the picture","그 그림","🖼️"],["the Mona Lisa","모나리자","👩"],["Sunflowers","해바라기","🌻"],["this painting","이 그림","🎨"]], cats:{ who:["언제?","a long time ago\nhundreds of years ago"], where:["그리고 (and)","and why\nand how"], when:["",""] } },
-  { pre:"Who made", ko:"누가 ~을 만들었어요?", pic:"💡", end:"?", words:[["Hangeul","한글","🔤"],["the light bulb","전구","💡"],["the telephone","전화기","☎️"],["the rain gauge","측우기","🌧️"]], cats:{ who:["언제?","a long time ago\nhundreds of years ago"], where:["그리고 (and)","and why\nand how"], when:["",""] } },
-  { pre:"Who studied", ko:"누가 ~을 연구했어요?", pic:"🔭", end:"?", words:[["the stars","별","⭐"],["insects","곤충","🐞"],["plants","식물","🌱"],["science","과학","🔬"]], cats:{ who:["언제?","a long time ago\nfor many years"], where:["그리고 (and)","and why\nand how"], when:["",""] } }
-];
 // 6학년 11. Why Are You So Happy? — 감정의 원인 (Because I …)
 const EXAMPLE_WHY = [
   { pre:"Because I won", ko:"~에서 이겼거든요 (기뻐요)", pic:"🏆", end:".", words:[["the game","경기","🏆"],["the race","달리기 시합","🏃"],["the soccer match","축구 시합","⚽"],["the contest","대회","🥇"]], cats:{ who:["누구와?","with my team\nwith my friends"], where:["언제?","today\nyesterday"], when:["",""] } },
@@ -333,7 +324,6 @@ const PRESETS = [
   { id:"fun", label:"6학년 7. I Think It's Fun (감상한 작품 3문장)", title:"7. I Think It's Fun", list:EXAMPLE_FUN },
   { id:"often", label:"6학년 8. How Often Do You Exercise? (생활 습관·횟수 7문장)", title:"8. How Often Do You Exercise?", list:EXAMPLE_OFTEN },
   { id:"visit", label:"6학년 9. How Can I Get to the Market? (방문 계획 2문장)", title:"9. How Can I Get to the Market?", list:EXAMPLE_VISIT },
-  { id:"who", label:"6학년 10. Who Painted the Picture? (위인의 업적 묻기 6문장, 물음표)", title:"10. Who Painted the Picture?", list:EXAMPLE_WHO },
   { id:"why", label:"6학년 11. Why Are You So Happy? (감정의 원인 6문장)", title:"11. Why Are You So Happy?", list:EXAMPLE_WHY }
 ];
 function exampleExprs(list = EXAMPLE){
