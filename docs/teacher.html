@@ -344,6 +344,10 @@ const EXAMPLE_COLOR = [
 const EXAMPLE_DOG = [
   { pre:"", phrase:true, ko:"~이에요 (동물)", pic:"🐶", end:".", words:[["dog","개","🐶"],["cat","고양이","🐱"],["bird","새","🐦"],["fox","여우","🦊"],["bear","곰","🐻"],["zebra","얼룩말","🦓"]], cats:{ who:["맞아? 아니야?","It's\nIt's not","before"], where:["a","a","before"], when:["",""] } }
 ];
+// 3학년 8. Do You Have a Pencil? — pencil → one pencil / two pencils → I have / I don't have ~.
+const EXAMPLE_PENCIL = [
+  { pre:"", phrase:true, ko:"~이 있어요 (학용품)", pic:"✏️", end:".", words:[["pencil","연필","✏️"],["pencils","연필 여러 개","✏️"],["ruler","자","📏"],["rulers","자 여러 개","📏"],["notebook","공책","📓"],["notebooks","공책 여러 개","📓"],["eraser","지우개","🧽"],["erasers","지우개 여러 개","🧽"],["glue stick","풀","🧴"],["glue sticks","풀 여러 개","🧴"],["crayon","크레파스","🖍️"],["crayons","크레파스 여러 개","🖍️"]], cats:{ who:["어떤 문장?","I have\nI don't have","before"], where:["몇 개?","one = 한 개의 @ pencil, ruler, notebook, eraser, glue stick, crayon\ntwo = 두 개의 @ pencils, rulers, notebooks, erasers, glue sticks, crayons\nthree = 세 개의 @ pencils, rulers, notebooks, erasers, glue sticks, crayons\nfour = 네 개의 @ pencils, rulers, notebooks, erasers, glue sticks, crayons\nfive = 다섯 개의 @ pencils, rulers, notebooks, erasers, glue sticks, crayons\nsix = 여섯 개의 @ pencils, rulers, notebooks, erasers, glue sticks, crayons\nseven = 일곱 개의 @ pencils, rulers, notebooks, erasers, glue sticks, crayons\neight = 여덟 개의 @ pencils, rulers, notebooks, erasers, glue sticks, crayons\nnine = 아홉 개의 @ pencils, rulers, notebooks, erasers, glue sticks, crayons\nten = 열 개의 @ pencils, rulers, notebooks, erasers, glue sticks, crayons","before"], when:["",""] } }
+];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
   { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME },
@@ -372,7 +376,8 @@ const PRESETS = [
   { id:"melon", label:"3학년 4. How Many Melons? (단계형: apples → two apples → I have two apples.)", title:"4. How Many Melons?", list:EXAMPLE_MELON },
   { id:"pizza", label:"3학년 5. I Like Pizza (음식 앞에 꾸밈말 1개)", title:"5. I Like Pizza", list:EXAMPLE_PIZZA },
   { id:"color", label:"3학년 6. What Color Is It? (단계형: red → It is red. → It is red and blue.)", title:"6. What Color Is It?", list:EXAMPLE_COLOR },
-  { id:"dog", label:"3학년 7. Is It a Dog? (단계형: dog → a dog → It's a dog. / It's not a dog.)", title:"7. Is It a Dog?", list:EXAMPLE_DOG }
+  { id:"dog", label:"3학년 7. Is It a Dog? (단계형: dog → a dog → It's a dog. / It's not a dog.)", title:"7. Is It a Dog?", list:EXAMPLE_DOG },
+  { id:"pencil", label:"3학년 8. Do You Have a Pencil? (단계형: pencil → one pencil → I have one pencil.)", title:"8. Do You Have a Pencil?", list:EXAMPLE_PENCIL }
 ];
 function exampleExprs(list = EXAMPLE){
   return list.map(x => ({ pre:x.pre || "", post:x.post || "", phrase:x.phrase ? "1" : "", ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),

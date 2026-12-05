@@ -517,3 +517,14 @@ chunk 칸이 하나씩만 있어서 3단계(chunk 2개)는 고를 수 없습니�
 - 동물 단어: dog, cat, bird, fox, bear, zebra
 
 **3학년 4단원 (How Many Melons?)** — 3단계 문장 칸을 I have, These are, Those are, They are로 바꿨어요. (apples → two apples → I have two apples. / These are two apples.)
+
+## 3학년 8. Do You Have a Pencil? (예시 단원)
+
+| 단계 | 예 |
+|---|---|
+| 1단계 | pencil / pencils |
+| 2단계 | one pencil / five pencils (one~ten) |
+| 3단계 | I have one pencil. / I don't have three rulers. |
+
+- 학용품 단어(단수·복수 12개): pencil(s), ruler(s), notebook(s), eraser(s), glue stick(s), crayon(s)
+- 개수는 단어에 맞춰 나와요: 단수 → one, 복수 → two~ten.
