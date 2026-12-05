@@ -473,3 +473,18 @@ chunk 칸이 하나씩만 있어서 3단계(chunk 2개)는 고를 수 없습니�
 
 - 단어: **apples**, lemons, oranges, melons, carrots, tomatoes
 - chunk 칸의 보기는 이제 최대 10개까지 넣을 수 있습니다(two~ten 9개).
+
+## 예시 단원: 3학년 5. I Like Pizza (음식 앞 꾸밈말)
+
+**📚 단원 관리 → 3학년 → Lesson 5 → 예시 단원 "3학년 5. I Like Pizza" → 예시 불러오기 → 저장**
+
+| 주요표현 | 단어(빈칸) | 음식 앞 chunk 1개 (그 음식에만 나옴) |
+| --- | --- | --- |
+| 😋 I like ___. / 🙅 I don't like ___. | **pizza**, cake, salad, fish, steak, chicken | pizza: cheese, potato, bulgogi / cake: cheese, strawberry, chocolate / salad: potato, fruit, chicken / fish: fried, grilled, spicy / steak: grilled, beef / chicken: fried, grilled, spicy |
+
+예: I like **strawberry** cake. / I don't like **spicy** fish. / I like **fried** chicken.
+
+### 단어에 맞춘 chunk
+- 편집기의 chunk 줄 끝에 **"@ 단어"**를 붙이면 그 단어를 골랐을 때만 나옵니다. 예: `strawberry = 딸기 @ cake`, `cheese = 치즈 @ pizza, cake`
+- 학생이 단어를 바꾸면 그 단어와 안 맞는 chunk는 자동으로 빠집니다. 단어를 고르기 전에는 "먼저 단어를 고르면 어울리는 말이 나와요"가 보입니다.
+- chunk 칸의 보기는 최대 12개까지 넣을 수 있습니다.

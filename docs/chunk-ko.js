@@ -114,6 +114,9 @@ export const CHUNK_KO = {
   ", please": "부탁해요", "on the chair": "의자에", "in line": "줄을 서서", "with me": "나와 함께",
   "i have": "나는 ~이 있어요", "we have": "우리는 ~이 있어요", "four": "네 개의", "five": "다섯 개의", "six": "여섯 개의",
   "seven": "일곱 개의", "eight": "여덟 개의", "nine": "아홉 개의", "ten": "열 개의",
+  // 3학년 5단원 (음식 앞 꾸밈말)
+  "cheese": "치즈", "potato": "감자", "bulgogi": "불고기", "strawberry": "딸기", "chocolate": "초콜릿", "fruit": "과일",
+  "chicken": "치킨", "fried": "튀긴", "grilled": "구운", "spicy": "매운", "beef": "소고기",
   // and로 늘리기 (그리고 … → 문장 뒤에)
   "and read books": "그리고 책을 읽을 거예요", "and watch movies": "그리고 영화를 볼 거예요",
   "and have a party": "그리고 파티도 할 수 있어요", "and play games": "그리고 게임도 할 수 있어요",

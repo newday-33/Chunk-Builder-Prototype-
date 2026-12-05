@@ -452,6 +452,11 @@ function customChunkHTML(e, k){
   </div>`;
 }
 function clean(v){ return v.replace(/[’‘]/g, "'").replace(/[^A-Za-z0-9:' -]/g, " ").replace(/\s+/g, " ").trim(); } // 시각(7:30)도 쓸 수 있게
+// 단어에 맞춘 chunk (예: strawberry → cake만). 비어 있으면 모든 단어에 어울림
+function fitList(e, k, i){ return String((e.catWords && e.catWords[k] && e.catWords[k][i]) || "").split(",").map(x => x.trim()).filter(Boolean); }
+function fitsWord(e, k, i, word){ const l = fitList(e, k, i); return !l.length || (!!word && l.includes(word)); }
+function needWordFirst(e, k){ return !S.word && (e.cats[k] || []).some((c, i) => fitList(e, k, i).length); }
+function dropUnfit(){ const e = E(); CAT_ORDER.forEach(k => { const i = (e.cats[k] || []).indexOf(S.chunks[k]); if(S.chunks[k] && i >= 0 && !fitsWord(e, k, i, S.word) && !isLocked(k)) delete S.chunks[k]; }); }
 function isLocked(k){ return !!(S.grow && S.grow.locked[k]); }
 const LOCK_MSG = "지난 문장에 있던 부분은 그대로 두고, 새 chunk를 하나 더 붙여요.";
 function applyChunk(k, v){
@@ -475,7 +480,8 @@ function viewBuild(){
     <div class="cats">${levelKeys(e, S.level).map(k => `
       <div class="card cat ${k}">
         <h3>${esc(e.catNames[k])}${isBefore(e, k) ? ` <span class="note">단어 앞에 붙어요</span>` : ""}</h3>
-        ${(e.cats[k] || []).map(c => `<div class="chipline">
+        ${needWordFirst(e, k) ? `<p class="note" style="margin:0 0 8px">먼저 단어를 고르면 어울리는 말이 나와요.</p>` : ""}
+        ${(e.cats[k] || []).filter((c, i) => fitsWord(e, k, i, S.word)).map(c => `<div class="chipline">
           <button type="button" class="chip ${isLocked(k) ? "locked" : ""}" data-act="pickChunk" data-cat="${k}" data-val="${esc(c)}" aria-pressed="${S.chunks[k]===c}">${esc(c)}${chunkKo(e, k, c) !== c ? ` <span class="cko">(${esc(chunkKo(e, k, c))})</span>` : ""}</button>
           <button type="button" class="say" data-say="${esc(c)}" aria-label="${esc(c)} 듣기">🔊</button>
         </div>`).join("")}
@@ -671,7 +677,8 @@ function normExpr(x, i){
     cats: { who: (x.cats && x.cats.who) || [], where: (x.cats && x.cats.where) || [], when: (x.cats && x.cats.when) || [] },
     catNames: { who: nm("who", "누구와?"), where: nm("where", "어디서?"), when: nm("when", "언제?") },
     pos: Object.fromEntries(["who", "where", "when"].map(k => [k, x.catPos && x.catPos[k] === "before" ? "before" : "after"])),
-    catKo: { who: (x.catKo && x.catKo.who) || [], where: (x.catKo && x.catKo.where) || [], when: (x.catKo && x.catKo.when) || [] } };
+    catKo: { who: (x.catKo && x.catKo.who) || [], where: (x.catKo && x.catKo.where) || [], when: (x.catKo && x.catKo.when) || [] },
+    catWords: { who: (x.catWords && x.catWords.who) || [], where: (x.catWords && x.catWords.where) || [], when: (x.catWords && x.catWords.when) || [] } };
 }
 async function findExpr(b){
   if(b.unitId === UNIT_ID){ const e = EXPR.find(x => x.id === b.exprId); if(e) return e; }
@@ -768,7 +775,7 @@ document.addEventListener("click", ev => {
   if(a === "toLevel") go("level");
   if(a === "toBuild"){ S.hide = 0; go("build"); }
   if((a === "pickWord" || a === "openWord" || a === "addWord") && S.grow){ S.hint = "다시 키우기에서는 단어를 그대로 둬요. " + LOCK_MSG; render(); return; }
-  if(a === "pickWord"){ S.word = b.dataset.val; S.hint = ""; speak(S.word); render(); }
+  if(a === "pickWord"){ S.word = b.dataset.val; S.hint = ""; dropUnfit(); speak(S.word); render(); }
   if(a === "pickChunk"){ applyChunk(b.dataset.cat, b.dataset.val); render(); }
   if(a === "openWord"){ S.openWord = !S.openWord; S.openCat = null; render(); if(S.openWord){ const i = $("#customWord"); if(i) i.focus(); } }
   if(a === "addWord"){
