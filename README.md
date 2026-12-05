@@ -550,3 +550,14 @@ chunk 칸이 하나씩만 있어서 3단계(chunk 2개)는 고를 수 없습니�
 
 - 가족 단어: mom, dad, sister, brother, grandma, grandpa
 - She is / She's 는 mom, sister, grandma에만, He is / He's 는 dad, brother, grandpa에만 나와요.
+
+## 3학년 11. It's Snowing (예시 단원)
+
+| 단계 | 예 |
+|---|---|
+| 1단계 | snowing |
+| 2단계 | It's snowing. |
+| 3단계 | It's snowing in Seoul. |
+
+- 날씨 단어: sunny, cloudy, windy, raining, snowing, hot, cold
+- 장소(12개): Seoul, Busan, Jeju, Korea, Tokyo, Beijing, New York, London, Paris, Sydney, Canada, Egypt

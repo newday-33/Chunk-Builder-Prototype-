@@ -356,6 +356,10 @@ const EXAMPLE_SWIM = [
 const EXAMPLE_MOM = [
   { pre:"", phrase:true, ko:"나의 ~예요 (가족)", pic:"👪", end:".", words:[["mom","엄마","👩"],["dad","아빠","👨"],["sister","언니·누나·여동생","👧"],["brother","형·오빠·남동생","👦"],["grandma","할머니","👵"],["grandpa","할아버지","👴"]], cats:{ who:["누구야?","She is = 그녀는 ~예요 @ mom, sister, grandma\nShe's = 그녀는 ~예요 @ mom, sister, grandma\nHe is = 그는 ~예요 @ dad, brother, grandpa\nHe's = 그는 ~예요 @ dad, brother, grandpa","before"], where:["my","my = 나의","before"], when:["",""] } }
 ];
+// 3학년 11. It's Snowing — snowing → It's snowing. → It's snowing in Seoul.
+const EXAMPLE_SNOW = [
+  { pre:"", phrase:true, ko:"~ (날씨)", pic:"⛄", end:".", words:[["sunny","맑아요","☀️"],["cloudy","흐려요","☁️"],["windy","바람이 불어요","🌬️"],["raining","비가 와요","🌧️"],["snowing","눈이 와요","❄️"],["hot","더워요","🥵"],["cold","추워요","🥶"]], cats:{ who:["날씨 문장","It's = 날씨가 ~","before"], where:["",""], when:["어디에서?","in Seoul = 서울에\nin Busan = 부산에\nin Jeju = 제주에\nin Korea = 한국에\nin Tokyo = 도쿄에\nin Beijing = 베이징에\nin New York = 뉴욕에\nin London = 런던에\nin Paris = 파리에\nin Sydney = 시드니에\nin Canada = 캐나다에\nin Egypt = 이집트에","after"] } }
+];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
   { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME },
@@ -387,7 +391,8 @@ const PRESETS = [
   { id:"dog", label:"3학년 7. Is It a Dog? (단계형: dog → a dog → It's a dog. / It's not a dog.)", title:"7. Is It a Dog?", list:EXAMPLE_DOG },
   { id:"pencil", label:"3학년 8. Do You Have a Pencil? (단계형: pencil → one pencil → I have one pencil.)", title:"8. Do You Have a Pencil?", list:EXAMPLE_PENCIL },
   { id:"swim", label:"3학년 9. Can You Swim? (단계형: run → I can run. → I can run and jump.)", title:"9. Can You Swim?", list:EXAMPLE_SWIM },
-  { id:"mom", label:"3학년 10. She's My Mom (단계형: mom → my mom → She is my mom.)", title:"10. She's My Mom", list:EXAMPLE_MOM }
+  { id:"mom", label:"3학년 10. She's My Mom (단계형: mom → my mom → She is my mom.)", title:"10. She's My Mom", list:EXAMPLE_MOM },
+  { id:"snow", label:"3학년 11. It's Snowing (단계형: snowing → It's snowing. → It's snowing in Seoul.)", title:"11. It's Snowing", list:EXAMPLE_SNOW }
 ];
 function exampleExprs(list = EXAMPLE){
   return list.map(x => ({ pre:x.pre || "", post:x.post || "", phrase:x.phrase ? "1" : "", ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),
