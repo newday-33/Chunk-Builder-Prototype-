@@ -488,3 +488,18 @@ chunk 칸이 하나씩만 있어서 3단계(chunk 2개)는 고를 수 없습니�
 - 편집기의 chunk 줄 끝에 **"@ 단어"**를 붙이면 그 단어를 골랐을 때만 나옵니다. 예: `strawberry = 딸기 @ cake`, `cheese = 치즈 @ pizza, cake`
 - 학생이 단어를 바꾸면 그 단어와 안 맞는 chunk는 자동으로 빠집니다. 단어를 고르기 전에는 "먼저 단어를 고르면 어울리는 말이 나와요"가 보입니다.
 - chunk 칸의 보기는 최대 12개까지 넣을 수 있습니다.
+
+## 3학년 6. What Color Is It? (예시 단원)
+
+선생님 화면 → 단원 관리 → 3학년 6단원 → 예시 단원 **"3학년 6. What Color Is It?"** → 불러오기 → 저장.
+
+| 단계 | 학생이 만드는 말 | 예 |
+|---|---|---|
+| 1단계 | 색깔 단어 | red |
+| 2단계 | 주어 is + 색깔 (문장: 대문자·마침표 검사) | It is red. / The ball is blue. |
+| 3단계 | + and 색깔 | It is red and blue. |
+
+- 색깔 단어: red, orange, yellow, green, blue, white, black
+- 주어 is: It is, The ball is, My bag is, The car is, My pencil is
+- and 색깔은 고른 색과 같은 색은 나오지 않아요 (red를 고르면 and red는 숨김).
+- 단계형 문장은 이제 **단어 앞 칸이 모두 채워지면** 완성된 문장으로 보고 대문자·마침표를 검사해요. 단어 뒤에 붙는 칸(and 색깔)은 더 붙이는 말이에요.

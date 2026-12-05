@@ -117,6 +117,9 @@ export const CHUNK_KO = {
   // 3학년 5단원 (음식 앞 꾸밈말)
   "cheese": "치즈", "potato": "감자", "bulgogi": "불고기", "strawberry": "딸기", "chocolate": "초콜릿", "fruit": "과일",
   "chicken": "치킨", "fried": "튀긴", "grilled": "구운", "spicy": "매운", "beef": "소고기",
+  // 3학년 6단원 (색깔)
+  "it is": "그것은", "the ball is": "그 공은", "my bag is": "내 가방은", "the car is": "그 자동차는", "my pencil is": "내 연필은",
+  "and red": "그리고 빨간색", "and orange": "그리고 주황색", "and yellow": "그리고 노란색", "and green": "그리고 초록색", "and blue": "그리고 파란색", "and white": "그리고 하얀색", "and black": "그리고 검은색",
   // and로 늘리기 (그리고 … → 문장 뒤에)
   "and read books": "그리고 책을 읽을 거예요", "and watch movies": "그리고 영화를 볼 거예요",
   "and have a party": "그리고 파티도 할 수 있어요", "and play games": "그리고 게임도 할 수 있어요",

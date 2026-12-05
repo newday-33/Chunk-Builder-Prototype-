@@ -365,7 +365,8 @@ function stepKeys(e){
 }
 function levelKeys(e, level){ return e.phrase ? stepKeys(e).slice(0, Math.max(0, level - 1)) : catKeys(e); }
 // 단계형은 모든 칸을 채운 문장일 때만 대문자·문장부호
-function isFull(e, picks){ return !e.phrase || stepKeys(e).every(k => picks[k]); }
+function isFull(e, picks){ return !e.phrase || stepKeys(e).filter(k => isBefore(e, k)).every(k => picks[k]); }
+function firstFit(e, k, word){ const l = e.cats[k] || []; const i = l.findIndex((c, j) => fitsWord(e, k, j, word)); return i >= 0 ? l[i] : (l[0] || "…"); }
 function compose(e, word, picks){
   const b = CAT_ORDER.filter(k => picks[k] && isBefore(e, k)).map(k => picks[k]);
   const a = CAT_ORDER.filter(k => picks[k] && !isBefore(e, k)).map(k => picks[k]);
@@ -403,16 +404,16 @@ function viewHome(){
     <div class="card expr">
       <span class="pic" aria-hidden="true">${e.pic}</span>
       <button type="button" data-act="pickExpr" data-id="${e.id}" style="flex:1;background:none;border:none;text-align:left;padding:0;min-height:60px">
-        <div class="en">${esc(compose(e, e.words[0].w, e.phrase ? Object.fromEntries(stepKeys(e).map(k => [k, e.cats[k][0]])) : {}))}</div>
+        <div class="en">${esc(compose(e, e.words[0].w, e.phrase ? Object.fromEntries(stepKeys(e).map(k => [k, firstFit(e, k, e.words[0].w)])) : {}))}</div>
         <div class="ko">${esc(homeKo(e))}</div>
       </button>
-      <button type="button" class="say" data-say="${esc(compose(e, e.words[0].w, e.phrase ? Object.fromEntries(stepKeys(e).map(k => [k, e.cats[k][0]])) : {}))}" aria-label="듣기">🔊</button>
+      <button type="button" class="say" data-say="${esc(compose(e, e.words[0].w, e.phrase ? Object.fromEntries(stepKeys(e).map(k => [k, firstFit(e, k, e.words[0].w)])) : {}))}" aria-label="듣기">🔊</button>
     </div>`).join("")}</div>`;
 }
 function catKeys(e){ return CAT_ORDER.filter(k => ((e.cats[k] || []).length > 0) || (e.catNames && e.catNames[k])); }
 function viewLevel(){
   const e = E(); const ks = catKeys(e);
-  const first = k => (e.cats[k] || [])[0] || "…";
+  const first = k => firstFit(e, k, e.words[0].w);
   const order = e.phrase ? stepKeys(e) : ks;
   const p1 = {}, p2 = {}; if(order[0]){ p1[order[0]] = first(order[0]); p2[order[0]] = first(order[0]); } if(order[1]) p2[order[1]] = first(order[1]);
   const ex = [compose(e, "____", {}), compose(e, e.words[0].w, p1), compose(e, e.words[0].w, p2)];

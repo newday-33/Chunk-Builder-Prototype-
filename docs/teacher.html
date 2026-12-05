@@ -335,6 +335,11 @@ const EXAMPLE_PIZZA = [
   { pre:"I like", ko:"~을 좋아해요", pic:"😋", end:".", words:FOOD_WORDS, cats:{ who:["어떤 음식?",FOOD_MODS,"before"], where:["",""], when:["",""] } },
   { pre:"I don't like", ko:"~을 좋아하지 않아요", pic:"🙅", end:".", words:FOOD_WORDS, cats:{ who:["어떤 음식?",FOOD_MODS,"before"], where:["",""], when:["",""] } }
 ];
+// 3학년 6단원: red → It is red. → It is red and blue. (단계형, and 색깔은 같은 색 제외)
+const EXAMPLE_COLOR = [
+  { pre:"", phrase:true, ko:"~이에요 (색깔)", pic:"🎨", end:".", words:[["red","빨간색","🔴"], ["orange","주황색","🟠"], ["yellow","노란색","🟡"], ["green","초록색","🟢"], ["blue","파란색","🔵"], ["white","하얀색","⚪"], ["black","검은색","⚫"]],
+    cats:{ who:["누가?", "It is = 그것은\nThe ball is = 그 공은\nMy bag is = 내 가방은\nThe car is = 그 자동차는\nMy pencil is = 내 연필은", "before"], where:["",""], when:["and 색깔", "and red = 그리고 빨간색 @ orange, yellow, green, blue, white, black\nand orange = 그리고 주황색 @ red, yellow, green, blue, white, black\nand yellow = 그리고 노란색 @ red, orange, green, blue, white, black\nand green = 그리고 초록색 @ red, orange, yellow, blue, white, black\nand blue = 그리고 파란색 @ red, orange, yellow, green, white, black\nand white = 그리고 하얀색 @ red, orange, yellow, green, blue, black\nand black = 그리고 검은색 @ red, orange, yellow, green, blue, white", "after"] } }
+];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
   { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME },
@@ -361,7 +366,8 @@ const PRESETS = [
   { id:"this", label:"3학년 2. What's This? (단계형: bag → a bag → It's a bag.)", title:"2. What's This?", list:EXAMPLE_THIS },
   { id:"sit", label:"3학년 3. Sit Down, Please (명령문 + chunk 1개)", title:"3. Sit Down, Please", list:EXAMPLE_SIT },
   { id:"melon", label:"3학년 4. How Many Melons? (단계형: apples → two apples → I have two apples.)", title:"4. How Many Melons?", list:EXAMPLE_MELON },
-  { id:"pizza", label:"3학년 5. I Like Pizza (음식 앞에 꾸밈말 1개)", title:"5. I Like Pizza", list:EXAMPLE_PIZZA }
+  { id:"pizza", label:"3학년 5. I Like Pizza (음식 앞에 꾸밈말 1개)", title:"5. I Like Pizza", list:EXAMPLE_PIZZA },
+  { id:"color", label:"3학년 6. What Color Is It? (단계형: red → It is red. → It is red and blue.)", title:"6. What Color Is It?", list:EXAMPLE_COLOR }
 ];
 function exampleExprs(list = EXAMPLE){
   return list.map(x => ({ pre:x.pre || "", post:x.post || "", phrase:x.phrase ? "1" : "", ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),
