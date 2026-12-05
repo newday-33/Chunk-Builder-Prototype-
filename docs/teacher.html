@@ -249,7 +249,7 @@ const EXAMPLE_COLD = [
   { pre:"Don't eat", ko:"~을 먹지 마 (배·이)", pic:"🚫", end:".", words:[["ice cream","아이스크림","🍦"],["candy","사탕","🍬"],["cold food","차가운 음식","🧊"],["spicy food","매운 음식","🌶️"]], cats:{ who:["언제?","today\nfor a few days"], where:["그리고 (and)","and brush your teeth\nand drink warm water\nand get some rest"], when:["",""] } },
   { pre:"Wear a", ko:"~을 착용해 (콧물·감기)", pic:"😷", end:".", words:[["mask","마스크","😷"],["warm jacket","따뜻한 겉옷","🧥"],["hat","모자","🧢"],["scarf","목도리","🧣"]], cats:{ who:["어디서?","at school\noutside"], where:["그리고 (and)","and wash your hands\nand drink warm water\nand get some rest"], when:["",""] } }
 ];
-// 10. Where Is the Bookstore? (학교 행사·기념일) — You can + 그날 할 수 있는 일
+// 6학년 3. When Is Your Birthday? (학교 행사·기념일) — You can + 그날 할 수 있는 일
 const EXAMPLE_EVENTS = [
   { pre:"You can", ko:"~ 수 있어요 (과학의 날)", pic:"🔬", end:".", words:[["do experiments","실험을 하다","🧪"],["make slime","슬라임을 만들다","🟢"],["launch water rockets","물 로켓을 쏘다","🚀"],["look through a microscope","현미경을 보다","🔬"]], cats:{ who:["언제·어디서?","on science day\nin the science room"], where:["누구와?","with your classmates\nwith your team"], when:["그리고 (and)","and win a prize\nand take pictures"] } },
   { pre:"You can", ko:"~ 수 있어요 (학교 장터)", pic:"🛍️", end:".", words:[["sell old toys","안 쓰는 장난감을 팔다","🧸"],["buy snacks","간식을 사다","🍪"],["buy used books","헌책을 사다","📚"],["open a shop","가게를 차리다","🏪"]], cats:{ who:["언제·어디서?","on school market day\nin the schoolyard"], where:["누구와?","with your friends\nwith your classmates"], when:["그리고 (and)","and save money\nand make new friends"] } },
@@ -274,7 +274,7 @@ const PRESETS = [
   { id:"grade6-1", label:"6학년 1. What Grade Are You In? (5학년 8단원과 같은 표현)", title:"1. What Grade Are You In?", list:EXAMPLE_LIKE },
   { id:"cold", label:"6학년 2. I Have a Cold (할 수 없는 것·친구의 조언 7문장)", title:"2. I Have a Cold", list:EXAMPLE_COLD },
   { id:"town", label:"10. Where Is the Bookstore? (마을 장소에서 할 수 있는 일 6문장)", title:"10. Where Is the Bookstore?", list:EXAMPLE_TOWN },
-  { id:"events", label:"10. Where Is the Bookstore? (학교 행사·기념일에 할 수 있는 일 7문장)", title:"10. Where Is the Bookstore?", list:EXAMPLE_EVENTS }
+  { id:"events", label:"6학년 3. When Is Your Birthday? (학교 행사·기념일에 할 수 있는 일 7문장)", title:"3. When Is Your Birthday?", list:EXAMPLE_EVENTS }
 ];
 function exampleExprs(list = EXAMPLE){
   return list.map(x => ({ pre:x.pre, post:x.post || "", ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),
