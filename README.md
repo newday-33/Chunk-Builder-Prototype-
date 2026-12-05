@@ -343,3 +343,18 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 | 👓 He is wearing ___. (복수) | **glasses**, sneakers, jeans, shorts | and a cap, and a jacket, and gloves, and a watch | and he is wearing a hat, too / a scarf, too / a backpack, too |
 
 예: She is wearing a dress **and a necklace**. / He is wearing jeans **and gloves** **and he is wearing a hat, too**.
+
+## 예시 단원: 6학년 5. I'm Going to Meet My Friends
+
+**📚 단원 관리 → 6학년 → Lesson 5 → 예시 단원 "6학년 5. I'm Going to Meet My Friends" → 예시 불러오기 → 저장**
+
+| 주요표현 | 단어(빈칸) | 첫 번째 chunk | 두 번째 chunk | 세 번째 chunk |
+| --- | --- | --- | --- | --- |
+| 👫 I'm going to meet ___. | **my friends**, my cousins, my grandparents, my best friend | 어디서? at the park, at the library | 언제? this Saturday, after school | 그리고 (and) and play games, and have lunch |
+| 💇 I'm going to get ___. | **a haircut**, new shoes, a present, new glasses | 누구와? with my mom, with my dad | 언제? this weekend, tomorrow | 그리고 (and) and go shopping, and have lunch |
+| 📝 I'm going to study ___. | **for the test**, math, English, science | 누구와? with my friend, by myself | 어디서? at the library, at home | 언제? tonight, every day |
+| 👜 I'm going to make ___. | **a reusable bag**, a birthday card, cookies, a poster | 누구를 위해? for my mom, for my friend | 어디서? at home, in art class | 언제? this weekend, tomorrow |
+| ⚾ I'm going to watch ___. | **a baseball game**, a movie, a soccer game, a magic show | 누구와? with my dad, with my family | 어디서? on TV, at home | 언제? tonight, this Sunday |
+| 🔬 I'm going to do ___. | **my science project**, my homework, my art project, the dishes | 누구와? with my friends, with my sister | 어디서? at home, at the library | 언제? tonight, this weekend |
+
+- 편집기의 chunk 줄에 "영어 = 한국어"를 적어 두면 그 단원에서만 쓰는 뜻이 됩니다(예: `and play games = 그리고 게임도 할 거예요`).

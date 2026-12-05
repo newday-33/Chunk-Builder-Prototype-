@@ -264,6 +264,15 @@ const EXAMPLE_WEAR = [
   { pre:"She is wearing a", ko:"그녀는 ~을 착용하고 있어요", pic:"👗", end:".", words:[["skirt","치마","👗"],["dress","원피스","👗"],["cap","모자","🧢"],["sweater","스웨터","🧶"]], cats:{ who:["and + 명사","and a scarf\nand a necklace\nand a belt\nand a watch"], where:["and ~, too","and she is wearing boots, too\nand she is wearing glasses, too\nand she is wearing earrings, too"], when:["",""] } },
   { pre:"He is wearing", ko:"그는 ~을 착용하고 있어요", pic:"👓", end:".", words:[["glasses","안경","👓"],["sneakers","운동화","👟"],["jeans","청바지","👖"],["shorts","반바지","🩳"]], cats:{ who:["and + 명사","and a cap\nand a jacket\nand gloves\nand a watch"], where:["and ~, too","and he is wearing a hat, too\nand he is wearing a scarf, too\nand he is wearing a backpack, too"], when:["",""] } }
 ];
+// 6학년 5. I'm Going to Meet My Friends — 동사별 계획
+const EXAMPLE_PLAN = [
+  { pre:"I'm going to meet", ko:"~을 만날 거예요", pic:"👫", end:".", words:[["my friends","친구들","👫"],["my cousins","사촌들","🧒"],["my grandparents","조부모님","👵"],["my best friend","가장 친한 친구","🤝"]], cats:{ who:["어디서?","at the park\nat the library"], where:["언제?","this Saturday\nafter school"], when:["그리고 (and)","and play games=그리고 게임도 할 거예요\nand have lunch"] } },
+  { pre:"I'm going to get", ko:"~을 받을 거예요", pic:"💇", end:".", words:[["a haircut","이발","💇"],["new shoes","새 신발","👟"],["a present","선물","🎁"],["new glasses","새 안경","👓"]], cats:{ who:["누구와?","with my mom\nwith my dad"], where:["언제?","this weekend\ntomorrow"], when:["그리고 (and)","and go shopping\nand have lunch"] } },
+  { pre:"I'm going to study", ko:"~ 공부를 할 거예요", pic:"📝", end:".", words:[["for the test","시험","📝"],["math","수학","➗"],["English","영어","🔤"],["science","과학","🔬"]], cats:{ who:["누구와?","with my friend\nby myself"], where:["어디서?","at the library\nat home"], when:["언제?","tonight\nevery day"] } },
+  { pre:"I'm going to make", ko:"~을 만들 거예요", pic:"👜", end:".", words:[["a reusable bag","재사용 가방","👜"],["a birthday card","생일 카드","💌"],["cookies","쿠키","🍪"],["a poster","포스터","🖼️"]], cats:{ who:["누구를 위해?","for my mom\nfor my friend"], where:["어디서?","at home\nin art class"], when:["언제?","this weekend\ntomorrow"] } },
+  { pre:"I'm going to watch", ko:"~을 볼 거예요", pic:"⚾", end:".", words:[["a baseball game","야구 경기","⚾"],["a movie","영화","🎬"],["a soccer game","축구 경기","⚽"],["a magic show","마술 쇼","🎩"]], cats:{ who:["누구와?","with my dad\nwith my family"], where:["어디서?","on TV\nat home"], when:["언제?","tonight\nthis Sunday"] } },
+  { pre:"I'm going to do", ko:"~을 할 거예요", pic:"🔬", end:".", words:[["my science project","과학 프로젝트","🔬"],["my homework","숙제","📚"],["my art project","미술 프로젝트","🎨"],["the dishes","설거지","🍽️"]], cats:{ who:["누구와?","with my friends\nwith my sister"], where:["어디서?","at home\nat the library"], when:["언제?","tonight\nthis weekend"] } }
+];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
   { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME },
@@ -280,7 +289,8 @@ const PRESETS = [
   { id:"cold", label:"6학년 2. I Have a Cold (할 수 없는 것·친구의 조언 7문장)", title:"2. I Have a Cold", list:EXAMPLE_COLD },
   { id:"town", label:"10. Where Is the Bookstore? (마을 장소에서 할 수 있는 일 6문장)", title:"10. Where Is the Bookstore?", list:EXAMPLE_TOWN },
   { id:"events", label:"6학년 3. When Is Your Birthday? (학교 행사·기념일에 할 수 있는 일 7문장)", title:"3. When Is Your Birthday?", list:EXAMPLE_EVENTS },
-  { id:"wear", label:"6학년 4. She Has Short Curly Hair (옷차림: 단수·복수 2문장)", title:"4. She Has Short Curly Hair", list:EXAMPLE_WEAR }
+  { id:"wear", label:"6학년 4. She Has Short Curly Hair (옷차림: 단수·복수 2문장)", title:"4. She Has Short Curly Hair", list:EXAMPLE_WEAR },
+  { id:"plan", label:"6학년 5. I'm Going to Meet My Friends (동사별 계획 6문장)", title:"5. I'm Going to Meet My Friends", list:EXAMPLE_PLAN }
 ];
 function exampleExprs(list = EXAMPLE){
   return list.map(x => ({ pre:x.pre, post:x.post || "", ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),
@@ -297,7 +307,7 @@ function toEditor(grade, lesson, u){
 }
 const Q_START = /^(can|could|may|do|does|did|are|is|was|were|will|would|shall|should|what|where|when|who|whose|which|why|how)\b/i;
 // chunk 한 줄 = "영어 = 한국어" (한국어는 비어 있으면 기본 뜻 목록에서 채움)
-function withKo(list, kos){ return list.map((en, i) => { const ko = kos[i] || CHUNK_KO[String(en).toLowerCase()] || ""; return ko ? `${en} = ${ko}` : en; }).join("\n"); }
+function withKo(list, kos){ return list.map((en, i) => { if(String(en).includes("=")) return String(en).replace(/\s*=\s*/, " = "); const ko = kos[i] || CHUNK_KO[String(en).toLowerCase()] || ""; return ko ? `${en} = ${ko}` : en; }).join("\n"); }
 const enClean = v => String(v || "").replace(/\s+/g, " ").trim();
 function fromEditor(){
   const u = V.unit; const problems = [];

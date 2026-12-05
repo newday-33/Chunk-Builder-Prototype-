@@ -85,6 +85,9 @@ export const CHUNK_KO = {
   "and she is wearing boots, too": "그리고 부츠도 신고 있어요", "and she is wearing glasses, too": "그리고 안경도 쓰고 있어요",
   "and she is wearing earrings, too": "그리고 귀걸이도 하고 있어요", "and he is wearing a hat, too": "그리고 모자도 쓰고 있어요",
   "and he is wearing a scarf, too": "그리고 목도리도 하고 있어요", "and he is wearing a backpack, too": "그리고 가방도 메고 있어요",
+  // 계획 (6학년 5단원)
+  "this saturday": "이번 토요일에", "tomorrow": "내일", "and have lunch": "그리고 점심도 먹을 거예요", "and go shopping": "그리고 쇼핑도 할 거예요",
+  "for my mom": "엄마를 위해", "for my friend": "친구를 위해", "in art class": "미술 시간에", "on tv": "TV로",
   // and로 늘리기 (그리고 … → 문장 뒤에)
   "and read books": "그리고 책을 읽을 거예요", "and watch movies": "그리고 영화를 볼 거예요",
   "and have a party": "그리고 파티도 할 수 있어요", "and play games": "그리고 게임도 할 수 있어요",
