@@ -1,0 +1,75 @@
+// chunk의 한국어 뜻 (말하기 연습 화면에서 문장의 한국어 뜻을 만들 때 씀)
+// 단원 편집기에서 "영어 = 한국어"로 적은 뜻이 있으면 그것이 먼저 쓰이고, 없으면 이 목록을 씀.
+// "그리고"로 시작하는 뜻은 문장 뒤에 이어 붙고, 나머지는 문장 앞에 붙음.
+export const CHUNK_KO = {
+  // 누구와
+  "with my family": "가족과 함께", "with my friends": "친구들과 함께", "with my friend": "친구와 함께",
+  "with my brother": "형(남동생)과 함께", "with my sister": "언니(여동생)와 함께", "with my little brother": "남동생과 함께",
+  "with my grandma": "할머니와 함께", "with my grandparents": "조부모님과 함께", "with my mom": "엄마와 함께", "with mom": "엄마와 함께",
+  "with my dad": "아빠와 함께", "with my parents": "부모님과 함께", "with my classmates": "반 친구들과 함께",
+  "with my cousin": "사촌과 함께", "with my cousins": "사촌들과 함께", "with my best friend": "가장 친한 친구와 함께",
+  "with my teacher": "선생님과 함께", "with my team": "우리 팀과 함께", "with my dog": "강아지와 함께",
+  "with my teddy bear": "곰 인형과 함께", "with my alarm": "알람 소리에", "by myself": "혼자서",
+  "with our family": "우리 가족과 함께", "with our friends": "우리 친구들과 함께", "with our classmates": "우리 반 친구들과 함께",
+  "with our cousins": "사촌들과 함께", "with our teacher": "선생님과 함께",
+  "with your friends": "친구들과 함께", "with your family": "가족과 함께", "with your classmates": "반 친구들과 함께",
+  "with your mom": "엄마와 함께", "with your dad": "아빠와 함께", "with you": "너와 함께",
+  "with other teachers": "다른 선생님들과 함께", "with famous cooks": "유명한 요리사들과 함께", "with volunteers": "자원봉사자들과 함께",
+  "with great players": "훌륭한 선수들과 함께", "with scientists": "과학자들과 함께",
+  // 어떻게
+  "by bus": "버스를 타고", "by car": "차를 타고", "by subway": "지하철을 타고", "on foot": "걸어서",
+  "gently": "살살", "with one finger": "손가락 하나로",
+  "with milk": "우유와 함께", "with juice": "주스와 함께",
+  // 어디서
+  "at the park": "공원에서", "in the park": "공원에서", "at the big park": "큰 공원에서", "at school": "학교에서", "at a school": "학교에서",
+  "at a restaurant": "식당에서", "at home": "집에서", "at the mall": "쇼핑몰에서", "in busan": "부산에서",
+  "in the countryside": "시골에서", "in my room": "내 방에서", "in the cafeteria": "급식실에서", "at the library": "도서관에서",
+  "in the library": "도서관에서", "at the school library": "학교 도서관에서", "at my grandma's house": "할머니 댁에서",
+  "online": "온라인으로", "in pyeongchang": "평창에서", "near my house": "우리 집 근처에서", "to jeju island": "제주도로",
+  "to the beach": "바닷가로", "at the community center": "주민 센터에서", "in class": "수업 시간에", "in the gym": "체육관에서",
+  "in the science club": "과학 동아리에서", "in my hometown": "우리 고향에서", "in a big hotel": "큰 호텔에서",
+  "at a big company": "큰 회사에서", "in korea": "한국에서", "at an animal hospital": "동물 병원에서", "in my town": "우리 동네에서",
+  "in a big stadium": "큰 경기장에서", "in europe": "유럽에서", "in a robot lab": "로봇 연구소에서",
+  "in the mountains": "산에서", "on the mountain": "산에서", "by the river": "강가에서", "at the beach": "바닷가에서",
+  "in the pool": "수영장에서", "at the ski resort": "스키장에서", "at the market": "시장에서", "here": "여기서",
+  "in the museum": "박물관에서", "in the classroom": "교실에서", "in the kitchen": "부엌에서",
+  "at the bookstore": "서점에서", "at the bookstore near the school": "학교 근처 서점에서", "at the bakery": "빵집에서",
+  "at the bakery near your house": "너희 집 근처 빵집에서", "at the supermarket": "마트에서", "at the big supermarket": "큰 마트에서",
+  "at the hospital": "병원에서", "at the hospital near your house": "너희 집 근처 병원에서",
+  // 위치 (어디에)
+  "on it": "그 위에", "on the cap": "뚜껑에", "on the bed": "침대 위에", "on the desk": "책상 위에", "in the box": "상자 안에",
+  "under the bed": "침대 밑에", "on the shelf": "선반 위에",
+  // 언제
+  "last weekend": "지난 주말에", "on saturday": "토요일에", "after school": "방과 후에", "yesterday": "어제", "last night": "어젯밤에",
+  "for lunch": "점심으로", "on sunday": "일요일에", "on sundays": "일요일마다", "on chuseok": "추석에", "every day": "매일",
+  "on school days": "학교 가는 날에", "on weekdays": "평일에", "after dinner": "저녁 먹고 나서", "every night": "매일 밤",
+  "on school nights": "학교 가기 전날 밤에", "this winter": "이번 겨울에", "during the vacation": "방학 동안", "this weekend": "이번 주말에",
+  "next saturday": "다음 주 토요일에", "all day": "하루 종일", "during the holidays": "휴일 동안", "in january": "1월에",
+  "next month": "다음 달에", "every saturday": "토요일마다", "on weekends": "주말마다", "in my free time": "쉬는 시간에",
+  "every morning": "매일 아침", "before bed": "자기 전에", "tomorrow morning": "내일 아침에", "this sunday": "이번 일요일에",
+  "this summer": "이번 여름에", "this afternoon": "오늘 오후에", "this evening": "오늘 저녁에", "now": "지금",
+  "after lunch": "점심 먹고 나서", "during break": "쉬는 시간에", "these days": "요즘", "for breakfast": "아침으로", "for a snack": "간식으로",
+  // 얼마나
+  "for a minute": "잠깐", "for a while": "한동안", "for a second": "잠깐만", "just once": "딱 한 번만", "for today": "오늘 하루",
+  // 누구를 위해 / 무엇을 위해 / 왜
+  "for young children": "어린아이들을 위해", "for kids in other countries": "다른 나라 아이들을 위해", "for my family": "우리 가족을 위해",
+  "for hungry people": "배고픈 사람들을 위해", "for everyone": "모두를 위해", "for the earth": "지구를 위해",
+  "for a better world": "더 좋은 세상을 위해", "for the future": "미래를 위해", "for korea": "우리나라를 위해", "for my fans": "팬들을 위해",
+  "for old people": "어르신들을 위해", "to write my name": "내 이름을 쓰려고", "to do my homework": "숙제를 하려고",
+  // 무엇을
+  "of this": "이것의", "of you": "너의",
+  // 단어 앞 꾸밈말 (크기·색·수)
+  "big": "큰", "small": "작은", "little": "작은", "long": "긴", "short": "짧은", "new": "새", "old": "오래된",
+  "red": "빨간", "blue": "파란", "pink": "분홍색", "yellow": "노란", "brown": "갈색", "black": "검은",
+  "two": "두 개의", "three": "세 개의", "many": "많은", "some": "몇몇",
+  // and로 늘리기 (그리고 … → 문장 뒤에)
+  "and read books": "그리고 책을 읽을 거예요", "and watch movies": "그리고 영화를 볼 거예요",
+  "and have a party": "그리고 파티도 할 수 있어요", "and play games": "그리고 게임도 할 수 있어요",
+  "and eggs": "달걀도 넣어서", "and butter": "버터도 넣어서",
+  "and stars": "그리고 별 무늬도 있어요", "and my name on it": "그리고 내 이름도 쓰여 있어요",
+  "and buy pens": "그리고 펜도 살 수 있어요", "and look around": "그리고 둘러볼 수도 있어요",
+  "and do your homework": "그리고 숙제도 할 수 있어요", "and have a picnic": "그리고 소풍도 할 수 있어요",
+  "and drink milk": "그리고 우유도 마실 수 있어요", "and drink juice": "그리고 주스도 마실 수 있어요",
+  "and buy ice cream": "그리고 아이스크림도 살 수 있어요", "and buy some juice": "그리고 주스도 살 수 있어요",
+  "and feel better": "그리고 몸이 나아질 수 있어요", "and get some medicine": "그리고 약도 받을 수 있어요"
+};

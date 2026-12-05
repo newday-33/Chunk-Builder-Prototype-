@@ -130,6 +130,8 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(28px,5vw,40px);lin
 @keyframes pop{from{transform:scale(.6);opacity:0}to{opacity:1}}
 .hidden-piece{display:inline-block;border-bottom:4px solid var(--muted);color:transparent;user-select:none;border-radius:2px}
 .status{font-weight:700;color:var(--primary);font-size:16px}
+.kosen{margin:10px 0 0;font-size:18px;color:var(--ink);background:var(--ground);border-radius:12px;padding:8px 12px;display:inline-block}
+.kosen .kl{font-size:13px;color:var(--muted);margin-right:6px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{min-height:48px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-size:16px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
 .btn.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-ink);font-weight:700}
@@ -221,6 +223,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, addDoc, collection, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig, ALLOWED_DOMAIN } from "./firebase-config.js";
+import { CHUNK_KO } from "./chunk-ko.js";
 const fbApp = initializeApp(firebaseConfig);
 const auth = getAuth(fbApp);
 const db = getFirestore(fbApp);
@@ -311,6 +314,61 @@ function pieces(){
   CAT_ORDER.forEach(k => { if(S.chunks[k] && !isBefore(e, k)) out.push({ cls:"tape "+k, cat:k, text:S.chunks[k] }); });
   return out;
 }
+/* ---------- 문장의 한국어 뜻 ---------- */
+// 받침: 0 없음, 8 ㄹ, 그 밖 있음, -1 한글 아님
+function batchim(ch){ const c = (ch || "").charCodeAt(0) - 0xAC00; return c >= 0 && c <= 11171 ? c % 28 : -1; }
+const DIGIT_BATCHIM = { "0":1, "1":8, "2":0, "3":1, "4":0, "5":0, "6":1, "7":8, "8":8, "9":0 };
+function lastBatchim(word){
+  const w = String(word).trim(); const ch = w.slice(-1);
+  if(/[0-9]/.test(ch)) return DIGIT_BATCHIM[ch];
+  return batchim(ch);
+}
+// 빈칸(~)에 단어를 넣고 조사(을/를, 이/가, 은/는, 와/과, 으로/로)를 맞춤
+function fillKo(tpl, word){
+  const t = tpl.replace(/\s*\([^)]*\)\s*$/, "");
+  const i = t.indexOf("~"); if(i < 0) return "";
+  const before = t.slice(0, i); let after = t.slice(i + 1);
+  for(const pp of ["에서", "에"]) if(after.startsWith(pp) && word.endsWith(pp)){ after = after.slice(pp.length); break; }
+  if(/^ 수/.test(after) && /다$/.test(word)){ // ~ 수 있어요: 사다 → 살, 읽다 → 읽을
+    const stem = word.slice(0, -1); const b = batchim(stem.slice(-1));
+    word = b === 0 ? stem.slice(0, -1) + String.fromCharCode(stem.charCodeAt(stem.length - 1) + 8) : b === 8 ? stem : stem + "을";
+  }
+  const b = lastBatchim(word);
+  const pairs = [["으로", "로"], ["을", "를"], ["이", "가"], ["은", "는"], ["과", "와"]];
+  for(const [hard, soft] of pairs){
+    const has = after.startsWith(hard) ? hard : after.startsWith(soft) ? soft : null;
+    if(!has) continue;
+    const pick = b < 0 ? `${hard}(${soft})` : hard === "으로" ? (b === 0 || b === 8 ? soft : hard) : (b === 0 ? soft : hard);
+    after = pick + after.slice(has.length);
+    break;
+  }
+  return before + word + after;
+}
+function chunkKo(e, k, en){
+  const i = (e.cats[k] || []).indexOf(en);
+  const mine = e.catKo && e.catKo[k] && i >= 0 ? e.catKo[k][i] : "";
+  return mine || CHUNK_KO[en.toLowerCase()] || en;
+}
+// 첫 화면 카드: 보기 문장의 뜻 (예: 해변에 갔어요 / 책을 살 수 있어요 (서점))
+function homeKo(e){
+  const w = e.words[0]; const tpl = e.ko || "";
+  if(!w || !w.ko || !tpl.includes("~")) return tpl;
+  const filled = fillKo(tpl, w.ko); if(!filled) return tpl;
+  const note = (tpl.match(/\(([^)]*)\)\s*$/) || [])[1];
+  return filled + (note ? ` (${note})` : "");
+}
+function koSentence(){
+  const e = E(); if(!e || !S.word || !(e.ko || "").includes("~")) return "";
+  const w = e.words.find(x => x.w === S.word);
+  const wko = w && w.ko ? w.ko : S.word;
+  const befores = CAT_ORDER.filter(k => S.chunks[k] && isBefore(e, k)).map(k => chunkKo(e, k, S.chunks[k]));
+  let main = fillKo(e.ko, [...befores, wko].join(" ")); if(!main) return "";
+  const afters = CAT_ORDER.filter(k => S.chunks[k] && !isBefore(e, k)).map(k => chunkKo(e, k, S.chunks[k]));
+  const lead = afters.filter(x => !/^그리고/.test(x)), tail = afters.filter(x => /^그리고/.test(x));
+  const z = /[?？]$/.test(main) ? "?" : ".";
+  main = main.replace(/[.?？]$/, "");
+  return [...lead, main].join(" ") + (tail.length ? ", " + tail.map(x => x.replace(/[.?]$/, "")).join(", ") : "") + z;
+}
 // 보기 문장 만들기 (단계 고르기 화면)
 function compose(e, word, picks){
   const b = CAT_ORDER.filter(k => picks[k] && isBefore(e, k)).map(k => picks[k]);
@@ -348,7 +406,7 @@ function viewHome(){
       <span class="pic" aria-hidden="true">${e.pic}</span>
       <button type="button" data-act="pickExpr" data-id="${e.id}" style="flex:1;background:none;border:none;text-align:left;padding:0;min-height:60px">
         <div class="en">${esc(e.pre)} ${esc(e.words[0].w)}${endOf(e)}</div>
-        <div class="ko">${esc(e.ko)}</div>
+        <div class="ko">${esc(homeKo(e))}</div>
       </button>
       <button type="button" class="say" data-say="${esc(e.pre+" "+e.words[0].w+endOf(e))}" aria-label="듣기">🔊</button>
     </div>`).join("")}</div>`;
@@ -459,6 +517,7 @@ function viewPractice(){
   return `<div class="strip">
     <div class="label"><span>${lv.icon} 말하기 연습</span></div>
     ${stripHTML({ hide:S.hide })}
+    ${koSentence() ? `<p class="kosen"><span class="kl">뜻</span>${esc(koSentence())}</p>` : ""}
     <div class="row" style="margin-top:14px">
       <button type="button" class="btn" data-say-sentence="1">🔊 듣기</button>
       <button type="button" class="btn" data-say-sentence="slow">🐢 천천히</button>
@@ -610,7 +669,8 @@ function normExpr(x, i){
     words: (x.words || []).map(w => ({ w: w.w, e: w.e || "🔤", ko: w.ko || "" })),
     cats: { who: (x.cats && x.cats.who) || [], where: (x.cats && x.cats.where) || [], when: (x.cats && x.cats.when) || [] },
     catNames: { who: nm("who", "누구와?"), where: nm("where", "어디서?"), when: nm("when", "언제?") },
-    pos: Object.fromEntries(["who", "where", "when"].map(k => [k, x.catPos && x.catPos[k] === "before" ? "before" : "after"])) };
+    pos: Object.fromEntries(["who", "where", "when"].map(k => [k, x.catPos && x.catPos[k] === "before" ? "before" : "after"])),
+    catKo: { who: (x.catKo && x.catKo.who) || [], where: (x.catKo && x.catKo.where) || [], when: (x.catKo && x.catKo.when) || [] } };
 }
 async function findExpr(b){
   if(b.unitId === UNIT_ID){ const e = EXPR.find(x => x.id === b.exprId); if(e) return e; }
