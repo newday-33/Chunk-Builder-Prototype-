@@ -332,3 +332,14 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 | 🍕 피자 파티 | **eat pizza**, drink soda, play games, watch a movie | at the pizza party, in our classroom | with your classmates, with your teacher | and sing songs, and have fun |
 | 🎂 생일 | **eat cake**, get presents, sing a birthday song, blow out the candles | at the birthday party, at your friend's house | with your friends, with your family | and play games, and take pictures |
 | 🎪 학교 축제 | **watch a magic show**, dance on the stage, sing on the stage, eat snacks | at the school festival, in the school gym | with your friends, with your classmates | and have fun, and take pictures |
+
+## 예시 단원: 6학년 4. She Has Short Curly Hair
+
+**📚 단원 관리 → 6학년 → Lesson 4 → 예시 단원 "6학년 4. She Has Short Curly Hair" → 예시 불러오기 → 저장**
+
+| 주요표현 | 단어(빈칸) | chunk ① and + 명사 | chunk ② and ~, too |
+| --- | --- | --- | --- |
+| 👗 She is wearing a ___. (단수) | **skirt**, dress, cap, sweater | and a scarf, and a necklace, and a belt, and a watch | and she is wearing boots, too / glasses, too / earrings, too |
+| 👓 He is wearing ___. (복수) | **glasses**, sneakers, jeans, shorts | and a cap, and a jacket, and gloves, and a watch | and he is wearing a hat, too / a scarf, too / a backpack, too |
+
+예: She is wearing a dress **and a necklace**. / He is wearing jeans **and gloves** **and he is wearing a hat, too**.

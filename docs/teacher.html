@@ -259,6 +259,11 @@ const EXAMPLE_EVENTS = [
   { pre:"You can", ko:"~ 수 있어요 (생일)", pic:"🎂", end:".", words:[["eat cake","케이크를 먹다","🎂"],["get presents","선물을 받다","🎁"],["sing a birthday song","생일 노래를 부르다","🎵"],["blow out the candles","촛불을 끄다","🕯️"]], cats:{ who:["언제·어디서?","at the birthday party\nat your friend's house"], where:["누구와?","with your friends\nwith your family"], when:["그리고 (and)","and play games\nand take pictures"] } },
   { pre:"You can", ko:"~ 수 있어요 (학교 축제)", pic:"🎪", end:".", words:[["watch a magic show","마술 쇼를 보다","🎩"],["dance on the stage","무대에서 춤추다","💃"],["sing on the stage","무대에서 노래하다","🎤"],["eat snacks","간식을 먹다","🍿"]], cats:{ who:["언제·어디서?","at the school festival\nin the school gym"], where:["누구와?","with your friends\nwith your classmates"], when:["그리고 (and)","and have fun\nand take pictures"] } }
 ];
+// 6학년 4. She Has Short Curly Hair — She is wearing a (단수) / He is wearing (복수)
+const EXAMPLE_WEAR = [
+  { pre:"She is wearing a", ko:"그녀는 ~을 착용하고 있어요", pic:"👗", end:".", words:[["skirt","치마","👗"],["dress","원피스","👗"],["cap","모자","🧢"],["sweater","스웨터","🧶"]], cats:{ who:["and + 명사","and a scarf\nand a necklace\nand a belt\nand a watch"], where:["and ~, too","and she is wearing boots, too\nand she is wearing glasses, too\nand she is wearing earrings, too"], when:["",""] } },
+  { pre:"He is wearing", ko:"그는 ~을 착용하고 있어요", pic:"👓", end:".", words:[["glasses","안경","👓"],["sneakers","운동화","👟"],["jeans","청바지","👖"],["shorts","반바지","🩳"]], cats:{ who:["and + 명사","and a cap\nand a jacket\nand gloves\nand a watch"], where:["and ~, too","and he is wearing a hat, too\nand he is wearing a scarf, too\nand he is wearing a backpack, too"], when:["",""] } }
+];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
   { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME },
@@ -274,7 +279,8 @@ const PRESETS = [
   { id:"grade6-1", label:"6학년 1. What Grade Are You In? (5학년 8단원과 같은 표현)", title:"1. What Grade Are You In?", list:EXAMPLE_LIKE },
   { id:"cold", label:"6학년 2. I Have a Cold (할 수 없는 것·친구의 조언 7문장)", title:"2. I Have a Cold", list:EXAMPLE_COLD },
   { id:"town", label:"10. Where Is the Bookstore? (마을 장소에서 할 수 있는 일 6문장)", title:"10. Where Is the Bookstore?", list:EXAMPLE_TOWN },
-  { id:"events", label:"6학년 3. When Is Your Birthday? (학교 행사·기념일에 할 수 있는 일 7문장)", title:"3. When Is Your Birthday?", list:EXAMPLE_EVENTS }
+  { id:"events", label:"6학년 3. When Is Your Birthday? (학교 행사·기념일에 할 수 있는 일 7문장)", title:"3. When Is Your Birthday?", list:EXAMPLE_EVENTS },
+  { id:"wear", label:"6학년 4. She Has Short Curly Hair (옷차림: 단수·복수 2문장)", title:"4. She Has Short Curly Hair", list:EXAMPLE_WEAR }
 ];
 function exampleExprs(list = EXAMPLE){
   return list.map(x => ({ pre:x.pre, post:x.post || "", ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),

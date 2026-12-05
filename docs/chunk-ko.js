@@ -79,6 +79,12 @@ export const CHUNK_KO = {
   "on the field trip": "현장 체험 학습에서", "at the zoo": "동물원에서", "at the pizza party": "피자 파티에서",
   "in our classroom": "우리 교실에서", "and sing songs": "그리고 노래도 부를 수 있어요", "at the birthday party": "생일 파티에서",
   "at your friend's house": "친구 집에서", "at the school festival": "학교 축제에서", "in the school gym": "학교 체육관에서",
+  // 옷차림 (6학년 4단원)
+  "and a scarf": "그리고 목도리", "and a necklace": "그리고 목걸이", "and a belt": "그리고 벨트", "and a watch": "그리고 시계",
+  "and a cap": "그리고 모자", "and a jacket": "그리고 재킷", "and gloves": "그리고 장갑",
+  "and she is wearing boots, too": "그리고 부츠도 신고 있어요", "and she is wearing glasses, too": "그리고 안경도 쓰고 있어요",
+  "and she is wearing earrings, too": "그리고 귀걸이도 하고 있어요", "and he is wearing a hat, too": "그리고 모자도 쓰고 있어요",
+  "and he is wearing a scarf, too": "그리고 목도리도 하고 있어요", "and he is wearing a backpack, too": "그리고 가방도 메고 있어요",
   // and로 늘리기 (그리고 … → 문장 뒤에)
   "and read books": "그리고 책을 읽을 거예요", "and watch movies": "그리고 영화를 볼 거예요",
   "and have a party": "그리고 파티도 할 수 있어요", "and play games": "그리고 게임도 할 수 있어요",
