@@ -96,6 +96,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 @keyframes toastIn{from{transform:translate(-50%,30px);opacity:0}}
 @media (prefers-reduced-motion: reduce){.slogan .sq,.slogan .st{transition:none}.slogan.boing .sq,.slogan.boing .st,#toast.show{animation:none}}
 .navbtn{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:15px;font-weight:500}
+.backbtn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 12px;margin:0 0 14px;border-radius:999px;border:2px solid var(--primary);background:var(--surface);color:var(--primary);font-size:16px;font-weight:700}
+.backbtn .arr{font-size:22px;line-height:1}
+.backbtn:hover{background:var(--primary-tint)}
 h1{font-family:var(--display);font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.25;margin:0 0 6px}
 .lead{margin:0 0 24px;color:var(--muted)}
 .grid{display:grid;gap:14px}
@@ -421,7 +424,7 @@ function viewBuild(){
         ${customChunkHTML(e, k)}
       </div>`).join("")}</div>`;
   return `<div class="strip">
-    <div class="label"><span>${lv.icon} ${lv.name}</span>${S.grow ? `<button type="button" class="navbtn" data-act="cancelGrow">그만 키우기</button>` : `<button type="button" class="navbtn" data-act="toLevel">단계 바꾸기</button>`}</div>
+    <div class="label"><span>${lv.icon} ${lv.name}</span></div>
     ${S.grow ? `<div class="growbanner">🌱 지난 문장 다시 키우기 · ${fmtDay(S.grow.fromAt)}에 만든 <b>${esc(S.grow.fromText)}</b><br>단어와 붙어 있던 chunk는 그대로 두고, <b>chunk 하나</b>를 더 붙여요. ${sloganHTML("small", "chunk 하나 더!")}</div>` : ""}
     ${stripHTML()}
     <div class="row" style="justify-content:space-between;margin-top:14px">
@@ -454,7 +457,7 @@ function viewPractice(){
   const writing = S.level === 1 ? tilesHTML() : typeHTML();
   const recBtn = rec.state === "recording" ? `<button type="button" class="btn" data-act="recStop">⏹ 멈추기</button>` : `<button type="button" class="btn" data-act="recStart">🎙️ 녹음하기</button>`;
   return `<div class="strip">
-    <div class="label"><span>${lv.icon} 말하기 연습</span><button type="button" class="navbtn" data-act="toBuild">문장 고치기</button></div>
+    <div class="label"><span>${lv.icon} 말하기 연습</span></div>
     ${stripHTML({ hide:S.hide })}
     <div class="row" style="margin-top:14px">
       <button type="button" class="btn" data-say-sentence="1">🔊 듣기</button>
@@ -670,10 +673,18 @@ function viewJoin(){
   </div>
   <p class="hint">${esc(S.hint)}</p>`;
 }
+// 뒤로 가기 버튼: 화면마다 돌아갈 곳
+function backHTML(){
+  const t = S.view === "level" ? ["home", "문장 고르기"]
+    : S.view === "build" ? (S.grow ? ["cancelGrow", "내 표현 사전"] : ["toLevel", "단계 고르기"])
+    : S.view === "practice" ? ["toBuild", "문장 만들기"]
+    : S.view === "bank" ? ["home", "처음 화면"] : null;
+  return t ? `<button type="button" class="backbtn" data-act="${t[0]}" aria-label="뒤로 가기: ${t[1]}"><span class="arr" aria-hidden="true">←</span>${t[1]}</button>` : "";
+}
 function render(){
   const app = $("#app");
   const html = S.view === "loading" ? viewLoading() : S.view === "login" ? viewLogin() : S.view === "join" ? viewJoin() : S.view === "home" ? viewHome() : S.view === "level" ? viewLevel() : S.view === "build" ? viewBuild() : S.view === "practice" ? viewPractice() : viewBank();
-  app.innerHTML = html;
+  app.innerHTML = backHTML() + html;
   $("#bankBtn").textContent = bank.length ? `내 표현 사전 (${bank.length})` : "내 표현 사전";
   const wb = $("#writeBox");
   if(wb){ wb.addEventListener("input", () => { S.writeText = wb.value; $("#checkArea").innerHTML = checksHTML(); }); }
