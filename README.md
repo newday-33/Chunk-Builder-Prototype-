@@ -413,3 +413,15 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 | 😢 Because I lost ___. | **my wallet**, my phone, my umbrella, my favorite cap | 어디서? at school, on the bus, in the park | 언제? today, yesterday |
 | 💔 Because I broke ___. | **my arm**, my glasses, the window, my mom's vase | 어디서? at school, at home | 언제? yesterday, last week |
 | 🚌 Because I missed ___. | **the bus**, the train, the school bus, my flight | 언제? this morning, yesterday | 그리고 (and) and I was late, and I'm sad |
+
+## 예시 단원: 6학년 12. We Should Save the Earth (묻는 문장)
+
+**📚 단원 관리 → 6학년 → Lesson 12 → 예시 단원 "6학년 12. We Should Save the Earth" → 예시 불러오기 → 저장**
+
+| 주요표현 | 단어(빈칸) | 첫 번째 chunk | 두 번째 chunk | 무엇을 위해? |
+| --- | --- | --- | --- | --- |
+| 🥤 How about using ___? | **a tumbler**, a reusable bag, both sides of the paper, the stairs | 어디서? at school, at home | 누구와? with your friends, with your family | for the earth, to save energy |
+| 💡 How about turning off ___? | **the lights**, the computer, the TV, the water | 어디서? in the classroom, at home | 언제? after class, at night | to save energy, for the earth |
+| ♻️ How about reusing ___? | **plastic bottles**, old paper, boxes, shopping bags | 어디서? at school, at home | 누구와? with your classmates, with your family | to make toys, to make art |
+| 🗑️ How about recycling ___? | **cans**, plastic, paper, glass bottles | 어디서? at school, at home | 누구와? with your family, with your classmates | for the earth, to keep the earth clean |
+| 🌍 How about reducing ___? | **food waste**, plastic bags, trash, paper cups | 어디서? at school, at home | 누구와? with your family, with your friends | for the earth, to protect animals |

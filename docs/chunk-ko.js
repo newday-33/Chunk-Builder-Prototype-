@@ -105,6 +105,9 @@ export const CHUNK_KO = {
   // 감정의 원인 (6학년 11단원)
   "from my parents": "부모님께", "from my grandma": "할머니께", "on my birthday": "내 생일에", "and i feel bad": "그리고 기분이 안 좋아요",
   "and i'm sad": "그리고 슬퍼요", "on the bus": "버스에서", "this morning": "오늘 아침에", "and i was late": "그리고 늦었어요",
+  // 환경 보호 (6학년 12단원)
+  "to save energy": "에너지를 아끼려고", "after class": "수업 끝나고", "at night": "밤에", "to make toys": "장난감을 만들려고",
+  "to make art": "작품을 만들려고", "to keep the earth clean": "지구를 깨끗하게 지키려고", "to protect animals": "동물을 보호하려고",
   // and로 늘리기 (그리고 … → 문장 뒤에)
   "and read books": "그리고 책을 읽을 거예요", "and watch movies": "그리고 영화를 볼 거예요",
   "and have a party": "그리고 파티도 할 수 있어요", "and play games": "그리고 게임도 할 수 있어요",
