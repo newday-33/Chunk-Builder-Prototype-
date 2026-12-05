@@ -528,3 +528,14 @@ chunk 칸이 하나씩만 있어서 3단계(chunk 2개)는 고를 수 없습니�
 
 - 학용품 단어(단수·복수 12개): pencil(s), ruler(s), notebook(s), eraser(s), glue stick(s), crayon(s)
 - 개수는 단어에 맞춰 나와요: 단수 → one, 복수 → two~ten.
+
+## 3학년 9. Can You Swim? (예시 단원)
+
+| 단계 | 예 |
+|---|---|
+| 1단계 | swim |
+| 2단계 | I can swim. / I can't swim. |
+| 3단계 | I can swim and dance. |
+
+- 움직임 단어: run, jump, sing, dance, swim, skate
+- and 움직임은 고른 단어와 같은 말은 나오지 않아요 (swim → and swim 숨김).
