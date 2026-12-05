@@ -102,6 +102,9 @@ export const CHUNK_KO = {
   // 위인의 업적 (6학년 10단원)
   "a long time ago": "오래전에", "hundreds of years ago": "수백 년 전에", "during the war": "전쟁 중에", "for many years": "오랫동안",
   "and why": "그리고 왜", "and how": "그리고 어떻게",
+  // 감정의 원인 (6학년 11단원)
+  "from my parents": "부모님께", "from my grandma": "할머니께", "on my birthday": "내 생일에", "and i feel bad": "그리고 기분이 안 좋아요",
+  "and i'm sad": "그리고 슬퍼요", "on the bus": "버스에서", "this morning": "오늘 아침에", "and i was late": "그리고 늦었어요",
   // and로 늘리기 (그리고 … → 문장 뒤에)
   "and read books": "그리고 책을 읽을 거예요", "and watch movies": "그리고 영화를 볼 거예요",
   "and have a party": "그리고 파티도 할 수 있어요", "and play games": "그리고 게임도 할 수 있어요",

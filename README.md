@@ -415,3 +415,16 @@ Firestore 콘솔에서 **컬렉션 시작**을 누르고 컬렉션 ID를 `teache
 | 🔭 Who studied ___? | **the stars**, insects, plants, science | a long time ago, for many years | and why, and how |
 
 예: Who built Cheomseongdae **a long time ago**? / Who helped the soldiers **during the war** **and how**?
+
+## 예시 단원: 6학년 11. Why Are You So Happy? (감정의 원인)
+
+**📚 단원 관리 → 6학년 → Lesson 11 → 예시 단원 "6학년 11. Why Are You So Happy?" → 예시 불러오기 → 저장**
+
+| 주요표현 | 단어(빈칸) | 첫 번째 chunk | 두 번째 chunk |
+| --- | --- | --- | --- |
+| 🏆 Because I won ___. | **the game**, the race, the soccer match, the contest | 누구와? with my team, with my friends | 언제? today, yesterday |
+| 🎁 Because I got ___. (좋은 일) | **a present**, a new bike, a puppy, a new game | 누구에게서? from my parents, from my grandma | 언제? on my birthday, yesterday |
+| 🤒 Because I got ___. (안 좋은 일) | **a cold**, a bad grade, a stomachache, a headache | 언제? today, yesterday | 그리고 (and) and I feel bad, and I'm sad |
+| 😢 Because I lost ___. | **my wallet**, my phone, my umbrella, my favorite cap | 어디서? at school, on the bus, in the park | 언제? today, yesterday |
+| 💔 Because I broke ___. | **my arm**, my glasses, the window, my mom's vase | 어디서? at school, at home | 언제? yesterday, last week |
+| 🚌 Because I missed ___. | **the bus**, the train, the school bus, my flight | 언제? this morning, yesterday | 그리고 (and) and I was late, and I'm sad |

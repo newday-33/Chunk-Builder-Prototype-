@@ -303,6 +303,15 @@ const EXAMPLE_WHO = [
   { pre:"Who made", ko:"누가 ~을 만들었어요?", pic:"💡", end:"?", words:[["Hangeul","한글","🔤"],["the light bulb","전구","💡"],["the telephone","전화기","☎️"],["the rain gauge","측우기","🌧️"]], cats:{ who:["언제?","a long time ago\nhundreds of years ago"], where:["그리고 (and)","and why\nand how"], when:["",""] } },
   { pre:"Who studied", ko:"누가 ~을 연구했어요?", pic:"🔭", end:"?", words:[["the stars","별","⭐"],["insects","곤충","🐞"],["plants","식물","🌱"],["science","과학","🔬"]], cats:{ who:["언제?","a long time ago\nfor many years"], where:["그리고 (and)","and why\nand how"], when:["",""] } }
 ];
+// 6학년 11. Why Are You So Happy? — 감정의 원인 (Because I …)
+const EXAMPLE_WHY = [
+  { pre:"Because I won", ko:"~에서 이겼거든요 (기뻐요)", pic:"🏆", end:".", words:[["the game","경기","🏆"],["the race","달리기 시합","🏃"],["the soccer match","축구 시합","⚽"],["the contest","대회","🥇"]], cats:{ who:["누구와?","with my team\nwith my friends"], where:["언제?","today\nyesterday"], when:["",""] } },
+  { pre:"Because I got", ko:"~을 받았거든요 (좋은 일)", pic:"🎁", end:".", words:[["a present","선물","🎁"],["a new bike","새 자전거","🚲"],["a puppy","강아지","🐶"],["a new game","새 게임","🎮"]], cats:{ who:["누구에게서?","from my parents\nfrom my grandma"], where:["언제?","on my birthday\nyesterday"], when:["",""] } },
+  { pre:"Because I got", ko:"~ (안 좋은 일)", pic:"🤒", end:".", words:[["a cold","감기에 걸렸어요","🤧"],["a bad grade","나쁜 성적을 받았어요","📉"],["a stomachache","배가 아파요","🤢"],["a headache","머리가 아파요","🤕"]], cats:{ who:["언제?","today\nyesterday"], where:["그리고 (and)","and I feel bad\nand I'm sad"], when:["",""] } },
+  { pre:"Because I lost", ko:"~을 잃어버렸거든요", pic:"😢", end:".", words:[["my wallet","지갑","👛"],["my phone","휴대폰","📱"],["my umbrella","우산","☂️"],["my favorite cap","아끼는 모자","🧢"]], cats:{ who:["어디서?","at school\non the bus\nin the park"], where:["언제?","today\nyesterday"], when:["",""] } },
+  { pre:"Because I broke", ko:"~ (부서졌어요)", pic:"💔", end:".", words:[["my arm","팔이 부러졌어요","💪"],["my glasses","안경을 깨뜨렸어요","👓"],["the window","창문을 깼어요","🪟"],["my mom's vase","엄마 꽃병을 깼어요","🏺"]], cats:{ who:["어디서?","at school\nat home"], where:["언제?","yesterday\nlast week"], when:["",""] } },
+  { pre:"Because I missed", ko:"~을 놓쳤거든요", pic:"🚌", end:".", words:[["the bus","버스","🚌"],["the train","기차","🚆"],["the school bus","학교 버스","🚌"],["my flight","비행기","✈️"]], cats:{ who:["언제?","this morning\nyesterday"], where:["그리고 (and)","and I was late\nand I'm sad"], when:["",""] } }
+];
 const PRESETS = [
   { id:"past", label:"과거 경험 6문장 (What did you do last weekend?)", title:"What did you do last weekend?", list:EXAMPLE },
   { id:"time", label:"6. What Time Do You Get Up? (하루 일과 6문장)", title:"6. What Time Do You Get Up?", list:EXAMPLE_TIME },
@@ -324,7 +333,8 @@ const PRESETS = [
   { id:"fun", label:"6학년 7. I Think It's Fun (감상한 작품 3문장)", title:"7. I Think It's Fun", list:EXAMPLE_FUN },
   { id:"often", label:"6학년 8. How Often Do You Exercise? (생활 습관·횟수 7문장)", title:"8. How Often Do You Exercise?", list:EXAMPLE_OFTEN },
   { id:"visit", label:"6학년 9. How Can I Get to the Market? (방문 계획 2문장)", title:"9. How Can I Get to the Market?", list:EXAMPLE_VISIT },
-  { id:"who", label:"6학년 10. Who Painted the Picture? (위인의 업적 묻기 6문장, 물음표)", title:"10. Who Painted the Picture?", list:EXAMPLE_WHO }
+  { id:"who", label:"6학년 10. Who Painted the Picture? (위인의 업적 묻기 6문장, 물음표)", title:"10. Who Painted the Picture?", list:EXAMPLE_WHO },
+  { id:"why", label:"6학년 11. Why Are You So Happy? (감정의 원인 6문장)", title:"11. Why Are You So Happy?", list:EXAMPLE_WHY }
 ];
 function exampleExprs(list = EXAMPLE){
   return list.map(x => ({ pre:x.pre, post:x.post || "", ko:x.ko, pic:x.pic, end:x.end || "", words:x.words.map(([w,ko,e]) => ({ w, ko, e })),
